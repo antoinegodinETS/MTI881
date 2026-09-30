@@ -6,29 +6,26 @@ from datetime import datetime
 import torch
 import numpy as np
 
-import gymnasium as gym
-import gymnasium_robotics
+import gym
+import d4rl  # registers the maze2d-* environments
 
 from ppo import PPO
 
-gym.register_envs(gymnasium_robotics)
 
-
-def flatten_obs(obs):
-    # PointMaze returns a dict; the policy sees [x, y, vx, vy, goal_x, goal_y]
-    return np.concatenate([obs["observation"], obs["desired_goal"]]).astype(np.float32)
+def flatten_obs(obs, env):
+    # maze2d observes [x, y, vx, vy]; append the goal so the policy sees [x, y, vx, vy, goal_x, goal_y]
+    return np.concatenate([obs, env.unwrapped.get_target()]).astype(np.float32)
 
 ################################### Training ###################################
 def train():
     print("============================================================================================")
 
     ####### initialize environment hyperparameters ######
-    env_name = "PointMaze_UMaze-v3"     # Maze2D (Gymnasium-Robotics): PointMaze_UMaze / _Medium / _Large -v3
-    continuing_task = False             # episode ends when the goal is reached
+    env_name = "maze2d-umaze-v1"        # D4RL Maze2D: maze2d-umaze-v1 / maze2d-medium-v1 / maze2d-large-v1
 
     has_continuous_action_space = True  # continuous action space; else discrete
 
-    max_ep_len = 300                    # max timesteps in one episode (UMaze: 300, Medium: 600, Large: 800)
+    max_ep_len = 300                    # episode length set by D4RL (umaze: 300, medium: 600, large: 800)
     max_training_timesteps = int(1e6)   # break training loop if timeteps > max_training_timesteps
 
     print_freq = max_ep_len * 10        # print avg reward in the interval (in num timesteps)
@@ -58,11 +55,12 @@ def train():
 
     print("training environment name : " + env_name)
 
-    # reward_type="sparse": reward is 1 only when the agent is at the goal
-    env = gym.make(env_name, max_episode_steps=max_ep_len, continuing_task=continuing_task, reward_type="sparse")
+    # sparse reward: 1 on every step the agent is within 0.5 of the goal, else 0.
+    # The episode never ends at the goal; it stops after max_ep_len steps.
+    env = gym.make(env_name)
 
-    # state space dimension: observation (x, y, vx, vy) + desired_goal (gx, gy)
-    state_dim = env.observation_space["observation"].shape[0] + env.observation_space["desired_goal"].shape[0]
+    # state space dimension: observation (x, y, vx, vy) + goal (gx, gy)
+    state_dim = env.observation_space.shape[0] + 2
 
     # action space dimension
     if has_continuous_action_space:
@@ -180,8 +178,8 @@ def train():
     # training loop
     while time_step <= max_training_timesteps:
 
-        obs, _ = env.reset()
-        state = flatten_obs(obs)
+        obs = env.reset()
+        state = flatten_obs(obs, env)
         current_ep_reward = 0
         ep_success = False
 
@@ -191,10 +189,10 @@ def train():
             action = ppo_agent.select_action(state)
             # the Gaussian policy can sample outside [-1, 1]; clip before sending to the env
             action = np.clip(action, env.action_space.low, env.action_space.high)
-            obs, reward, terminated, truncated, info = env.step(action)
-            state = flatten_obs(obs)
-            done = terminated or truncated
-            ep_success = ep_success or bool(info.get("success", False))
+            obs, reward, done, _ = env.step(action)
+            state = flatten_obs(obs, env)
+            # success = the agent reached the goal at least once during the episode
+            ep_success = ep_success or reward > 0
 
             # saving reward and is_terminals
             ppo_agent.buffer.rewards.append(reward)

@@ -11,8 +11,10 @@ récompense est rare (on ne reçoit un signal qu'en atteignant le but) :
 - **Un agent RL classique** (baseline, PPO pour l'instant) : apprend une politique pas à pas
   à partir des récompenses observées.
 
-Environnement : Maze2D (PointMaze de Gymnasium-Robotics, simulé avec MuJoCo), puis une
-variante multi-objectifs (Multi2D) où l'agent doit passer par plusieurs points avant le but final.
+Environnement : **Maze2D de D4RL** (`maze2d-umaze-v1`, `maze2d-medium-v1`, `maze2d-large-v1`,
+voir le [wiki D4RL](https://github.com/Farama-Foundation/d4rl/wiki/Tasks)), le même que celui
+utilisé par Diffuser, puis une variante multi-objectifs (Multi2D) où l'agent doit passer par
+plusieurs points avant le but final.
 
 ## Objectifs et questions de recherche
 
@@ -32,70 +34,89 @@ données nécessaire pour atteindre un niveau de performance), généralisation,
 ```
 .
 ├── ppo.py             # Agent PPO acteur-critique (PyTorch), actions continues gaussiennes
-├── train.py           # Entraînement PPO sur PointMaze (récompense éparse)
-├── test.py            # Évaluation d'un modèle entraîné, avec rendu visuel
+├── train.py           # Entraînement PPO sur D4RL Maze2D (récompense éparse)
+├── test.py            # Évaluation d'un modèle entraîné (score normalisé D4RL, taux de réussite)
 ├── environment.yml    # Environnement conda (mti881)
+├── setup_wsl.sh       # Installation complète dans WSL (paquets système, MuJoCo 2.1, conda)
 ├── PPO_logs/          # Journaux CSV d'entraînement (créé à l'exécution)
 ├── PPO_preTrained/    # Poids sauvegardés (créé à l'exécution)
 ├── Proposition MTI881.pdf
 └── MTI881_Projet_de_session_2026.pdf
 ```
 
-## Installation avec Miniconda
+## Installation (WSL + Miniconda)
 
-Miniconda est une version légère d'Anaconda : elle installe Python et `conda`, un outil qui
-crée des environnements isolés (chaque projet a ses propres versions de librairies).
+D4RL Maze2D repose sur l'ancienne librairie `gym` et sur `mujoco-py` (lien Python vers le
+simulateur MuJoCo 2.1). `mujoco-py` ne fonctionne pas sous Windows : on utilise donc **WSL**
+(un Linux Ubuntu intégré à Windows), comme le dépôt de Diffuser.
 
-1. **Installer Miniconda** : suivre les instructions sur
-   <https://docs.anaconda.com/miniconda/>. Sous Windows, utiliser ensuite
-   « Anaconda Prompt » (ou un terminal où `conda` est disponible).
+1. **Installer WSL avec Ubuntu** (une seule fois, PowerShell en administrateur) :
 
-2. **Créer l'environnement** (depuis la racine du dépôt) :
-
-   ```bash
-   conda env create -f environment.yml
+   ```powershell
+   wsl --install -d Ubuntu
    ```
 
-   Cela crée l'environnement `mti881` avec **Python 3.11** et les dépendances principales :
-   - PyTorch (réseaux de neurones)
-   - Gymnasium >= 1.0 (interface standard des environnements RL)
-   - Gymnasium-Robotics (labyrinthes PointMaze)
-   - MuJoCo (moteur de simulation physique)
-   - Stable-Baselines3 (implémentations RL de référence pour la baseline)
-   - Minari (jeux de données hors ligne, successeur de D4RL, pour entraîner Diffuser)
+2. **Installer Miniconda dans Ubuntu** (Miniconda installe Python et `conda`, un outil qui
+   crée des environnements isolés, chacun avec ses propres versions de librairies) :
 
-3. **Activer l'environnement** (à chaque nouvelle session de terminal) :
+   ```bash
+   wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+   bash Miniconda3-latest-Linux-x86_64.sh    # accepter, puis rouvrir le terminal
+   ```
+
+3. **Lancer le script d'installation** depuis la racine du dépôt, dans le terminal Ubuntu
+   (le disque Windows est accessible sous `/mnt/c/...`) :
+
+   ```bash
+   cd /mnt/c/Users/<vous>/.../MTI881
+   bash setup_wsl.sh
+   ```
+
+   Le script (il demande le mot de passe `sudo` au début) :
+   - installe les paquets système nécessaires pour compiler `mujoco-py`
+     (`build-essential`, `libosmesa6-dev`, `libgl1-mesa-dev`, `libglew-dev`, `libglfw3`, `patchelf`) ;
+   - télécharge MuJoCo 2.1.0 dans `~/.mujoco/mujoco210` ;
+   - crée l'environnement conda `mti881` à partir de `environment.yml` ;
+   - ajoute `LD_LIBRARY_PATH=~/.mujoco/mujoco210/bin` à l'environnement (pour que `mujoco-py`
+     trouve MuJoCo) ;
+   - vérifie que `maze2d-umaze-v1` se charge. La première importation de `mujoco_py` compile
+     une extension (environ 1 minute) ; les suivantes sont instantanées.
+
+   Contenu de l'environnement `mti881` : **Python 3.9** (D4RL exige Python < 3.11), PyTorch
+   (version CPU), `gym==0.23.1` (D4RL exige gym < 0.24), `numpy<1.24`, `cython<3`,
+   `mujoco-py` 2.1 et D4RL (depuis GitHub). `dm_control` et `mujoco` (dépendances de D4RL)
+   sont fixés à des versions qui s'installent sans compilation sous Python 3.9.
+
+4. **Activer l'environnement** (à chaque nouveau terminal) :
 
    ```bash
    conda activate mti881
    ```
 
-4. **Vérifier l'installation** :
+5. **Vérifier l'installation** :
 
    ```bash
-   python -c "import gymnasium as gym, gymnasium_robotics; gym.register_envs(gymnasium_robotics); gym.make('PointMaze_UMaze-v3')"
+   python -c "import gym, d4rl; print(gym.make('maze2d-umaze-v1').reset())"
    ```
 
-   Aucune erreur = l'environnement fonctionne.
-
-5. **Mettre à jour** après une modification de `environment.yml` :
+6. **Mettre à jour** après une modification de `environment.yml` :
 
    ```bash
-   conda env update -f environment.yml --prune
+   conda env update -n mti881 -f environment.yml --prune
    ```
 
    (`--prune` retire les paquets qui ne sont plus listés.)
 
-6. **Supprimer l'environnement** si besoin :
+7. **Supprimer l'environnement** si besoin :
 
    ```bash
    conda deactivate
    conda env remove -n mti881
    ```
 
-> **Note Windows** : le rendu visuel de MuJoCo (`render_mode="human"`, utilisé par `test.py`)
-> nécessite un pilote graphique OpenGL fonctionnel. Si la fenêtre ne s'ouvre pas, mettre à jour
-> le pilote de la carte graphique. L'entraînement, lui, n'a pas besoin de rendu.
+> **Affichage** : WSL sous Windows 10 n'a pas d'écran graphique intégré (WSLg existe seulement
+> sous Windows 11). `test.py` a donc `render = False` par défaut. L'entraînement et l'évaluation
+> n'ont pas besoin de rendu.
 
 ## Utilisation
 
@@ -107,14 +128,16 @@ python test.py    # charge le modèle et affiche l'agent dans le labyrinthe
 - **Journaux** : `PPO_logs/<env_name>/` — fichiers CSV (épisode, pas de temps, récompense,
   taux de réussite). Chaque exécution crée un nouveau fichier.
 - **Modèles** : `PPO_preTrained/<env_name>/` — poids du réseau sauvegardés périodiquement.
-- `test.py` affiche la récompense et le taux de réussite de chaque épisode.
+- `test.py` affiche, pour chaque épisode, la récompense, le **score normalisé D4RL**
+  (0 = politique aléatoire, 100 = expert ; la mesure rapportée dans l'article Diffuser) et la
+  réussite, puis les moyennes.
 
 Les hyperparamètres se modifient en haut de la fonction d'entraînement dans `train.py` :
 
 | Paramètre | Rôle |
 |---|---|
-| `env_name` | Labyrinthe : `PointMaze_UMaze-v3`, `PointMaze_Medium-v3`, `PointMaze_Large-v3` |
-| `max_ep_len` | Nombre maximal de pas par épisode |
+| `env_name` | Labyrinthe : `maze2d-umaze-v1`, `maze2d-medium-v1`, `maze2d-large-v1` |
+| `max_ep_len` | Pas par épisode ; doit valoir la durée fixée par D4RL (300 / 600 / 800) |
 | `max_training_timesteps` | Durée totale de l'entraînement (en pas) |
 | `update_timestep`, `K_epochs` | Fréquence et nombre de passes des mises à jour PPO |
 | `eps_clip` | Borne de « clipping » PPO (limite l'ampleur d'une mise à jour) |
@@ -128,18 +151,22 @@ Les hyperparamètres se modifient en haut de la fonction d'entraînement dans `t
 
 `ppo.py`, `train.py` et `test.py` proviennent du dépôt
 [nikhilbarhate99/PPO-PyTorch](https://github.com/nikhilbarhate99/PPO-PyTorch) (Nikhil Barhate).
-Nous les avons adaptés à PointMaze : passage de `gym`/Roboschool à Gymnasium, observation
-(un dictionnaire) aplatie en vecteur, actions bornées à `[-1, 1]` et suivi du taux de réussite.
+Nous les avons adaptés à D4RL Maze2D : remplacement de Roboschool par `d4rl`, ajout de la
+position du but à l'observation, actions bornées à `[-1, 1]`, suivi du taux de réussite et du
+score normalisé D4RL.
 
 ## Formulation du problème (MDP)
 
-- **Environnement** : PointMaze (Gymnasium-Robotics). Une bille se déplace dans un labyrinthe 2D.
-  `continuing_task=False` : l'épisode se termine dès que le but est atteint.
-- **État** (6 dimensions) : position et vitesse de l'agent `[x, y, vx, vy]` concaténées à la
-  position du but `[gx, gy]`.
+- **Environnement** : D4RL Maze2D. Une masse ponctuelle se déplace dans un labyrinthe 2D ; le
+  but est fixe pour chaque labyrinthe et la position de départ est tirée au hasard.
+- **État** (6 dimensions) : position et vitesse de l'agent `[x, y, vx, vy]` (l'observation
+  D4RL) concaténées à la position du but `[gx, gy]`.
 - **Action** (2 dimensions, continue) : force appliquée en x et y, dans `[-1, 1]`.
-- **Récompense** : éparse — 1 lorsque l'agent atteint le but, 0 sinon. Aucune pénalité de
-  déplacement.
+- **Récompense** : éparse — 1 à chaque pas où l'agent est à moins de 0,5 du but, 0 sinon.
+  Aucune pénalité de déplacement.
+- **Fin d'épisode** : l'épisode ne s'arrête pas au but ; il dure toujours 300 / 600 / 800 pas
+  (umaze / medium / large). Plus l'agent arrive vite et reste au but, plus la récompense totale
+  est élevée. Un épisode est une **réussite** si l'agent a atteint le but au moins une fois.
 - **Variante Multi2D (à venir)** : plusieurs points intermédiaires à visiter ; un bonus pour
   chaque nouvel objectif visité et pour le but final.
 
@@ -153,7 +180,7 @@ Nous les avons adaptés à PointMaze : passage de `gym`/Roboschool à Gymnasium,
 | 8–9 | Analyse | Interprétation des résultats, limites |
 | 10–11 | Finalité | Rapport final et présentation orale |
 
-Données pour Diffuser : jeux de données Maze2D de D4RL (via Minari) et, au besoin, trajectoires
+Données pour Diffuser : jeux de données Maze2D de D4RL (`env.get_dataset()`) et, au besoin, trajectoires
 générées par l'agent RL entraîné.
 
 ## Références
@@ -165,7 +192,7 @@ générées par l'agent RL entraîné.
    <https://arxiv.org/abs/2211.15657>
 3. Fu, J., Kumar, A., Nachum, O., Tucker, G., & Levine, S. (2021). *D4RL: Datasets for Deep
    Data-Driven Reinforcement Learning*. <https://arxiv.org/abs/2004.07219>
-4. Gymnasium-Robotics — PointMaze. <https://robotics.farama.org/envs/maze/point_maze/>
+4. D4RL — liste des tâches (Maze2D). <https://github.com/Farama-Foundation/d4rl/wiki/Tasks>
 5. Dépôt Diffuser : <https://github.com/jannerm/diffuser>
 6. Barhate, N. (2021). *Minimal PyTorch Implementation of Proximal Policy Optimization*.
    <https://github.com/nikhilbarhate99/PPO-PyTorch>
