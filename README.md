@@ -38,8 +38,8 @@ données nécessaire pour atteindre un niveau de performance), généralisation,
 ├── test.py            # Évaluation d'un modèle entraîné (score normalisé D4RL, taux de réussite)
 ├── environment.yml    # Environnement conda (mti881)
 ├── setup_wsl.sh       # Installation complète dans WSL (paquets système, MuJoCo 2.1, conda)
-├── PPO_logs/          # Journaux CSV d'entraînement (créé à l'exécution)
-├── PPO_preTrained/    # Poids sauvegardés (créé à l'exécution)
+├── PPO_logs/          # Journaux CSV d'entraînement (celui du modèle fourni est inclus)
+├── PPO_preTrained/    # Poids sauvegardés ; contient le modèle PPO entraîné sur maze2d-umaze-v1
 ├── Proposition MTI881.pdf
 └── MTI881_Projet_de_session_2026.pdf
 ```
@@ -122,12 +122,14 @@ simulateur MuJoCo 2.1). `mujoco-py` ne fonctionne pas sous Windows : on utilise 
 
 ```bash
 python train.py   # entraîne PPO
-python test.py    # charge le modèle et affiche l'agent dans le labyrinthe
+python test.py    # évalue le modèle sauvegardé (score normalisé D4RL, taux de réussite)
 ```
 
 - **Journaux** : `PPO_logs/<env_name>/` — fichiers CSV (épisode, pas de temps, récompense,
   taux de réussite). Chaque exécution crée un nouveau fichier.
-- **Modèles** : `PPO_preTrained/<env_name>/` — poids du réseau sauvegardés périodiquement.
+- **Modèles** : `PPO_preTrained/<env_name>/PPO_<env_name>_<seed>_<run>.pth` — poids du réseau,
+  sauvegardés tous les 100 000 pas. **Attention** : relancer `train.py` avec les mêmes valeurs
+  écrase le modèle fourni ; changer `run_num_pretrained` pour le conserver.
 - `test.py` affiche, pour chaque épisode, la récompense, le **score normalisé D4RL**
   (0 = politique aléatoire, 100 = expert ; la mesure rapportée dans l'article Diffuser) et la
   réussite, puis les moyennes.
@@ -146,6 +148,35 @@ Les hyperparamètres se modifient en haut de la fonction d'entraînement dans `t
 | `action_std` et paramètres `*_decay_*` | Exploration : écart-type initial des actions et sa décroissance |
 
 `test.py` doit utiliser le même `env_name` que l'entraînement pour retrouver le bon modèle.
+
+L'entraînement s'arrête après `max_training_timesteps` pas (1 000 000 par défaut). Comme un
+épisode Maze2D dure toujours `max_ep_len` pas, cela fait environ 3 334 épisodes (umaze),
+1 667 (medium) ou 1 251 (large).
+
+## Résultats — baseline PPO
+
+Modèle fourni : `PPO_preTrained/maze2d-umaze-v1/PPO_maze2d-umaze-v1_0_0.pth`, entraîné avec les
+hyperparamètres par défaut de `train.py` (1 000 200 pas, 3 334 épisodes, CPU). Journal :
+`PPO_logs/maze2d-umaze-v1/PPO_maze2d-umaze-v1_log_0.csv`.
+
+Évaluation sur 100 épisodes (`test.py`) :
+
+| Mesure | Valeur |
+|---|---|
+| Taux de réussite (but atteint au moins une fois) | 18 % |
+| Récompense moyenne (sur ~300 possibles) | 49,1 |
+| Score normalisé D4RL | 18,3 |
+
+Pendant l'entraînement, le taux de réussite reste autour de 25–30 % du début à la fin, et le
+score normalisé plafonne entre 20 et 41 dès 300 000 pas. Ce qui s'améliore : quand l'agent
+atteint le but, il y arrive plus vite et y reste (≈ 273 / 300 de récompense par épisode réussi
+en fin d'entraînement, contre ≈ 152 au début). Interprétation : PPO apprend à rejoindre le but
+depuis les départs proches, mais, avec une récompense éparse, ne trouve jamais de signal depuis
+les départs éloignés. C'est précisément la difficulté que Diffuser vise à contourner.
+
+Pistes pour une baseline plus forte : entraîner sur `maze2d-umaze-dense-v1` (récompense selon
+la distance) et évaluer sur la version éparse, ajouter GAE à `ppo.py`, garder plus
+d'exploration (`action_std`), ou essayer SAC.
 
 ### Origine de l'implémentation PPO
 

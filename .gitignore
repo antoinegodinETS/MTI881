@@ -1,4 +1,2 @@
 .vscode/
-PPO_logs/
-PPO_preTrained/
 __pycache__/
