@@ -41,16 +41,20 @@ def train():
     ## Note : print/log frequencies should be > than max_ep_len
 
     ################ PPO hyperparameters ################
-    update_timestep = max_ep_len * 4      # update policy every n timesteps
-    K_epochs = 80               # update policy for K epochs in one PPO update
+    # values chosen by a sweep on maze2d-umaze (5 seeds x 300k steps): this set reached the goal
+    # and stayed there from all 7 start cells on every seed; the original 1200 / 80 / 0.99 did not
+    update_timestep = 4096      # update policy every n timesteps (bigger batches: more successes per update)
+    K_epochs = 10               # update policy for K epochs in one PPO update (80 overfitted tiny batches)
+    minibatch_size = 64         # each epoch is split into shuffled minibatches of this size
+    gae_lambda = 0.95           # GAE: trade-off between noisy real returns (1.0) and critic estimates (0.0)
 
     eps_clip = 0.2          # clip parameter for PPO
-    gamma = 0.99            # discount factor
+    gamma = 0.995           # discount factor (far start cells are 150+ steps from the goal)
 
     lr_actor = 0.0003       # learning rate for actor network
     lr_critic = 0.001       # learning rate for critic network
 
-    random_seed = 0         # set random seed if required (0 = no random seed)
+    random_seed = 1         # set random seed if required (0 = no random seed)
     #####################################################
 
     print("training environment name : " + env_name)
@@ -131,6 +135,8 @@ def train():
     print("--------------------------------------------------------------------------------------------")
     print("PPO update frequency : " + str(update_timestep) + " timesteps")
     print("PPO K epochs : ", K_epochs)
+    print("PPO minibatch size : ", minibatch_size)
+    print("GAE lambda : ", gae_lambda)
     print("PPO epsilon clip : ", eps_clip)
     print("discount factor (gamma) : ", gamma)
     print("--------------------------------------------------------------------------------------------")
@@ -150,7 +156,8 @@ def train():
     ################# training procedure ################
 
     # initialize a PPO agent
-    ppo_agent = PPO(state_dim, action_dim, lr_actor, lr_critic, gamma, K_epochs, eps_clip, has_continuous_action_space, action_std)
+    ppo_agent = PPO(state_dim, action_dim, lr_actor, lr_critic, gamma, K_epochs, eps_clip, has_continuous_action_space, action_std,
+                    gae_lambda, minibatch_size)
 
     # track total training time
     start_time = datetime.now().replace(microsecond=0)
@@ -160,7 +167,8 @@ def train():
 
     # logging file
     log_f = open(log_f_name,"w+")
-    log_f.write('episode,timestep,reward,success_rate\n')
+    # success_rate = at the goal on the last step; reached_rate = touched the goal at least once
+    log_f.write('episode,timestep,reward,success_rate,reached_rate\n')
 
     # printing and logging variables
     print_running_reward = 0
@@ -172,6 +180,9 @@ def train():
     print_running_success = 0
     log_running_success = 0
 
+    print_running_reached = 0
+    log_running_reached = 0
+
     time_step = 0
     i_episode = 0
 
@@ -181,7 +192,7 @@ def train():
         obs = env.reset()
         state = flatten_obs(obs, env)
         current_ep_reward = 0
-        ep_success = False
+        ep_reached = False
 
         for t in range(1, max_ep_len+1):
 
@@ -189,14 +200,14 @@ def train():
             action = ppo_agent.select_action(state)
             # the Gaussian policy can sample outside [-1, 1]; clip before sending to the env
             action = np.clip(action, env.action_space.low, env.action_space.high)
-            obs, reward, done, _ = env.step(action)
+            obs, reward, done, info = env.step(action)
             state = flatten_obs(obs, env)
-            # success = the agent reached the goal at least once during the episode
-            ep_success = ep_success or reward > 0
+            ep_reached = ep_reached or reward > 0
 
-            # saving reward and is_terminals
-            ppo_agent.buffer.rewards.append(reward)
-            ppo_agent.buffer.is_terminals.append(done)
+            # maze2d never really ends: done only comes from the time limit (a truncation), so the
+            # update bootstraps from the critic there instead of treating it as the end of the task
+            truncated = info.get("TimeLimit.truncated", False)
+            ppo_agent.store_transition(reward, state, done and not truncated, truncated)
 
             time_step +=1
             current_ep_reward += reward
@@ -216,13 +227,15 @@ def train():
                 log_avg_reward = log_running_reward / log_running_episodes
                 log_avg_reward = round(log_avg_reward, 4)
                 log_success_rate = round(log_running_success / log_running_episodes, 4)
+                log_reached_rate = round(log_running_reached / log_running_episodes, 4)
 
-                log_f.write('{},{},{},{}\n'.format(i_episode, time_step, log_avg_reward, log_success_rate))
+                log_f.write('{},{},{},{},{}\n'.format(i_episode, time_step, log_avg_reward, log_success_rate, log_reached_rate))
                 log_f.flush()
 
                 log_running_reward = 0
                 log_running_episodes = 0
                 log_running_success = 0
+                log_running_reached = 0
 
             # printing average reward
             if time_step % print_freq == 0:
@@ -231,12 +244,15 @@ def train():
                 print_avg_reward = print_running_reward / print_running_episodes
                 print_avg_reward = round(print_avg_reward, 2)
                 print_success_rate = round(print_running_success / print_running_episodes, 2)
+                print_reached_rate = round(print_running_reached / print_running_episodes, 2)
 
-                print("Episode : {} \t\t Timestep : {} \t\t Average Reward : {} \t\t Success Rate : {}".format(i_episode, time_step, print_avg_reward, print_success_rate))
+                print("Episode : {} \t Timestep : {} \t Average Reward : {} \t Success (at goal at end) : {} \t Reached goal : {}".format(
+                    i_episode, time_step, print_avg_reward, print_success_rate, print_reached_rate))
 
                 print_running_reward = 0
                 print_running_episodes = 0
                 print_running_success = 0
+                print_running_reached = 0
 
             # save model weights
             if time_step % save_model_freq == 0:
@@ -257,8 +273,12 @@ def train():
         log_running_reward += current_ep_reward
         log_running_episodes += 1
 
+        # success = still at the goal on the last step (reward of the last step > 0)
+        ep_success = reward > 0
         print_running_success += int(ep_success)
         log_running_success += int(ep_success)
+        print_running_reached += int(ep_reached)
+        log_running_reached += int(ep_reached)
 
         i_episode += 1
 

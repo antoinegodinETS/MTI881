@@ -22,16 +22,16 @@ def test():
     env_name = "maze2d-umaze-v1"   # must match the env used in train.py
     has_continuous_action_space = True
     max_ep_len = 300            # episode length set by D4RL (umaze: 300, medium: 600, large: 800)
-    action_std = 0.1            # set same std for action distribution which was used while saving
+    action_std = 0.1            # unused for evaluation: the agent plays its mean action (no noise)
 
-    render = False              # render environment on screen (needs a display: WSLg / X server)
-    frame_delay = 0             # if required; add delay b/w frames
+    render = True               # render environment on screen (needs a display: WSLg / X server)
+    frame_delay = 0.01          # if required; add delay b/w frames
 
     total_test_episodes = 10    # total num of testing episodes
 
-    K_epochs = 80               # update policy for K epochs
+    K_epochs = 10               # update policy for K epochs (not used for testing)
     eps_clip = 0.2              # clip parameter for PPO
-    gamma = 0.99                # discount factor
+    gamma = 0.995               # discount factor
 
     lr_actor = 0.0003           # learning rate for actor
     lr_critic = 0.001           # learning rate for critic
@@ -54,7 +54,7 @@ def test():
 
     # preTrained weights directory
 
-    random_seed = 0             #### set this to load a particular checkpoint trained on random seed
+    random_seed = 1             #### set this to load a particular checkpoint trained on random seed
     run_num_pretrained = 0      #### set this to load a particular checkpoint num
 
     directory = "PPO_preTrained" + '/' + env_name + '/'
@@ -67,24 +67,30 @@ def test():
 
     test_running_reward = 0
     test_successes = 0
+    test_reached = 0
     test_running_score = 0
 
     for ep in range(1, total_test_episodes+1):
         ep_reward = 0
-        ep_success = False
+        ep_reached = False
         obs = env.reset()
         state = flatten_obs(obs, env)
 
         for t in range(1, max_ep_len+1):
-            action = ppo_agent.select_action(state)
+            action = ppo_agent.select_greedy_action(state)
             action = np.clip(action, env.action_space.low, env.action_space.high)
             obs, reward, done, _ = env.step(action)
             state = flatten_obs(obs, env)
             ep_reward += reward
-            ep_success = ep_success or reward > 0
+            ep_reached = ep_reached or reward > 0
 
             if render:
                 env.render()
+                if ep == 1 and t == 1:
+                    # D4RL leaves the camera at an angle; switch to a top-down view of the maze
+                    cam = env.unwrapped.viewer.cam
+                    cam.elevation, cam.azimuth = -90, 90
+                    cam.distance *= 0.75
                 time.sleep(frame_delay)
 
             if done:
@@ -96,9 +102,13 @@ def test():
         test_running_reward +=  ep_reward
         # D4RL normalized score: 0 = random policy, 100 = expert (the metric reported by Diffuser)
         ep_score = 100 * env.get_normalized_score(ep_reward)
+        # success = still at the goal on the last step; reached = touched the goal at least once
+        ep_success = reward > 0
         test_successes += int(ep_success)
+        test_reached += int(ep_reached)
         test_running_score += ep_score
-        print('Episode: {} \t\t Reward: {} \t\t Score: {} \t\t Success: {}'.format(ep, round(ep_reward, 2), round(ep_score, 1), ep_success))
+        print('Episode: {} \t Reward: {} \t Score: {} \t Success (at goal at end): {} \t Reached goal: {}'.format(
+            ep, round(ep_reward, 2), round(ep_score, 1), ep_success, ep_reached))
         ep_reward = 0
 
     env.close()
@@ -109,7 +119,8 @@ def test():
     avg_test_reward = round(avg_test_reward, 2)
     print("average test reward : " + str(avg_test_reward))
     print("average normalized score : " + str(round(test_running_score / total_test_episodes, 1)))
-    print("success rate : " + str(round(test_successes / total_test_episodes, 2)))
+    print("success rate (at goal at end) : " + str(round(test_successes / total_test_episodes, 2)))
+    print("reached goal rate : " + str(round(test_reached / total_test_episodes, 2)))
 
     print("============================================================================================")
 

@@ -1,3 +1,4 @@
+import numpy as np
 import torch
 import torch.nn as nn
 from torch.distributions import MultivariateNormal
@@ -24,8 +25,10 @@ class RolloutBuffer:
         self.logprobs = []
         self.rewards = []
         self.state_values = []
-        self.is_terminals = []
-    
+        self.is_terminals = []          # true end of the task (no future reward)
+        self.is_truncated = []          # episode cut by the time limit (the future still exists)
+        self.next_state_values = []     # critic's value of the next state, used to bootstrap
+
     def clear(self):
         del self.actions[:]
         del self.states[:]
@@ -33,6 +36,8 @@ class RolloutBuffer:
         del self.rewards[:]
         del self.state_values[:]
         del self.is_terminals[:]
+        del self.is_truncated[:]
+        del self.next_state_values[:]
 
 
 class ActorCritic(nn.Module):
@@ -122,7 +127,8 @@ class ActorCritic(nn.Module):
 
 
 class PPO:
-    def __init__(self, state_dim, action_dim, lr_actor, lr_critic, gamma, K_epochs, eps_clip, has_continuous_action_space, action_std_init=0.6):
+    def __init__(self, state_dim, action_dim, lr_actor, lr_critic, gamma, K_epochs, eps_clip, has_continuous_action_space, action_std_init=0.6,
+                 gae_lambda=0.95, minibatch_size=64):
 
         self.has_continuous_action_space = has_continuous_action_space
 
@@ -132,6 +138,8 @@ class PPO:
         self.gamma = gamma
         self.eps_clip = eps_clip
         self.K_epochs = K_epochs
+        self.gae_lambda = gae_lambda
+        self.minibatch_size = minibatch_size
         
         self.buffer = RolloutBuffer()
 
@@ -197,52 +205,72 @@ class PPO:
 
             return action.item()
 
-    def update(self):
-        # Monte Carlo estimate of returns
-        rewards = []
-        discounted_reward = 0
-        for reward, is_terminal in zip(reversed(self.buffer.rewards), reversed(self.buffer.is_terminals)):
-            if is_terminal:
-                discounted_reward = 0
-            discounted_reward = reward + (self.gamma * discounted_reward)
-            rewards.insert(0, discounted_reward)
-            
-        # Normalizing the rewards
-        rewards = torch.tensor(rewards, dtype=torch.float32).to(device)
-        rewards = (rewards - rewards.mean()) / (rewards.std() + 1e-7)
+    def select_greedy_action(self, state):
+        # evaluation: mean action of the policy, no exploration noise, nothing stored in the buffer
+        with torch.no_grad():
+            state = torch.FloatTensor(state).to(device)
+            return self.policy_old.actor(state).cpu().numpy().flatten()
 
+    def store_transition(self, reward, next_state, is_terminal, is_truncated):
+        # call after env.step(); next_state's value is needed to bootstrap when an episode is cut
+        # by the time limit (is_truncated) or when the rollout ends mid-episode
+        with torch.no_grad():
+            next_value = self.policy_old.critic(torch.FloatTensor(next_state).to(device)).item()
+        self.buffer.rewards.append(reward)
+        self.buffer.is_terminals.append(is_terminal)
+        self.buffer.is_truncated.append(is_truncated)
+        self.buffer.next_state_values.append(next_value)
+
+    def update(self):
         # convert list to tensor
         old_states = torch.squeeze(torch.stack(self.buffer.states, dim=0)).detach().to(device)
         old_actions = torch.squeeze(torch.stack(self.buffer.actions, dim=0)).detach().to(device)
         old_logprobs = torch.squeeze(torch.stack(self.buffer.logprobs, dim=0)).detach().to(device)
         old_state_values = torch.squeeze(torch.stack(self.buffer.state_values, dim=0)).detach().to(device)
 
-        # calculate advantages
-        advantages = rewards.detach() - old_state_values.detach()
+        # Generalized Advantage Estimation (GAE). A true terminal has no future (value 0); a
+        # time-limit cut or the end of the rollout uses the critic's estimate of the next state.
+        n = len(self.buffer.rewards)
+        values = old_state_values.cpu().numpy()
+        advantages = np.zeros(n, dtype=np.float32)
+        last_advantage = 0.0
+        for t in reversed(range(n)):
+            not_terminal = 0.0 if self.buffer.is_terminals[t] else 1.0
+            delta = self.buffer.rewards[t] + self.gamma * self.buffer.next_state_values[t] * not_terminal - values[t]
+            episode_cut = self.buffer.is_terminals[t] or self.buffer.is_truncated[t] or t == n - 1
+            last_advantage = delta + (0.0 if episode_cut else self.gamma * self.gae_lambda * last_advantage)
+            advantages[t] = last_advantage
 
-        # Optimize policy for K epochs
+        # critic targets are NOT normalized (normalizing all-zero sparse batches erased the critic);
+        # only the advantages are
+        returns = torch.tensor(advantages + values, dtype=torch.float32).to(device)
+        advantages = torch.tensor(advantages, dtype=torch.float32).to(device)
+        advantages = (advantages - advantages.mean()) / (advantages.std() + 1e-8)
+
+        # Optimize policy for K epochs, in shuffled minibatches
         for _ in range(self.K_epochs):
+            for idx in torch.randperm(n).split(self.minibatch_size):
 
-            # Evaluating old actions and values
-            logprobs, state_values, dist_entropy = self.policy.evaluate(old_states, old_actions)
+                # Evaluating old actions and values
+                logprobs, state_values, dist_entropy = self.policy.evaluate(old_states[idx], old_actions[idx])
 
-            # match state_values tensor dimensions with rewards tensor
-            state_values = torch.squeeze(state_values)
-            
-            # Finding the ratio (pi_theta / pi_theta__old)
-            ratios = torch.exp(logprobs - old_logprobs.detach())
+                # match state_values tensor dimensions with returns tensor
+                state_values = state_values.squeeze(-1)
 
-            # Finding Surrogate Loss  
-            surr1 = ratios * advantages
-            surr2 = torch.clamp(ratios, 1-self.eps_clip, 1+self.eps_clip) * advantages
+                # Finding the ratio (pi_theta / pi_theta__old)
+                ratios = torch.exp(logprobs - old_logprobs[idx])
 
-            # final loss of clipped objective PPO
-            loss = -torch.min(surr1, surr2) + 0.5 * self.MseLoss(state_values, rewards) - 0.01 * dist_entropy
-            
-            # take gradient step
-            self.optimizer.zero_grad()
-            loss.mean().backward()
-            self.optimizer.step()
+                # Finding Surrogate Loss
+                surr1 = ratios * advantages[idx]
+                surr2 = torch.clamp(ratios, 1-self.eps_clip, 1+self.eps_clip) * advantages[idx]
+
+                # final loss of clipped objective PPO
+                loss = -torch.min(surr1, surr2) + 0.5 * self.MseLoss(state_values, returns[idx]) - 0.01 * dist_entropy
+
+                # take gradient step
+                self.optimizer.zero_grad()
+                loss.mean().backward()
+                self.optimizer.step()
             
         # Copy new weights into old policy
         self.policy_old.load_state_dict(self.policy.state_dict())

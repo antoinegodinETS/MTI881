@@ -25,7 +25,9 @@ fi
 
 # 4. mujoco-py a besoin de trouver MuJoCo au moment de l'import ; on masque aussi
 #    l'avertissement de D4RL sur CARLA (simulateur non utilisé ici)
-conda env config vars set -n mti881 LD_LIBRARY_PATH="$HOME/.mujoco/mujoco210/bin" D4RL_SUPPRESS_IMPORT_ERROR=1
+#    LD_PRELOAD de GLEW : sinon la fenêtre de rendu échoue ("GLEW initalization error: Missing GL version")
+conda env config vars set -n mti881 LD_LIBRARY_PATH="$HOME/.mujoco/mujoco210/bin" D4RL_SUPPRESS_IMPORT_ERROR=1 \
+    LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libGLEW.so
 
 # 5. Vérification (la première importation de mujoco_py compile son extension, ~1 min)
 conda activate mti881
