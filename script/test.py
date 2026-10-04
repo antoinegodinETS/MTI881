@@ -10,24 +10,23 @@ import gym
 import d4rl  # registers the maze2d-* environments
 
 from ppo import PPO
-from train import flatten_obs
+from train import flatten_obs, top_down_camera, ROOT
 
 
 #################################### Testing ###################################
-def test():
+def test(env_name="maze2d-umaze-v1", total_test_episodes=10, render=True):
+    # env_name : must match the env used in train.py (or --env on the command line)
+    # total_test_episodes : total num of testing episodes (or --episodes)
+    # render : render environment on screen, needs a display: WSLg / X server (--no_render to disable)
     print("============================================================================================")
 
     ################## hyperparameters ##################
 
-    env_name = "maze2d-umaze-v1"   # must match the env used in train.py
     has_continuous_action_space = True
-    max_ep_len = 300            # episode length set by D4RL (umaze: 300, medium: 600, large: 800)
+    max_ep_len = gym.spec(env_name).max_episode_steps   # episode length set by D4RL (umaze: 300, medium: 600, large: 800)
     action_std = 0.1            # unused for evaluation: the agent plays its mean action (no noise)
 
-    render = True               # render environment on screen (needs a display: WSLg / X server)
     frame_delay = 0.01          # if required; add delay b/w frames
-
-    total_test_episodes = 10    # total num of testing episodes
 
     K_epochs = 10               # update policy for K epochs (not used for testing)
     eps_clip = 0.2              # clip parameter for PPO
@@ -57,7 +56,7 @@ def test():
     random_seed = 1             #### set this to load a particular checkpoint trained on random seed
     run_num_pretrained = 0      #### set this to load a particular checkpoint num
 
-    directory = "PPO_preTrained" + '/' + env_name + '/'
+    directory = os.path.join(ROOT, "PPO_preTrained") + '/' + env_name + '/'
     checkpoint_path = directory + "PPO_{}_{}_{}.pth".format(env_name, random_seed, run_num_pretrained)
     print("loading network from : " + checkpoint_path)
 
@@ -88,9 +87,7 @@ def test():
                 env.render()
                 if ep == 1 and t == 1:
                     # D4RL leaves the camera at an angle; switch to a top-down view of the maze
-                    cam = env.unwrapped.viewer.cam
-                    cam.elevation, cam.azimuth = -90, 90
-                    cam.distance *= 0.75
+                    top_down_camera(env)
                 time.sleep(frame_delay)
 
             if done:
@@ -126,5 +123,11 @@ def test():
 
 
 if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description="Evaluate a trained PPO agent on D4RL Maze2D")
+    parser.add_argument("--env", default="maze2d-umaze-v1", help="maze2d-umaze-v1 / maze2d-medium-v1 / maze2d-large-v1")
+    parser.add_argument("--episodes", type=int, default=10, help="number of test episodes")
+    parser.add_argument("--no_render", action="store_true", help="no window (no display needed)")
+    args = parser.parse_args()
 
-    test()
+    test(args.env, args.episodes, not args.no_render)

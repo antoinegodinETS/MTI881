@@ -12,21 +12,34 @@ import d4rl  # registers the maze2d-* environments
 from ppo import PPO
 
 
+# repo root (parent of script/): logs and models live there, wherever the script is launched from
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def top_down_camera(env):
+    # top-down view framing the whole maze: wall (i, j) sits at world (i+1, j+1), 1 unit wide
+    rows, cols = env.unwrapped.maze_arr.shape
+    cam = env.unwrapped.viewer.cam
+    cam.lookat[:] = [(rows + 1) / 2, (cols + 1) / 2, 0]
+    cam.elevation, cam.azimuth = -90, 90
+    cam.distance = (max(rows, cols) + 0.6) / 0.828    # 0.828 = 2 * tan(45 deg field of view / 2)
+
+
 def flatten_obs(obs, env):
     # maze2d observes [x, y, vx, vy]; append the goal so the policy sees [x, y, vx, vy, goal_x, goal_y]
     return np.concatenate([obs, env.unwrapped.get_target()]).astype(np.float32)
 
 ################################### Training ###################################
-def train():
+def train(env_name="maze2d-medium-v1", max_training_timesteps=int(1e6)):
+    # env_name : D4RL Maze2D, maze2d-umaze-v1 / maze2d-medium-v1 / maze2d-large-v1 (or --env on the command line)
+    # max_training_timesteps : break training loop if timeteps > max_training_timesteps (or --steps)
     print("============================================================================================")
 
     ####### initialize environment hyperparameters ######
-    env_name = "maze2d-umaze-v1"        # D4RL Maze2D: maze2d-umaze-v1 / maze2d-medium-v1 / maze2d-large-v1
-
     has_continuous_action_space = True  # continuous action space; else discrete
 
-    max_ep_len = 300                    # episode length set by D4RL (umaze: 300, medium: 600, large: 800)
-    max_training_timesteps = int(1e6)   # break training loop if timeteps > max_training_timesteps
+    # episode length set by D4RL (umaze: 300, medium: 600, large: 800), read from the env so it always matches
+    max_ep_len = gym.spec(env_name).max_episode_steps
 
     print_freq = max_ep_len * 10        # print avg reward in the interval (in num timesteps)
     log_freq = max_ep_len * 2           # log avg reward in the interval (in num timesteps)
@@ -75,7 +88,7 @@ def train():
     ###################### logging ######################
 
     #### log files for multiple runs are NOT overwritten
-    log_dir = "PPO_logs"
+    log_dir = os.path.join(ROOT, "PPO_logs")
     if not os.path.exists(log_dir):
           os.makedirs(log_dir)
 
@@ -98,7 +111,7 @@ def train():
     ################### checkpointing ###################
     run_num_pretrained = 0      #### change this to prevent overwriting weights in same env_name folder
 
-    directory = "PPO_preTrained"
+    directory = os.path.join(ROOT, "PPO_preTrained")
     if not os.path.exists(directory):
           os.makedirs(directory)
 
@@ -206,7 +219,7 @@ def train():
 
             # maze2d never really ends: done only comes from the time limit (a truncation), so the
             # update bootstraps from the critic there instead of treating it as the end of the task
-            truncated = info.get("TimeLimit.truncated", False)
+            truncated = info.get("TimeLimit.truncated", False) or (t == max_ep_len and not done)
             ppo_agent.store_transition(reward, state, done and not truncated, truncated)
 
             time_step +=1
@@ -295,5 +308,10 @@ def train():
 
 
 if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description="Train PPO on D4RL Maze2D")
+    parser.add_argument("--env", default="maze2d-medium-v1", help="maze2d-umaze-v1 / maze2d-medium-v1 / maze2d-large-v1")
+    parser.add_argument("--steps", type=int, default=int(1e6), help="total training timesteps")
+    args = parser.parse_args()
 
-    train()
+    train(args.env, args.steps)
