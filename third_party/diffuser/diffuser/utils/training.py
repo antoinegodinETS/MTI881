@@ -5,7 +5,7 @@ import torch
 import einops
 import pdb
 
-from .arrays import batch_to_device, to_np, to_device, apply_dict
+from .arrays import batch_to_device, to_np, to_device, apply_dict, DEVICE
 from .timer import Timer
 from .cloud import sync_logs
 
@@ -206,7 +206,7 @@ class Trainer(object):
 
             ## get a single datapoint
             batch = self.dataloader_vis.__next__()
-            conditions = to_device(batch.conditions, 'cuda:0')
+            conditions = to_device(batch.conditions, DEVICE)
 
             ## repeat each item in conditions `n_samples` times
             conditions = apply_dict(

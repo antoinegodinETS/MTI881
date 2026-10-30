@@ -112,6 +112,8 @@ maze2d_umaze_v1 = {
     'diffusion': {
         'horizon': 128,
         'n_diffusion_steps': 64,
+        ## longest umaze segment is 3992 steps; the 40000 default exhausts 7 GB of RAM
+        'max_path_length': 4096,
     },
     'plan': {
         'horizon': 128,
