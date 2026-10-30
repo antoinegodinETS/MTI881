@@ -48,15 +48,92 @@ python script/record.py --env <env>                           # enregistre 4 ép
 - **Attention** : relancer `train.py` sur un labyrinthe écrase le modèle fourni pour ce labyrinthe ;
   changer `run_num_pretrained` dans `train.py` pour le conserver.
 
+## Diffuser
+
+Diffuser n'est pas réimplémenté : le code vient du dépôt d'origine (branche `maze2d`) et se trouve dans
+`third_party/diffuser/`. [`UPSTREAM.md`](third_party/diffuser/UPSTREAM.md) donne le commit, la licence (MIT)
+et la liste exacte des modifications. Le code de l'équipe se limite à deux scripts :
+
+```bash
+python script/train_diffuser.py --env <env> [--steps 50000] [--saves 10]   # entraîne Diffuser
+python script/test_diffuser.py --env <env> [--episodes 10] [--epoch N]     # planifie et évalue dans l'environnement
+```
+
+- `test_diffuser.py` planifie une fois par épisode, puis suit le plan dans le vrai environnement avec le
+  contrôleur de Diffuser. Il affiche le taux de réussite et le score normalisé D4RL, mesurés comme dans
+  `test.py` (au but au dernier pas), et écrit le détail dans `Diffuser_logs/<env>/`.
+- Les hyperparamètres sont ceux de `third_party/diffuser/config/maze2d.py` (umaze : horizon 128,
+  64 pas de diffusion). L'entraînement d'origine compte 2 000 000 de pas : compter ~13 jours sur CPU
+  (1,7 pas/s sur 4 cœurs), d'où la valeur par défaut plus courte de `--steps`.
+- Poids dans `Diffuser_preTrained/<env>/diffusion/H<horizon>_T<diffusion>/state_<N>.pt` (~30 Mo chacun, non
+  versionnés) ; `--logbase <dossier>` les place ailleurs, et les deux scripts doivent recevoir le même.
+  La première exécution télécharge le jeu de données D4RL (35 Mo pour umaze) dans `~/.d4rl/datasets`,
+  ou dans `D4RL_DATASET_DIR` si cette variable est définie.
+- `state_<N>.pt` est réécrit tous les 1000 pas jusqu'à la prochaine étiquette : le pas réel est affiché à
+  l'évaluation. Pendant l'entraînement, n'évaluer que les étiquettes qui ont déjà une suivante.
+- **Attention** : relancer `train_diffuser.py` avec le même `--logbase` écrase les poids existants.
+
+### Entraînement sur GPU
+
+**Rien de cette section n'a été exécuté sur un GPU** : le projet a été développé sur une machine sans GPU.
+Seules des vérifications indirectes ont été faites : `environment-gpu.yml` s'installe de zéro, l'entraînement
+et l'évaluation y tournent sans GPU (repli sur le CPU), ce `torch` (2.8.0+cu129) est compilé pour `sm_75`,
+l'architecture de la RTX 2060, et le code a été relu pour un périphérique CUDA. Le débit, la mémoire utilisée
+et l'entraînement sur une vraie carte restent à mesurer.
+
+```bash
+# 1. Dans Ubuntu (WSL). Sous Windows, installer un pilote NVIDIA récent pour la RTX 2060 ;
+#    ne pas installer de pilote ni CUDA dans Ubuntu. Cette commande doit lister la carte :
+nvidia-smi
+
+# 2. Installation, avec Miniconda déjà installé dans Ubuntu (voir Installation)
+git clone --branch fm/mti881-diffuser-umaze https://github.com/Larolivier/MTI881.git
+cd MTI881
+bash setup_wsl.sh environment-gpu.yml
+conda activate mti881-gpu    # à chaque nouveau terminal
+
+# 3. Vérification : doit afficher True, puis le nom de la carte
+python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+
+# 4. Mesure du débit (~1 min sur GPU)
+python -u script/train_diffuser.py --steps 1000 --saves 1 --logbase /tmp/diffuser_debit | grep -E '^device|^gpu memory|^[0-9]+: '
+
+# 5. Entraînement complet, un poids tous les 20 000 pas (~3 Go au total)
+mkdir -p Diffuser_logs/maze2d-umaze-v1
+nohup python -u script/train_diffuser.py --steps 2000000 --saves 100 \
+    > Diffuser_logs/maze2d-umaze-v1/train_gpu.log 2>&1 &
+tail -f Diffuser_logs/maze2d-umaze-v1/train_gpu.log | grep -E '^[0-9]+: '   # Ctrl+C n'arrête que l'affichage
+
+# 6. Évaluation d'un poids, sans attendre la fin (ici le premier, sur CPU pour laisser le GPU à l'entraînement)
+CUDA_VISIBLE_DEVICES= python script/test_diffuser.py --epoch 20000 --episodes 100
+```
+
+- **Débit** : la mesure doit afficher `device : cuda`. Chaque ligne se termine par `t:`, la durée de 100 pas
+  en secondes (ignorer la première) : le débit vaut `100 / t` pas/s et la durée totale `2 000 000 / débit`.
+  Repère CPU : `t: 58`. Si la ligne indique `device : cpu`, ne pas lancer l'étape 5.
+- **Mémoire vidéo** : une RTX 2060 a 6 Go ou 12 Go selon le modèle. La mesure se termine par
+  `gpu memory : peak X GB of Y GB`, le pic réservé par PyTorch et la mémoire de la carte. Vérifier que X reste
+  bien sous Y avant de lancer l'étape 5 ; ce pic n'a pas encore été mesuré sur une vraie carte.
+- **Poids** : `Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64/state_<N>.pt`, avec `N` = 0, 20000,
+  40000, etc. `--epoch 20000` n'est complet qu'une fois `state_40000.pt` créé. Pour évaluer sur une autre
+  machine, copier tout le dossier `H128_T64/` (les `.pkl` et le `.pt`), puis passer `--logbase` : un modèle
+  entraîné sur GPU se charge aussi sur CPU.
+- **Reprise : non prise en charge.** Le code d'origine n'enregistre pas l'état de l'optimiseur et repart
+  toujours du pas 0. Après une interruption, les poids déjà écrits restent évaluables, mais il faut
+  recommencer l'entraînement, avec un autre `--logbase` pour ne pas les écraser. Empêcher la mise en veille
+  de Windows pendant l'entraînement : elle interrompt WSL.
+
 ## Structure
 
 ```
-script/          # ppo.py (agent PPO), train.py, test.py, record.py
+script/          # ppo.py (agent PPO), train.py, test.py, record.py ; train_diffuser.py, test_diffuser.py
+third_party/     # code réutilisé : diffuser/ (voir UPSTREAM.md)
 video/           # PPO_<env>.gif : l'agent entraîné en action, un GIF par labyrinthe
 documentation/   # énoncé du projet et proposition (PDF)
 PPO_logs/  PPO_preTrained/   # journaux et modèles entraînés fournis
+Diffuser_logs/   # évaluations de Diffuser ; Diffuser_preTrained/ (poids, non versionnés)
 setup_wsl.sh     # installation dans WSL
-environment.yml  # environnement conda mti881
+environment.yml  # environnement conda mti881 ; environment-gpu.yml : variante CUDA mti881-gpu
 ```
 
 ## Dépannage
@@ -96,6 +173,8 @@ les 2 cellules voisines du but (score 18,3).
 ## Crédits et références
 
 Le code PPO est adapté de [nikhilbarhate99/PPO-PyTorch](https://github.com/nikhilbarhate99/PPO-PyTorch).
+Le code de Diffuser est repris tel quel dans `third_party/diffuser/` (licence MIT), avec de petites
+modifications listées dans [`UPSTREAM.md`](third_party/diffuser/UPSTREAM.md).
 
 - Diffuser (article) : <https://arxiv.org/abs/2205.09991>
 - Diffuser (dépôt) : <https://github.com/jannerm/diffuser>

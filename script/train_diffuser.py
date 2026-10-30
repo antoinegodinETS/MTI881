@@ -29,11 +29,14 @@ if __name__ == '__main__':
 
     set_seed(args.seed)
 
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    print("device : " + device)
+
     # upstream reads its flags from the command line; sample_freq 0 skips the slow sample renders on CPU
     sys.argv = [os.path.join(DIFFUSER_DIR, "scripts", "train.py"),
                 "--config", "config.maze2d",
                 "--dataset", args.env,
-                "--device", "cuda" if torch.cuda.is_available() else "cpu",
+                "--device", device,
                 "--logbase", args.logbase,
                 "--n_train_steps", str(args.steps),
                 "--n_saves", str(args.saves),
@@ -41,3 +44,7 @@ if __name__ == '__main__':
                 "--sample_freq", "0"] + extras
 
     runpy.run_path(sys.argv[0], run_name="__main__")
+
+    if device == "cuda":
+        print("gpu memory : peak {:.2f} GB of {:.2f} GB".format(
+            torch.cuda.max_memory_reserved() / 1e9, torch.cuda.get_device_properties(0).total_memory / 1e9))

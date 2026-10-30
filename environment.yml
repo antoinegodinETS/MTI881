@@ -18,3 +18,8 @@ dependencies:
       - d4rl @ git+https://github.com/Farama-Foundation/D4RL@master
       - matplotlib
       - pandas
+      # Diffuser (third_party/diffuser)
+      - einops
+      - typed-argument-parser
+      - gitpython
+      - scikit-video
