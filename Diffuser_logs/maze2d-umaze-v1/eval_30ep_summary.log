@@ -1,0 +1,5 @@
+EVAL label=5000 episodes : 30 (training step 9000, seed 1) average normalized score : 125.1 success rate (at goal at end) : 1.0 reached goal rate : 1.0 
+EVAL label=10000 episodes : 30 (training step 14000, seed 1) average normalized score : 121.8 success rate (at goal at end) : 1.0 reached goal rate : 1.0 
+EVAL label=15000 episodes : 30 (training step 19000, seed 1) average normalized score : 121.3 success rate (at goal at end) : 1.0 reached goal rate : 1.0 
+EVAL label=20000 episodes : 30 (training step 24000, seed 1) average normalized score : 121.0 success rate (at goal at end) : 1.0 reached goal rate : 1.0 
+EVAL label=25000 episodes : 30 (training step 29000, seed 1) average normalized score : 121.3 success rate (at goal at end) : 1.0 reached goal rate : 1.0 

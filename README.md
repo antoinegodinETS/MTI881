@@ -75,7 +75,7 @@ python script/test_diffuser.py --env <env> [--episodes 10] [--epoch N]     # pla
 
 ### Entraînement sur GPU
 
-**Rien de cette section n'a été exécuté sur un GPU** : le projet a été développé sur une machine sans GPU.
+**Cette section a été rédigée sans GPU** : aucune de ces commandes n'avait été exécutée sur une carte au moment de l'écrire.
 Seules des vérifications indirectes ont été faites : `environment-gpu.yml` s'installe de zéro, l'entraînement
 et l'évaluation y tournent sans GPU (repli sur le CPU), ce `torch` (2.8.0+cu129) est compilé pour `sm_75`,
 l'architecture de la RTX 2060, et le code a été relu pour un périphérique CUDA. Le débit, la mémoire utilisée
@@ -145,6 +145,8 @@ environment.yml  # environnement conda mti881 ; environment-gpu.yml : variante C
 
 ## Résultats actuels
 
+### PPO
+
 Modèles PPO fournis (`PPO_preTrained/<env>/PPO_<env>_1_0.pth`), 1 M pas chacun, seed 1, paramètres par
 défaut de `train.py`. Évaluation sur 100 épisodes, sans bruit d'exploration :
 
@@ -169,6 +171,31 @@ Paramètres clés (choisis par un balayage sur umaze, 5 seeds × 300 k pas) : lo
 10 époques en mini-lots de 64, GAE (λ = 0,95) avec amorçage à la limite de temps, `gamma = 0.995`.
 L'ancien modèle umaze (`..._0_0.pth`, 1200 pas × 80 époques, `gamma = 0.99`) ne réussissait que depuis
 les 2 cellules voisines du but (score 18,3).
+
+### Diffuser
+
+Modèle `maze2d-umaze-v1` entraîné sur CPU (seed 1, paramètres d'origine). L'entraînement lancé avec
+`python script/train_diffuser.py --steps 50000 --saves 10` a été arrêté volontairement à 34 400 pas, soit
+moins de 2 % des 2 M de pas d'origine ; le dernier poids complet date du pas 34 000. Évaluation sur
+100 épisodes (`test_diffuser.py --seed 1`, mêmes positions de départ), réussite mesurée comme pour PPO :
+
+| Pas d'entraînement | Réussite (au but au dernier pas) | Score normalisé D4RL (± erreur-type) |
+|---|---|---|
+| 0 (non entraîné) | 26 % | -0,5 |
+| 9 000 | 94 % | 112,5 ± 4,0 |
+| **34 000** | **100 %** | **108,8 ± 4,4** |
+
+Référence de l'article : 113,9 ± 3,1.
+
+- **Non entraîné** : le contrôleur va droit vers le but, d'où des réussites seulement depuis la cellule du but et sa voisine.
+- **Pas 9 000** : les 6 échecs viennent tous de la cellule la plus éloignée, (3, 1), à 8 réussites sur 14.
+- **Pas 34 000** : (3, 1) passe à 14 sur 14, mais de justesse. L'agent y reste en moyenne 37 pas au but,
+  contre 179 à 218 pas depuis les autres cellules, et il arrive au plus tard vers le pas 293 sur 300.
+  Le score plus bas qu'au pas 9 000 reste dans l'erreur-type.
+- Ces résultats ne servent pas encore à comparer Diffuser et PPO : entraînement court, une seule seed.
+  Les poids ne sont pas versionnés ; détails par épisode et journal d'entraînement dans
+  `Diffuser_logs/maze2d-umaze-v1/`. `eval_30ep_summary.log` (30 épisodes par poids) est trop court pour
+  conclure : il donnait 100 % au pas 9 000.
 
 ## Crédits et références
 
