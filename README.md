@@ -131,7 +131,7 @@ third_party/     # code réutilisé : diffuser/ (voir UPSTREAM.md)
 video/           # PPO_<env>.gif : l'agent entraîné en action, un GIF par labyrinthe
 documentation/   # énoncé du projet et proposition (PDF)
 PPO_logs/  PPO_preTrained/   # journaux et modèles entraînés fournis
-Diffuser_logs/   # évaluations de Diffuser ; Diffuser_preTrained/ (poids, non versionnés)
+Diffuser_logs/   # évaluations de Diffuser ; Diffuser_preTrained/ (poids, seul le dernier d'umaze est versionné)
 setup_wsl.sh     # installation dans WSL
 environment.yml  # environnement conda mti881 ; environment-gpu.yml : variante CUDA mti881-gpu
 ```
@@ -193,9 +193,18 @@ Référence de l'article : 113,9 ± 3,1.
   contre 179 à 218 pas depuis les autres cellules, et il arrive au plus tard vers le pas 293 sur 300.
   Le score plus bas qu'au pas 9 000 reste dans l'erreur-type.
 - Ces résultats ne servent pas encore à comparer Diffuser et PPO : entraînement court, une seule seed.
-  Les poids ne sont pas versionnés ; détails par épisode et journal d'entraînement dans
+  Les poids de cet entraînement sur CPU ne sont pas versionnés ; détails par épisode et journal d'entraînement dans
   `Diffuser_logs/maze2d-umaze-v1/`. `eval_30ep_summary.log` (30 épisodes par poids) est trop court pour
   conclure : il donnait 100 % au pas 9 000.
+
+Un entraînement complet de `maze2d-umaze-v1` a ensuite été réalisé sur une RTX 2060 (2 000 000 de pas, seed 1,
+~21 pas/s, ~26 h, pic de 1,02 Go de mémoire vidéo ; journal : `Diffuser_logs/maze2d-umaze-v1/train_gpu.log`).
+Son dernier poids est versionné dans `Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64/`, avec les
+fichiers de configuration nécessaires à son chargement. Il n'a pas encore été évalué :
+
+```bash
+python script/test_diffuser.py --episodes 100
+```
 
 ## Crédits et références
 
