@@ -65,8 +65,8 @@ python script/test_diffuser.py --env <env> [--episodes 10] [--epoch N]     # pla
 - Les hyperparamètres sont ceux de `third_party/diffuser/config/maze2d.py` (umaze : horizon 128,
   64 pas de diffusion). L'entraînement d'origine compte 2 000 000 de pas : compter ~13 jours sur CPU
   (1,7 pas/s sur 4 cœurs), d'où la valeur par défaut plus courte de `--steps`.
-- Poids dans `Diffuser_preTrained/<env>/diffusion/H<horizon>_T<diffusion>/state_<N>.pt` (~30 Mo chacun, non
-  versionnés) ; `--logbase <dossier>` les place ailleurs, et les deux scripts doivent recevoir le même.
+- Poids dans `Diffuser_preTrained/<env>/diffusion/H<horizon>_T<diffusion>/state_<N>.pt` (~30 Mo chacun ;
+  seul le dernier d'umaze est versionné) ; `--logbase <dossier>` les place ailleurs, et les deux scripts doivent recevoir le même.
   La première exécution télécharge le jeu de données D4RL (35 Mo pour umaze) dans `~/.d4rl/datasets`,
   ou dans `D4RL_DATASET_DIR` si cette variable est définie.
 - `state_<N>.pt` est réécrit tous les 1000 pas jusqu'à la prochaine étiquette : le pas réel est affiché à
