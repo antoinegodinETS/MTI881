@@ -157,7 +157,29 @@ wall ("touching a wall" in the title).
 What they do not show: **no multimodality, and they do not allow concluding that there is none**.
 umaze has only one path to the goal: plans that all look alike are expected there. A dedicated
 experiment would be needed, on a maze with several paths (medium or large, with a start and a goal chosen
-for that). No figure has been produced yet for medium or large.
+for that): the medium and large figures below are a first look, not that experiment.
+
+The same three figures for medium and large, with the versioned checkpoints `state_480000.pt` (actual step
+499,000, seed 1). Each `plan_samples` start has two routes of the same length to the goal around a wall block:
+
+- medium: [`plan_vs_executed`](../figures/maze2d-medium-v1_plan_vs_executed_step499000_seed1.png) from
+  (1, 1), (5, 1), (1, 6) and (6, 3): all four reach the goal, with no plan state in a wall.
+  [`plan_samples`](../figures/maze2d-medium-v1_plan_samples_start5-1_step499000_seed1.png) from (5, 1), the start
+  of both evaluation failures: 6 of the 12 plans go around the central block by the top (row 3), 3 by the bottom
+  (row 6) and 3 cut diagonally through the corner of wall cell (5, 2); 8 plans touch a wall, 5 of them only at the
+  corner of (3, 1). [`denoising`](../figures/maze2d-medium-v1_denoising_start1-1_step499000_seed1.png) from (1, 1),
+  t = 256 to 0.
+- large: [`plan_vs_executed`](../figures/maze2d-large-v1_plan_vs_executed_step499000_seed1.png) from (7, 1),
+  (1, 1), (1, 8) and (5, 4): (7, 1), the farthest cell (18 cells, 3 failures in the evaluation), fails again: its
+  plan has 14 states in a wall and the executed path never reaches the goal; the other three succeed.
+  [`plan_samples`](../figures/maze2d-large-v1_plan_samples_start1-8_step499000_seed1.png) from (1, 8): 9 of the
+  12 plans take the left route (column 6), 3 the right route (column 10). 4 plans touch a wall, and 2 of them
+  go through walls (37 and 49 plan states in a wall). [`denoising`](../figures/maze2d-large-v1_denoising_start7-1_step499000_seed1.png)
+  from (7, 1), t = 256 to 0.
+
+So on medium and large, the 12 plans from one start do not all take the same route: the samples cover both
+routes to the goal. This is one start per maze and one seed, without a count of how often each route is
+executed successfully.
 
 ## Training details
 
@@ -222,4 +244,4 @@ Logs: [umaze](../Diffuser_logs/maze2d-umaze-v1/train_gpu.log),
 - **PPO**: 100-episode evaluations and sweep not saved to files (see [PPO](#ppo)).
 - **PPO evaluation seeding**: the reported PPO numbers come from unseeded evaluation runs, so their start
   positions differ from Diffuser's; a seeded multi-seed evaluation is pending.
-- **Multimodality** not tested (see [Plan figures](#plan-figures-and-multimodality)).
+- **Multimodality** not measured: only one start per maze and one seed are shown on medium and large (see [Plan figures](#plan-figures-and-multimodality)).

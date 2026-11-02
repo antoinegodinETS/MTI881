@@ -28,8 +28,8 @@ CELLS = {
         panels=[64, 56, 48, 40, 32, 24, 16, 8, 4, 0],
     ),
     'maze2d-medium-v1': dict(
-        # (1, 1) is the farthest cell; (5, 1), where both failures of the evaluation started, has two routes of
-        # 10 cells to the goal, around the wall block in the middle: by row 3 or by row 6
+        # (1, 1) and (5, 1) are the farthest cells (10 cells); (5, 1), where both failures of the evaluation
+        # started, has two routes of 10 cells to the goal, around the wall block in the middle: by row 3 or by row 6
         executed=[(1, 1), (5, 1), (1, 6), (6, 3)],
         sampled=[(5, 1)],
         denoising=(1, 1),

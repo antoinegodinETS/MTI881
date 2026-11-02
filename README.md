@@ -140,15 +140,18 @@ python script/test_diffuser.py --env maze2d-large-v1 --episodes 100
 ### Figures des plans
 
 ```bash
-python script/plot_diffuser_plans.py [--seed 1] [--out figures]   # ~1 min sur CPU, avec le dernier poids d'umaze
+python script/plot_diffuser_plans.py [--seed 1] [--out figures]   # umaze, ~20 s sur CPU, avec le dernier poids
+python script/plot_diffuser_plans.py --env maze2d-medium-v1      # ~1 min 15 s sur CPU
+python script/plot_diffuser_plans.py --env maze2d-large-v1       # ~2 min sur CPU
 ```
 
-Écrit quatre PNG sur le plan du labyrinthe, avec le pas réel et la seed dans le titre et le nom de fichier ;
-trois sont versionnés dans `figures/` :
+Écrit des PNG sur le plan du labyrinthe, avec le pas réel et la seed dans le titre et le nom de fichier (et le nom
+du labyrinthe pour medium et large) ; trois par labyrinthe sont versionnés dans `figures/` :
 
-- `plan_vs_executed_*` : plan et trajet réellement exécuté depuis quatre cellules, dont (3, 1) ;
-- `plan_samples_start*` : 12 plans tirés avec le même départ et le même but, sans sélection ; le titre mesure leur écart ;
-- `denoising_start*` : un même plan, du bruit (t = 64) au plan final (t = 0).
+- `plan_vs_executed_*` : plan et trajet réellement exécuté depuis quatre cellules, dont la plus éloignée du but ;
+- `plan_samples_start*` : 12 plans tirés avec le même départ et le même but, sans sélection ; le titre mesure leur
+  écart (medium et large : un départ d'où deux chemins de même longueur mènent au but) ;
+- `denoising_start*` : un même plan, du bruit (t = 64 sur umaze, 256 sur medium et large) au plan final (t = 0).
 
 ## Graphes d'entraînement (TensorBoard)
 
