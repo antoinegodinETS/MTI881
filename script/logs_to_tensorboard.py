@@ -9,15 +9,20 @@ from torch.utils.tensorboard import SummaryWriter
 
 # repo root (parent of script/): logs are read from there, wherever the script is launched from
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DIFFUSER_LOGS = os.path.join(ROOT, "Diffuser_logs", "maze2d-umaze-v1")
+DIFFUSER_LOGS = os.path.join(ROOT, "Diffuser_logs")
 PPO_LOGS = os.path.join(ROOT, "PPO_logs")
 
-GPU_RUN = "diffuser_umaze_gpu_seed1"
-CPU_RUN = "diffuser_umaze_cpu_seed1"
+# one TensorBoard run per GPU training, named diffuser_<maze>_gpu_seed1; its evaluations are found from the
+# eval_step<step>_seed<seed>.csv file names, where step is the true training step printed by test_diffuser.py
+# (not the state_<label>.pt label). The CPU training of umaze is left out of TensorBoard on purpose.
+MAZES = ("umaze", "medium", "large")
 
-# the training that produced each evaluated checkpoint; the step in the file name is the true training step
-# printed by test_diffuser.py, not the state_<label>.pt label. Step 0 comes from a separate 1-step run.
-EVAL_RUNS = {0: CPU_RUN, 9000: CPU_RUN, 34000: CPU_RUN, 1999000: GPU_RUN}
+# evaluations of the CPU training, kept in Diffuser_logs/ but not shown next to the GPU curves
+CPU_EVAL_STEPS = {"umaze": {9000, 34000}}
+# step 0 is not a checkpoint of the GPU training: it comes from a separate 1-step run, i.e. untrained weights
+UNTRAINED_NOTE = ("Step 0 of the eval_* curves is an untrained model (weights from a separate 1-step run), "
+                  "not a checkpoint of this training.")
+EVAL_FILE = re.compile(r"eval_step(\d+)_seed(\d+)\.csv")
 
 PPO_RUNS = {"ppo_umaze_log_1": "maze2d-umaze-v1/PPO_maze2d-umaze-v1_log_1.csv",
             "ppo_umaze_log_0_old_params": "maze2d-umaze-v1/PPO_maze2d-umaze-v1_log_0.csv",
@@ -26,9 +31,6 @@ PPO_RUNS = {"ppo_umaze_log_1": "maze2d-umaze-v1/PPO_maze2d-umaze-v1_log_1.csv",
 
 # the only lines kept from a Diffuser log; the warnings and config dumps around them never match
 TRAIN_LINE = re.compile(r"(\d+):\s+(-?[\d.]+) \| a0_loss:\s+(-?[\d.]+) \| t:\s+(-?[\d.]+)")
-EVAL_30EP_LINE = re.compile(r"EVAL label=\d+ episodes : (\d+) \(training step (\d+), seed 1\) "
-                            r"average normalized score : (-?[\d.]+) success rate \(at goal at end\) : ([\d.]+) "
-                            r"reached goal rate : ([\d.]+)")
 
 STALL_FACTOR = 10           # a 100-step interval this many times longer than the median is a stall, not throughput
 STEPS_PER_EPOCH = 10000     # n_steps_per_epoch: upstream restarts its timer at each multiple of this
@@ -69,54 +71,52 @@ def add_scalars(writer, tag, points):
         writer.add_scalar(tag, value, step, walltime=0)
 
 
-def add_eval(writer, prefix, step, success, reached, score):
-    add_scalars(writer, prefix + "/success_rate", [(step, success)])
-    add_scalars(writer, prefix + "/reached_rate", [(step, reached)])
-    add_scalars(writer, prefix + "/normalized_score_mean", [(step, score)])
+def add_csv_eval(writer, prefix, step, path):
+    # 100-episode evaluation: per-episode CSV file written by test_diffuser.py
+    with open(path, newline="") as f:
+        rows = list(csv.DictReader(f))
+    scores = [float(row["score"]) for row in rows]
+    prefix = prefix.format(episodes=len(rows))
+    add_scalars(writer, prefix + "/success_rate", [(step, sum(int(row["success"]) for row in rows) / len(rows))])
+    add_scalars(writer, prefix + "/reached_rate", [(step, sum(int(row["reached"]) for row in rows) / len(rows))])
+    add_scalars(writer, prefix + "/normalized_score_mean", [(step, statistics.mean(scores))])
+    add_scalars(writer, prefix + "/normalized_score_stderr", [(step, statistics.stdev(scores) / len(scores) ** 0.5)])
+    return len(rows)
 
 
 def convert_diffuser(out_dir):
-    writers = {}
-    for run, log in ((GPU_RUN, "train_gpu.log"), (CPU_RUN, "train_seed1.log")):
-        rows = parse_train_log(os.path.join(DIFFUSER_LOGS, log))
+    for maze in MAZES:
+        maze_logs = os.path.join(DIFFUSER_LOGS, "maze2d-{}-v1".format(maze))
+        log = os.path.join(maze_logs, "train_gpu.log")
+        if not os.path.exists(log):
+            continue
+        run = "diffuser_{}_gpu_seed1".format(maze)
+        rows = parse_train_log(log)
         kept, stalls = split_timing(rows)
-        writers[run] = writer = open_run(out_dir, run)
+        writer = open_run(out_dir, run)
 
         add_scalars(writer, "train/logged_loss_last_batch_div_by_2", [(row[0], row[1]) for row in rows])
         add_scalars(writer, "train/a0_loss_last_batch", [(row[0], row[2]) for row in rows])
         add_scalars(writer, "timing/seconds_per_100_steps_excl_stalls_and_epoch_starts", kept)
 
         print("{} : {} log lines, steps {} to {}".format(run, len(rows), rows[0][0], rows[-1][0]))
+        print("  median throughput : {:.1f} steps/s".format(100 / statistics.median(t for _, t in kept)))
         print("  training time excluding stalls : {:.1f} h".format(sum(t for _, t in kept) / 3600))
         for step, t in stalls:
             print("  stall left out of the timing curve : {:.0f} s at step {}".format(t, step))
 
-    # 100-episode evaluations: per-episode CSV files
-    evals = {int(re.search(r"eval_step(\d+)_seed1", path)[1]): path
-             for path in glob.glob(os.path.join(DIFFUSER_LOGS, "eval_step*_seed1.csv"))}
-    for step, path in sorted(evals.items()):    # TensorBoard drops points written out of step order
-        with open(path, newline="") as f:
-            rows = list(csv.DictReader(f))
-        scores = [float(row["score"]) for row in rows]
-        prefix = "eval_{}ep".format(len(rows))
-        writer = writers[EVAL_RUNS[step]]
-        add_eval(writer, prefix, step,
-                 sum(int(row["success"]) for row in rows) / len(rows),
-                 sum(int(row["reached"]) for row in rows) / len(rows),
-                 statistics.mean(scores))
-        add_scalars(writer, prefix + "/normalized_score_stderr",
-                    [(step, statistics.stdev(scores) / len(scores) ** 0.5)])
-        print("{} : {} episodes at training step {}".format(EVAL_RUNS[step], len(rows), step))
-
-    # 30-episode evaluations: only the rounded averages exist, all from the CPU training
-    with open(os.path.join(DIFFUSER_LOGS, "eval_30ep_summary.log")) as f:
-        for match in filter(None, (EVAL_30EP_LINE.fullmatch(line.strip()) for line in f)):
-            episodes, step = int(match[1]), int(match[2])
-            add_eval(writers[CPU_RUN], "eval_{}ep".format(episodes), step,
-                     float(match[4]), float(match[5]), float(match[3]))
-            print("{} : {} episodes at training step {}".format(CPU_RUN, episodes, step))
-
-    for writer in writers.values():
+        evals = {}
+        for name in os.listdir(maze_logs):
+            match = EVAL_FILE.fullmatch(name)
+            if match and int(match[1]) not in CPU_EVAL_STEPS.get(maze, ()):
+                evals[int(match[1]), int(match[2])] = os.path.join(maze_logs, name)
+        for (step, seed), path in sorted(evals.items()):    # TensorBoard drops points written out of step order
+            prefix = "eval_{episodes}ep" + ("" if seed == 1 else "_seed{}".format(seed))
+            episodes = add_csv_eval(writer, prefix, step, path)
+            print("  {} episodes at training step {}, seed {}{}".format(
+                episodes, step, seed, " (untrained)" if step == 0 else ""))
+        if any(step == 0 for step, _ in evals):
+            writer.add_text("notes", UNTRAINED_NOTE, 0, walltime=0)
         writer.close()
 
 
