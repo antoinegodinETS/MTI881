@@ -1,133 +1,135 @@
-# Planification par diffusion versus apprentissage par renforcement classique
+# Diffusion planning versus classical reinforcement learning
 
-Projet de session MTI881 (ÉTS, automne 2026) — Antoine Godin et Olivier Laroche.
-Comparaison de Diffuser (planification par diffusion) et d'une baseline PPO sur le labyrinthe
-D4RL Maze2D, à récompense éparse (état : position, vitesse et but ; action : force 2D ; récompense 1 au but).
+MTI881 term project (ÉTS, fall 2026) — Antoine Godin and Olivier Laroche.
+Comparison of Diffuser (diffusion planning) and a PPO baseline on the D4RL Maze2D maze, with sparse
+reward (state: position, velocity and goal; action: 2D force; reward 1 at the goal).
 
-Résultats, analyse et limites : [`documentation/resultats.md`](documentation/resultats.md).
+Results, analysis and limitations: [`documentation/resultats.md`](documentation/resultats.md).
+What is done and what remains: [`documentation/progress.md`](documentation/progress.md).
 
-## Prérequis
+## Requirements
 
-Windows avec **WSL Ubuntu** (`mujoco-py` ne fonctionne pas sous Windows) et **Miniconda installé dans Ubuntu**.
+Windows with **WSL Ubuntu** (`mujoco-py` does not work on Windows) and **Miniconda installed in Ubuntu**.
 
 ## Installation
 
 ```bash
-# 1. Miniconda dans Ubuntu (puis rouvrir le terminal)
+# 1. Miniconda in Ubuntu (then reopen the terminal)
 wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
 bash Miniconda3-latest-Linux-x86_64.sh
 
-# 2. Environnement du projet
-cd /mnt/c/Users/<vous>/.../MTI881
+# 2. Project environment
+cd /mnt/c/Users/<you>/.../MTI881
 bash setup_wsl.sh
-conda activate mti881    # à chaque nouveau terminal
+conda activate mti881    # in every new terminal
 ```
 
-`setup_wsl.sh` demande le mot de passe `sudo`, puis installe les paquets système, MuJoCo 2.1,
-l'environnement conda `mti881` et ses variables d'environnement.
+`setup_wsl.sh` asks for the `sudo` password, then installs the system packages, MuJoCo 2.1,
+the `mti881` conda environment and its environment variables.
 
-Après une modification de `environment.yml` :
+After a change to `environment.yml`:
 
 ```bash
 conda env update -n mti881 -f environment.yml --prune
 ```
 
-## Utilisation
+## Usage
 
-Depuis la racine du dépôt (`<env>` : `maze2d-umaze-v1`, `maze2d-medium-v1` ou `maze2d-large-v1`) :
+From the repository root (`<env>`: `maze2d-umaze-v1`, `maze2d-medium-v1` or `maze2d-large-v1`):
 
 ```bash
-python script/train.py --env <env> [--steps 1000000]          # entraîne PPO (~17 min par million de pas)
-python script/test.py --env <env> [--episodes 10] [--no_render]   # évalue le modèle (fenêtre vue du dessus via WSLg)
-python script/record.py --env <env>                           # enregistre 4 épisodes dans video/PPO_<env>.gif
+python script/train.py --env <env> [--steps 1000000]          # trains PPO (~17 min per million steps)
+python script/test.py --env <env> [--episodes 10] [--no_render]   # evaluates the model (top-down window through WSLg)
+python script/record.py --env <env>                           # records 4 episodes to video/PPO_<env>.gif
 ```
 
-- La durée d'un épisode est lue dans D4RL (300 / 600 / 800 pas) : rien à régler à la main.
-- `record.py` : options `--episodes`, `--seed`, `--out`, `--model_seed`, `--run`.
-- `test.py --seed N` : fixe les positions de départ (les mêmes que `test_diffuser.py --seed N`) et écrit le détail
-  par épisode dans `PPO_logs/<env>/eval_PPO_1_0_seed<N>.csv` (ou `--out`). Sans `--seed`, rien n'est fixé ni écrit.
-- Les autres hyperparamètres sont en haut de `train()` dans `script/train.py`.
-- Sorties : journaux CSV dans `PPO_logs/<env>/`, poids dans `PPO_preTrained/<env>/PPO_<env>_1_0.pth`
-  (toujours à la racine du dépôt, peu importe le dossier d'où le script est lancé).
-- **Attention** : relancer `train.py` sur un labyrinthe écrase le modèle fourni pour ce labyrinthe ;
-  changer `run_num_pretrained` dans `train.py` pour le conserver.
+- The episode length is read from D4RL (300 / 600 / 800 steps): nothing to set by hand.
+- `record.py`: options `--episodes`, `--seed`, `--out`, `--model_seed`, `--run`.
+- `test.py --seed N`: fixes the start positions (the same as `test_diffuser.py --seed N`) and writes the
+  per-episode details to `PPO_logs/<env>/eval_PPO_1_0_seed<N>.csv` (or `--out`). Without `--seed`, nothing is
+  seeded or written.
+- The other hyperparameters are at the top of `train()` in `script/train.py`.
+- Outputs: CSV logs in `PPO_logs/<env>/`, weights in `PPO_preTrained/<env>/PPO_<env>_1_0.pth`
+  (always at the repository root, whatever folder the script is run from).
+- **Warning**: running `train.py` again on a maze overwrites the model provided for that maze;
+  change `run_num_pretrained` in `train.py` to keep it.
 
 ## Diffuser
 
-Diffuser n'est pas réimplémenté : le code vient du dépôt d'origine (branche `maze2d`) et se trouve dans
-`third_party/diffuser/`. [`UPSTREAM.md`](third_party/diffuser/UPSTREAM.md) donne le commit, la licence (MIT)
-et la liste exacte des modifications. L'entraînement et l'évaluation passent par deux scripts de l'équipe :
+Diffuser is not reimplemented: the code comes from the original repository (`maze2d` branch) and is in
+`third_party/diffuser/`. [`UPSTREAM.md`](third_party/diffuser/UPSTREAM.md) gives the commit, the license (MIT)
+and the exact list of changes. Training and evaluation go through two scripts of the team:
 
 ```bash
-python script/train_diffuser.py --env <env> [--steps 50000] [--saves 10]   # entraîne Diffuser
-python script/test_diffuser.py --env <env> [--episodes 10] [--epoch N]     # planifie et évalue dans l'environnement
+python script/train_diffuser.py --env <env> [--steps 50000] [--saves 10]   # trains Diffuser
+python script/test_diffuser.py --env <env> [--episodes 10] [--epoch N]     # plans and evaluates in the environment
 ```
 
-- `test_diffuser.py` planifie une fois par épisode, puis suit le plan dans le vrai environnement avec le
-  contrôleur de Diffuser. Il affiche le taux de réussite et le score normalisé D4RL, mesurés comme dans
-  `test.py` (au but au dernier pas), et écrit le détail dans `Diffuser_logs/<env>/`.
-- Les hyperparamètres sont ceux de `third_party/diffuser/config/maze2d.py` (umaze : horizon 128,
-  64 pas de diffusion ; medium : 256 et 256 ; large : 384 et 256). L'entraînement d'origine compte 2 000 000 de
-  pas : environ 10 jours sur CPU pour umaze (~2,4 pas/s mesurés), d'où la valeur par défaut plus courte de `--steps`.
-- Poids dans `Diffuser_preTrained/<env>/diffusion/H<horizon>_T<diffusion>/state_<N>.pt` (~30 Mo chacun ;
-  seul le dernier de chaque labyrinthe est versionné) ; `--logbase <dossier>` les place ailleurs, et les deux scripts doivent recevoir le même.
-  La première exécution télécharge le jeu de données D4RL (35 Mo pour umaze) dans `~/.d4rl/datasets`,
-  ou dans `D4RL_DATASET_DIR` si cette variable est définie.
-- `state_<N>.pt` est réécrit tous les 1000 pas jusqu'à la prochaine étiquette : le pas réel est affiché à
-  l'évaluation. Pendant l'entraînement, n'évaluer que les étiquettes qui ont déjà une suivante.
-- **Attention** : relancer `train_diffuser.py` avec le même `--logbase` écrase les poids existants.
+- `test_diffuser.py` plans once per episode, then follows the plan in the real environment with
+  Diffuser's controller. It prints the success rate and the D4RL normalized score, measured as in
+  `test.py` (at the goal at the last step), and writes the details to `Diffuser_logs/<env>/`.
+- The hyperparameters are those of `third_party/diffuser/config/maze2d.py` (umaze: horizon 128,
+  64 diffusion steps; medium: 256 and 256; large: 384 and 256). The original training runs 2,000,000
+  steps: about 10 days on CPU for umaze (~2.4 steps/s measured), hence the shorter default of `--steps`.
+- Weights in `Diffuser_preTrained/<env>/diffusion/H<horizon>_T<diffusion>/state_<N>.pt` (~30 MB each;
+  only the last one of each maze is versioned); `--logbase <folder>` puts them elsewhere, and both scripts must be given the same one.
+  The first run downloads the D4RL dataset (35 MB for umaze) to `~/.d4rl/datasets`,
+  or to `D4RL_DATASET_DIR` if that variable is set.
+- `state_<N>.pt` is rewritten every 1000 steps until the next label: the actual step is printed at
+  evaluation. During training, only evaluate labels that already have a next one.
+- **Warning**: running `train_diffuser.py` again with the same `--logbase` overwrites the existing weights.
 
-### Entraînement sur GPU
+### Training on GPU
 
-Testé sur une RTX 2060 (6 Go) : ~21 pas/s sur umaze, ~17 sur medium, ~13 sur large, moins de 1,2 Go de mémoire vidéo.
+Tested on an RTX 2060 (6 GB): ~21 steps/s on umaze, ~17 on medium, ~13 on large, under 1.2 GB of video memory.
 
 ```bash
-# 1. Dans Ubuntu (WSL). Sous Windows, installer un pilote NVIDIA récent pour la RTX 2060 ;
-#    ne pas installer de pilote ni CUDA dans Ubuntu. Cette commande doit lister la carte :
+# 1. In Ubuntu (WSL). On Windows, install a recent NVIDIA driver for the RTX 2060;
+#    do not install a driver or CUDA in Ubuntu. This command must list the card:
 nvidia-smi
 
-# 2. Installation, avec Miniconda déjà installé dans Ubuntu (voir Installation)
+# 2. Installation, with Miniconda already installed in Ubuntu (see Installation)
 git clone --branch fm/mti881-diffuser-umaze https://github.com/Larolivier/MTI881.git
 cd MTI881
 bash setup_wsl.sh environment-gpu.yml
-conda activate mti881-gpu    # à chaque nouveau terminal
+conda activate mti881-gpu    # in every new terminal
 
-# 3. Vérification : doit afficher True, puis le nom de la carte
+# 3. Check: must print True, then the name of the card
 python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
 
-# 4. Mesure du débit (~1 min sur GPU)
+# 4. Throughput measurement (~1 min on GPU)
 python -u script/train_diffuser.py --steps 1000 --saves 1 --logbase /tmp/diffuser_debit | grep -E '^device|^gpu memory|^[0-9]+: '
 
-# 5. Entraînement complet, un poids tous les 20 000 pas (~3 Go au total)
+# 5. Full training, one checkpoint every 20,000 steps (~3 GB in total)
 mkdir -p Diffuser_logs/maze2d-umaze-v1
 nohup python -u script/train_diffuser.py --steps 2000000 --saves 100 \
     > Diffuser_logs/maze2d-umaze-v1/train_gpu.log 2>&1 &
-tail -f Diffuser_logs/maze2d-umaze-v1/train_gpu.log | grep -E '^[0-9]+: '   # Ctrl+C n'arrête que l'affichage
+tail -f Diffuser_logs/maze2d-umaze-v1/train_gpu.log | grep -E '^[0-9]+: '   # Ctrl+C only stops the display
 
-# 6. Évaluation d'un poids, sans attendre la fin (ici le premier, sur CPU pour laisser le GPU à l'entraînement)
+# 6. Evaluating a checkpoint without waiting for the end (here the first one, on CPU to leave the GPU to training)
 CUDA_VISIBLE_DEVICES= python script/test_diffuser.py --epoch 20000 --episodes 100
 ```
 
-- **Débit** : la mesure doit afficher `device : cuda`. Chaque ligne se termine par `t:`, la durée de 100 pas
-  en secondes (ignorer la première) : le débit vaut `100 / t` pas/s et la durée totale `2 000 000 / débit`.
-  Repère CPU : `t: 42`. Si la ligne indique `device : cpu`, ne pas lancer l'étape 5.
-- **Mémoire vidéo** : une RTX 2060 a 6 Go ou 12 Go selon le modèle. La mesure se termine par
-  `gpu memory : peak X GB of Y GB`, le pic réservé par PyTorch et la mémoire de la carte. Vérifier que X reste
-  bien sous Y avant de lancer l'étape 5 (environ 1 à 1,2 Go selon le labyrinthe).
-- **Poids** : `Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64/state_<N>.pt`, avec `N` = 0, 20000,
-  40000, etc. `--epoch 20000` n'est complet qu'une fois `state_40000.pt` créé. Pour évaluer sur une autre
-  machine, copier tout le dossier `H128_T64/` (les `.pkl` et le `.pt`), puis passer `--logbase` : un modèle
-  entraîné sur GPU se charge aussi sur CPU.
-- **Reprise : non prise en charge.** Le code d'origine n'enregistre pas l'état de l'optimiseur et repart
-  toujours du pas 0. Après une interruption, les poids déjà écrits restent évaluables, mais il faut
-  recommencer l'entraînement, avec un autre `--logbase` pour ne pas les écraser. Empêcher la mise en veille
-  de Windows pendant l'entraînement : elle interrompt WSL.
+- **Throughput**: the measurement must print `device : cuda`. Each line ends with `t:`, the duration of 100 steps
+  in seconds (ignore the first one): the throughput is `100 / t` steps/s and the total duration `2,000,000 / throughput`.
+  CPU reference: `t: 42`. If the line says `device : cpu`, do not run step 5.
+- **Video memory**: an RTX 2060 has 6 GB or 12 GB depending on the model. The measurement ends with
+  `gpu memory : peak X GB of Y GB`, the peak reserved by PyTorch and the memory of the card. Check that X stays
+  well under Y before running step 5 (about 1 to 1.2 GB depending on the maze).
+- **Weights**: `Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64/state_<N>.pt`, with `N` = 0, 20000,
+  40000, etc. `--epoch 20000` is only complete once `state_40000.pt` exists. To evaluate on another
+  machine, copy the whole `H128_T64/` folder (the `.pkl` files and the `.pt`), then pass `--logbase`: a model
+  trained on GPU also loads on CPU.
+- **Resuming: not supported.** The original code does not save the optimizer state and always starts
+  again from step 0. After an interruption, the weights already written can still be evaluated, but training
+  must start over, with another `--logbase` so as not to overwrite them. Prevent Windows from going to sleep
+  during training: sleep interrupts WSL.
 
-### Medium et large : mémoire du jeu de données
+### Medium and large: dataset memory
 
-Le code d'origine réserve `max_n_episodes × max_path_length` lignes par champ pour le jeu de données, trop pour
-8 Go de RAM. Ces options la réduisent sans perte de données (elles restent au-dessus du plus long segment et du
-nombre d'épisodes de chaque jeu, voir [résultats](documentation/resultats.md#détails-des-entraînements)) :
+The original code allocates `max_n_episodes × max_path_length` rows per field for the dataset, too much for
+8 GB of RAM. These options reduce it without losing data (they stay above the longest segment and the
+number of episodes of each dataset, see [results](documentation/resultats.md#training-details)):
 
 ```bash
 python -u script/train_diffuser.py --env maze2d-medium-v1 --steps 500000 --saves 25 --max_path_length 13056 \
@@ -135,96 +137,100 @@ python -u script/train_diffuser.py --env maze2d-medium-v1 --steps 500000 --saves
 python -u script/train_diffuser.py --env maze2d-large-v1 --steps 500000 --saves 25 --max_path_length 30496 \
     --max_n_episodes 1100 > Diffuser_logs/maze2d-large-v1/train_gpu.log 2>&1
 
-python script/test_diffuser.py --env maze2d-medium-v1 --episodes 100   # dernier poids ; --epoch N pour un autre
+python script/test_diffuser.py --env maze2d-medium-v1 --episodes 100   # last checkpoint; --epoch N for another
 python script/test_diffuser.py --env maze2d-large-v1 --episodes 100
 ```
 
-### Figures des plans
+### Plan figures
 
 ```bash
-python script/plot_diffuser_plans.py [--seed 1] [--out figures]   # ~1 min sur CPU, avec le dernier poids d'umaze
+python script/plot_diffuser_plans.py [--seed 1] [--out figures]   # umaze, ~20 s on CPU, with the last checkpoint
+python script/plot_diffuser_plans.py --env maze2d-medium-v1      # ~1 min 15 s on CPU
+python script/plot_diffuser_plans.py --env maze2d-large-v1       # ~2 min on CPU
 ```
 
-Écrit quatre PNG sur le plan du labyrinthe, avec le pas réel et la seed dans le titre et le nom de fichier ;
-trois sont versionnés dans `figures/` :
+Writes PNGs on the maze map, with the actual step and the seed in the title and the file name (and the maze
+name for medium and large); three per maze are versioned in `figures/`:
 
-- `plan_vs_executed_*` : plan et trajet réellement exécuté depuis quatre cellules, dont (3, 1) ;
-- `plan_samples_start*` : 12 plans tirés avec le même départ et le même but, sans sélection ; le titre mesure leur écart ;
-- `denoising_start*` : un même plan, du bruit (t = 64) au plan final (t = 0).
+- `plan_vs_executed_*`: plan and path actually executed from four cells, including the farthest from the goal;
+- `plan_samples_start*`: 12 plans sampled with the same start and the same goal, without selection; the title
+  measures how much they differ (medium and large: a start from which two routes of the same length lead to the goal);
+- `denoising_start*`: one plan, from noise (t = 64 on umaze, 256 on medium and large) to the final plan (t = 0).
 
-## Évaluation sur plusieurs seeds
+## Multi-seed evaluation
 
-`eval_multiseed.py` évalue les poids fournis de Diffuser et de PPO sur plusieurs seeds (positions de départ),
-sans réentraîner, puis agrège les résultats. Sur le PC à GPU :
+`eval_multiseed.py` evaluates the provided Diffuser and PPO weights on several seeds (start positions),
+without retraining, then aggregates the results. On the GPU PC:
 
 ```bash
 conda activate mti881-gpu
 cd ~/MTI881 && git pull
-python script/eval_multiseed.py   # Diffuser et PPO, umaze, medium et large, seeds 1 à 5, 100 épisodes chacune
+python script/eval_multiseed.py 2>&1 | tee Diffuser_logs/multiseed_eval.log
+# Diffuser and PPO, umaze, medium and large, seeds 1 to 5, 100 episodes each
 ```
 
-- Options : `--methods diffuser ppo`, `--mazes umaze medium large`, `--seeds 1 2 3 4 5`, `--episodes 100`,
-  `--diffuser-epoch umaze=1980000 medium=480000 large=480000` (étiquette `N` de `state_N.pt`, par défaut les poids
-  versionnés), `--out-root` (dossier des sorties, par défaut le dépôt), `--summary`.
-- Utilise CUDA si disponible, sinon le CPU. Une évaluation déjà faite (son CSV existe) est sautée : relancer la même
-  commande reprend après une interruption. Un CSV avec un autre nombre d'épisodes arrête le script.
-- Sorties :
-  - `Diffuser_logs/<env>/eval_step<pas réel>_seed<N>.csv` (les fichiers `_seed1` existants sont réutilisés) ;
-  - `PPO_logs/<env>/eval_PPO_1_0_seed<N>.csv` ;
-  - `multiseed_summary.csv` : par méthode et labyrinthe, réussite, atteinte et score normalisé en moyenne ±
-    écart-type entre seeds, et moyenne des erreurs-types par seed (`score_se_mean`) ; le même tableau est affiché.
+- Options: `--methods diffuser ppo`, `--mazes umaze medium large`, `--seeds 1 2 3 4 5`, `--episodes 100`,
+  `--diffuser-epoch umaze=1980000 medium=480000 large=480000` (label `N` of `state_N.pt`, by default the versioned
+  weights), `--out-root` (output folder, by default the repository), `--summary`.
+- Uses CUDA if available, otherwise the CPU. An evaluation already done (its CSV exists) is skipped: running the
+  same command again resumes after an interruption. A CSV with another number of episodes stops the script.
+- Outputs:
+  - `Diffuser_logs/<env>/eval_step<actual step>_seed<N>.csv` (the existing `_seed1` files are reused);
+  - `PPO_logs/<env>/eval_PPO_1_0_seed<N>.csv`;
+  - `Diffuser_logs/multiseed_summary.csv`: per method and maze, success, reached and normalized score as mean ±
+    std across seeds, and the mean of the per-seed standard errors (`score_se_mean`); the same table is printed.
 
-## Graphes d'entraînement (TensorBoard)
+## Training graphs (TensorBoard)
 
-Les entraînements n'écrivent pas de données TensorBoard : `logs_to_tensorboard.py` convertit après coup les
-journaux versionnés, avec une exécution par entraînement.
+The training runs do not write TensorBoard data: `logs_to_tensorboard.py` converts the versioned logs
+afterwards, with one run per training.
 
 ```bash
-conda env update -n mti881 -f environment.yml --prune   # environnement déjà installé : ajoute tensorboard
+conda env update -n mti881 -f environment.yml --prune   # environment already installed: adds tensorboard
 python script/logs_to_tensorboard.py [--out tensorboard_logs]
 tensorboard --logdir tensorboard_logs --samples_per_plugin scalars=25000   # http://localhost:6006
 ```
 
-- Sans `--samples_per_plugin`, TensorBoard n'affiche qu'un échantillon de 1000 points par courbe.
-- Lire l'axe **STEP**, le pas réel d'entraînement, et mettre le lissage à 0 pour voir les valeurs brutes.
-- Une exécution par entraînement GPU de Diffuser (`diffuser_<labyrinthe>_gpu_seed1`) et par journal PPO ; les
-  évaluations sont trouvées d'après les fichiers `Diffuser_logs/<env>/eval_step<pas>_seed<seed>.csv`.
-- Signification de chaque courbe : [résultats](documentation/resultats.md#graphes-tensorboard--signification-des-étiquettes).
+- Without `--samples_per_plugin`, TensorBoard only shows a sample of 1000 points per curve.
+- Read the **STEP** axis, the actual training step, and set smoothing to 0 to see the raw values.
+- One run per Diffuser GPU training (`diffuser_<maze>_gpu_seed1`) and per PPO log; the
+  evaluations are found from the files `Diffuser_logs/<env>/eval_step<step>_seed<seed>.csv`.
+- Meaning of each curve: [results](documentation/resultats.md#tensorboard-graphs-meaning-of-the-tags).
 
 ## Structure
 
 ```
-script/          # ppo.py (agent PPO), train.py, test.py, record.py ; train_diffuser.py, test_diffuser.py ;
-                 # eval_multiseed.py (plusieurs seeds), plot_diffuser_plans.py (figures des plans),
-                 # logs_to_tensorboard.py (graphes)
-third_party/     # code réutilisé : diffuser/ (voir UPSTREAM.md)
-video/           # PPO_<env>.gif : l'agent entraîné en action, un GIF par labyrinthe
-figures/         # plans de Diffuser sur le labyrinthe (PNG)
-documentation/   # résultats et analyse (resultats.md), énoncé du projet et proposition (PDF)
-PPO_logs/  PPO_preTrained/   # journaux et modèles entraînés fournis
-Diffuser_logs/   # journaux et évaluations de Diffuser ; Diffuser_preTrained/ (poids, seul le dernier de chaque labyrinthe est versionné)
-setup_wsl.sh     # installation dans WSL
-environment.yml  # environnement conda mti881 ; environment-gpu.yml : variante CUDA mti881-gpu
+script/          # ppo.py (PPO agent), train.py, test.py, record.py; train_diffuser.py, test_diffuser.py;
+                 # eval_multiseed.py (several seeds), plot_diffuser_plans.py (plan figures),
+                 # logs_to_tensorboard.py (graphs)
+third_party/     # reused code: diffuser/ (see UPSTREAM.md)
+video/           # PPO_<env>.gif: the trained agent in action, one GIF per maze
+figures/         # Diffuser plans on the maze (PNG)
+documentation/   # results and analysis (resultats.md), project statement and proposal (PDF)
+PPO_logs/  PPO_preTrained/   # provided logs and trained models
+Diffuser_logs/   # Diffuser logs and evaluations, multi-seed summary; Diffuser_preTrained/ (weights, only the last one of each maze is versioned)
+setup_wsl.sh     # installation in WSL
+environment.yml  # mti881 conda environment; environment-gpu.yml: CUDA variant mti881-gpu
 ```
 
-## Dépannage
+## Troubleshooting
 
-- `conda` introuvable : rouvrir le terminal Ubuntu après l'installation de Miniconda.
-- « GLEW initalization error » : il faut `LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libGLEW.so`
-  (déjà défini par `setup_wsl.sh` ; relancer `conda activate mti881`).
-- Aucune fenêtre : `echo $DISPLAY` doit afficher `:0` ; sinon utiliser `test.py --no_render` et `record.py`.
-- Mémoire insuffisante à l'entraînement de medium ou large : voir
-  [Medium et large : mémoire du jeu de données](#medium-et-large--mémoire-du-jeu-de-données).
-- TensorBoard affiche encore `diffuser_umaze_cpu_seed1` : dossier d'une ancienne version du convertisseur,
-  à supprimer de `tensorboard_logs/`.
+- `conda` not found: reopen the Ubuntu terminal after installing Miniconda.
+- "GLEW initalization error": `LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libGLEW.so` is needed
+  (already set by `setup_wsl.sh`; run `conda activate mti881` again).
+- No window: `echo $DISPLAY` must print `:0`; otherwise use `test.py --no_render` and `record.py`.
+- Out of memory when training medium or large: see
+  [Medium and large: dataset memory](#medium-and-large-dataset-memory).
+- TensorBoard still shows `diffuser_umaze_cpu_seed1`: folder from an old version of the converter,
+  delete it from `tensorboard_logs/`.
 
-## Crédits et références
+## Credits and references
 
-Le code PPO est adapté de [nikhilbarhate99/PPO-PyTorch](https://github.com/nikhilbarhate99/PPO-PyTorch).
-Le code de Diffuser est repris tel quel dans `third_party/diffuser/` (licence MIT), avec de petites
-modifications listées dans [`UPSTREAM.md`](third_party/diffuser/UPSTREAM.md).
+The PPO code is adapted from [nikhilbarhate99/PPO-PyTorch](https://github.com/nikhilbarhate99/PPO-PyTorch).
+The Diffuser code is taken as is in `third_party/diffuser/` (MIT license), with small
+changes listed in [`UPSTREAM.md`](third_party/diffuser/UPSTREAM.md).
 
-- Diffuser (article) : <https://arxiv.org/abs/2205.09991>
-- Diffuser (dépôt) : <https://github.com/jannerm/diffuser>
-- Tâches D4RL : <https://github.com/Farama-Foundation/d4rl/wiki/Tasks>
-- PPO-PyTorch : <https://github.com/nikhilbarhate99/PPO-PyTorch>
+- Diffuser (paper): <https://arxiv.org/abs/2205.09991>
+- Diffuser (repository): <https://github.com/jannerm/diffuser>
+- D4RL tasks: <https://github.com/Farama-Foundation/d4rl/wiki/Tasks>
+- PPO-PyTorch: <https://github.com/nikhilbarhate99/PPO-PyTorch>

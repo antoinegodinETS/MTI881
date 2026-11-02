@@ -125,7 +125,7 @@ def main():
     parser.add_argument("--out-root", default=ROOT,
                         help="folder that receives Diffuser_logs/<env>/ and PPO_logs/<env>/ (default: the repo)")
     parser.add_argument("--summary", default=None,
-                        help="summary csv (default: <out-root>/multiseed_summary.csv)")
+                        help="summary csv (default: <out-root>/Diffuser_logs/multiseed_summary.csv)")
     args = parser.parse_args()
 
     epochs = dict(DIFFUSER_EPOCHS)
@@ -154,7 +154,7 @@ def main():
                 runs.append((seed, rows))
             results[method, maze] = runs
 
-    summarize(results, args.summary or os.path.join(args.out_root, "multiseed_summary.csv"))
+    summarize(results, args.summary or os.path.join(args.out_root, "Diffuser_logs", "multiseed_summary.csv"))
 
 
 if __name__ == '__main__':
