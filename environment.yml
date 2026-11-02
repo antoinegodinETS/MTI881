@@ -18,6 +18,7 @@ dependencies:
       - d4rl @ git+https://github.com/Farama-Foundation/D4RL@master
       - matplotlib
       - pandas
+      - tensorboard         # graphes des journaux : script/logs_to_tensorboard.py
       # Diffuser (third_party/diffuser)
       - einops
       - typed-argument-parser

@@ -52,7 +52,7 @@ python script/record.py --env <env>                           # enregistre 4 ép
 
 Diffuser n'est pas réimplémenté : le code vient du dépôt d'origine (branche `maze2d`) et se trouve dans
 `third_party/diffuser/`. [`UPSTREAM.md`](third_party/diffuser/UPSTREAM.md) donne le commit, la licence (MIT)
-et la liste exacte des modifications. Le code de l'équipe se limite à deux scripts :
+et la liste exacte des modifications. L'entraînement et l'évaluation passent par deux scripts de l'équipe :
 
 ```bash
 python script/train_diffuser.py --env <env> [--steps 50000] [--saves 10]   # entraîne Diffuser
@@ -123,12 +123,57 @@ CUDA_VISIBLE_DEVICES= python script/test_diffuser.py --epoch 20000 --episodes 10
   recommencer l'entraînement, avec un autre `--logbase` pour ne pas les écraser. Empêcher la mise en veille
   de Windows pendant l'entraînement : elle interrompt WSL.
 
+### Figures des plans
+
+```bash
+python script/plot_diffuser_plans.py [--seed 1] [--out figures]   # ~1 min sur CPU, avec le dernier poids d'umaze
+```
+
+Écrit quatre PNG sur le plan du labyrinthe, avec le pas réel et la seed dans le titre et le nom de fichier ;
+trois sont versionnés dans `figures/` :
+
+- `plan_vs_executed_*` : plan et trajet réellement exécuté depuis quatre cellules, dont (3, 1) ;
+- `plan_samples_start*` : 12 plans tirés avec le même départ et le même but, sans sélection ; le titre mesure leur écart ;
+- `denoising_start*` : un même plan, du bruit (t = 64) au plan final (t = 0).
+
+Depuis (3, 1), les 12 plans suivent le même couloir, à 0,06 case en moyenne du plan moyen ; 3 coupent le coin du
+mur central. Ces figures ne montrent pas de multimodalité et ne permettent pas d'en conclure : umaze n'a qu'un
+seul chemin vers le but. Il faudrait une expérience dédiée, sur un labyrinthe à plusieurs chemins.
+
+## Graphes d'entraînement (TensorBoard)
+
+Les entraînements n'écrivent pas de données TensorBoard : `logs_to_tensorboard.py` convertit après coup les
+journaux versionnés, avec une exécution par entraînement.
+
+```bash
+conda env update -n mti881 -f environment.yml --prune   # environnement déjà installé : ajoute tensorboard
+python script/logs_to_tensorboard.py [--out tensorboard_logs]
+tensorboard --logdir tensorboard_logs --samples_per_plugin scalars=25000   # http://localhost:6006
+```
+
+- Sans `--samples_per_plugin`, TensorBoard n'affiche qu'un échantillon de 1000 points par courbe.
+- Lire l'axe **STEP**, le pas réel d'entraînement : les journaux n'ont pas d'horodatage, donc les axes de temps
+  n'ont aucun sens. Mettre le lissage à 0 pour voir les valeurs brutes.
+- `train/logged_loss_last_batch_div_by_2` et `train/a0_loss_last_batch` : valeurs du journal tous les 100 pas,
+  sur le dernier lot seulement. La première est divisée par `gradient_accumulate_every` (2), pas la seconde.
+- `timing/seconds_per_100_steps_excl_stalls_and_epoch_starts` : **les arrêts sont exclus**. Sont retirés les
+  intervalles de plus de 10 fois la médiane (5,75 h et 1 h sur GPU, 624 s sur CPU) et la première ligne de chaque
+  époque, où le minuteur vient de repartir (~1 pas mesuré, et même -0,82 s au pas 1 470 000).
+- `eval_100ep/*` et `eval_30ep/*` : évaluations placées au pas réel du poids, pas à son étiquette
+  (`label=5000` = pas 9000). Elles restent séparées, car 30 épisodes sont trop peu : 100 % contre 94 % au pas 9000.
+  Le pas 0 provient d'un poids non entraîné à part. Le suivi est très clairsemé : 3 points sur CPU, 1 seul sur GPU.
+- `train_ppo/*` : moyennes des quelques épisodes de chaque intervalle du journal, bruit d'exploration compris.
+  Récompense brute, à ne pas comparer aux scores normalisés de Diffuser. `ppo_umaze_log_0_old_params` est
+  l'ancien entraînement d'umaze, avant le réglage des hyperparamètres.
+
 ## Structure
 
 ```
-script/          # ppo.py (agent PPO), train.py, test.py, record.py ; train_diffuser.py, test_diffuser.py
+script/          # ppo.py (agent PPO), train.py, test.py, record.py ; train_diffuser.py, test_diffuser.py ;
+                 # plot_diffuser_plans.py (figures des plans), logs_to_tensorboard.py (graphes)
 third_party/     # code réutilisé : diffuser/ (voir UPSTREAM.md)
 video/           # PPO_<env>.gif : l'agent entraîné en action, un GIF par labyrinthe
+figures/         # plans de Diffuser sur le labyrinthe (PNG)
 documentation/   # énoncé du projet et proposition (PDF)
 PPO_logs/  PPO_preTrained/   # journaux et modèles entraînés fournis
 Diffuser_logs/   # évaluations de Diffuser ; Diffuser_preTrained/ (poids, seul le dernier d'umaze est versionné)
@@ -198,13 +243,21 @@ Référence de l'article : 113,9 ± 3,1.
   conclure : il donnait 100 % au pas 9 000.
 
 Un entraînement complet de `maze2d-umaze-v1` a ensuite été réalisé sur une RTX 2060 (2 000 000 de pas, seed 1,
-~21 pas/s, ~26 h, pic de 1,02 Go de mémoire vidéo ; journal : `Diffuser_logs/maze2d-umaze-v1/train_gpu.log`).
+~21 pas/s, ~26 h de calcul, pic de 1,02 Go de mémoire vidéo ; journal : `Diffuser_logs/maze2d-umaze-v1/train_gpu.log`).
+L'exécution s'est aussi figée deux fois, environ 5,75 h puis 1 h, sans effet visible sur la perte.
 Son dernier poids est versionné dans `Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64/`, avec les
-fichiers de configuration nécessaires à son chargement. Il n'a pas encore été évalué :
+fichiers de configuration nécessaires à son chargement. `state_1980000.pt` a été écrit au pas réel 1 999 000.
+Évaluation sur 100 épisodes (`python script/test_diffuser.py --episodes 100`, seed 1) :
 
-```bash
-python script/test_diffuser.py --episodes 100
-```
+| Modèle | Pas d'entraînement | Réussite (au but au dernier pas) | Score normalisé D4RL (± erreur-type) |
+|---|---|---|---|
+| CPU | 34 000 | 100 % | 108,8 ± 4,4 |
+| **GPU** | **1 999 000** | **99 %** | **110,7 ± 4,1** |
+
+Le seul échec du modèle GPU part de la cellule la plus éloignée, (3, 1).
+**Conclusion : sur umaze, les ~2 M de pas n'apportent aucune différence mesurable par rapport aux 34 000 pas**
+(une seule seed, 100 épisodes : un épisode d'écart et des scores dans l'erreur-type). Détail par épisode :
+`Diffuser_logs/maze2d-umaze-v1/eval_step1999000_seed1.csv`.
 
 `maze2d-medium-v1` et `maze2d-large-v1` ont ensuite été entraînés sur la même carte, 500 000 pas chacun
 (le quart des 2 M de l'article), seed 1, un poids tous les 20 000 pas. Avec 8 Go de RAM, il faut réduire
