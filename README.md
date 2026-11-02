@@ -44,6 +44,8 @@ python script/record.py --env <env>                           # enregistre 4 ép
 
 - La durée d'un épisode est lue dans D4RL (300 / 600 / 800 pas) : rien à régler à la main.
 - `record.py` : options `--episodes`, `--seed`, `--out`, `--model_seed`, `--run`.
+- `test.py --seed N` : fixe les positions de départ (les mêmes que `test_diffuser.py --seed N`) et écrit le détail
+  par épisode dans `PPO_logs/<env>/eval_PPO_1_0_seed<N>.csv` (ou `--out`). Sans `--seed`, rien n'est fixé ni écrit.
 - Les autres hyperparamètres sont en haut de `train()` dans `script/train.py`.
 - Sorties : journaux CSV dans `PPO_logs/<env>/`, poids dans `PPO_preTrained/<env>/PPO_<env>_1_0.pth`
   (toujours à la racine du dépôt, peu importe le dossier d'où le script est lancé).
@@ -150,6 +152,28 @@ trois sont versionnés dans `figures/` :
 - `plan_samples_start*` : 12 plans tirés avec le même départ et le même but, sans sélection ; le titre mesure leur écart ;
 - `denoising_start*` : un même plan, du bruit (t = 64) au plan final (t = 0).
 
+## Évaluation sur plusieurs seeds
+
+`eval_multiseed.py` évalue les poids fournis de Diffuser et de PPO sur plusieurs seeds (positions de départ),
+sans réentraîner, puis agrège les résultats. Sur le PC à GPU :
+
+```bash
+conda activate mti881-gpu
+cd ~/MTI881 && git pull
+python script/eval_multiseed.py   # Diffuser et PPO, umaze, medium et large, seeds 1 à 5, 100 épisodes chacune
+```
+
+- Options : `--methods diffuser ppo`, `--mazes umaze medium large`, `--seeds 1 2 3 4 5`, `--episodes 100`,
+  `--diffuser-epoch umaze=1980000 medium=480000 large=480000` (étiquette `N` de `state_N.pt`, par défaut les poids
+  versionnés), `--out-root` (dossier des sorties, par défaut le dépôt), `--summary`.
+- Utilise CUDA si disponible, sinon le CPU. Une évaluation déjà faite (son CSV existe) est sautée : relancer la même
+  commande reprend après une interruption. Un CSV avec un autre nombre d'épisodes arrête le script.
+- Sorties :
+  - `Diffuser_logs/<env>/eval_step<pas réel>_seed<N>.csv` (les fichiers `_seed1` existants sont réutilisés) ;
+  - `PPO_logs/<env>/eval_PPO_1_0_seed<N>.csv` ;
+  - `multiseed_summary.csv` : par méthode et labyrinthe, réussite, atteinte et score normalisé en moyenne ±
+    écart-type entre seeds, et moyenne des erreurs-types par seed (`score_se_mean`) ; le même tableau est affiché.
+
 ## Graphes d'entraînement (TensorBoard)
 
 Les entraînements n'écrivent pas de données TensorBoard : `logs_to_tensorboard.py` convertit après coup les
@@ -171,7 +195,8 @@ tensorboard --logdir tensorboard_logs --samples_per_plugin scalars=25000   # htt
 
 ```
 script/          # ppo.py (agent PPO), train.py, test.py, record.py ; train_diffuser.py, test_diffuser.py ;
-                 # plot_diffuser_plans.py (figures des plans), logs_to_tensorboard.py (graphes)
+                 # eval_multiseed.py (plusieurs seeds), plot_diffuser_plans.py (figures des plans),
+                 # logs_to_tensorboard.py (graphes)
 third_party/     # code réutilisé : diffuser/ (voir UPSTREAM.md)
 video/           # PPO_<env>.gif : l'agent entraîné en action, un GIF par labyrinthe
 figures/         # plans de Diffuser sur le labyrinthe (PNG)

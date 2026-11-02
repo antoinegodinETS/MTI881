@@ -1,4 +1,5 @@
 import os
+import csv
 import glob
 import time
 from datetime import datetime
@@ -14,10 +15,12 @@ from train import flatten_obs, top_down_camera, ROOT
 
 
 #################################### Testing ###################################
-def test(env_name="maze2d-umaze-v1", total_test_episodes=10, render=True):
+def test(env_name="maze2d-umaze-v1", total_test_episodes=10, render=True, seed=None, out=None):
     # env_name : must match the env used in train.py (or --env on the command line)
     # total_test_episodes : total num of testing episodes (or --episodes)
     # render : render environment on screen, needs a display: WSLg / X server (--no_render to disable)
+    # seed : seed of the start positions (or --seed); None leaves them unseeded, as before
+    # out : per-episode csv (or --out); written when out or seed is given
     print("============================================================================================")
 
     ################## hyperparameters ##################
@@ -64,16 +67,22 @@ def test(env_name="maze2d-umaze-v1", total_test_episodes=10, render=True):
 
     print("--------------------------------------------------------------------------------------------")
 
+    if seed is not None:
+        # same seeding as test_diffuser.py: a given seed gives the same start positions to both methods
+        env.reset(seed=seed); np.random.seed(seed); torch.manual_seed(seed)
+
     test_running_reward = 0
     test_successes = 0
     test_reached = 0
     test_running_score = 0
+    rows = []
 
     for ep in range(1, total_test_episodes+1):
         ep_reward = 0
         ep_reached = False
         obs = env.reset()
         state = flatten_obs(obs, env)
+        start = obs[:2].copy()
 
         for t in range(1, max_ep_len+1):
             action = ppo_agent.select_greedy_action(state)
@@ -106,9 +115,20 @@ def test(env_name="maze2d-umaze-v1", total_test_episodes=10, render=True):
         test_running_score += ep_score
         print('Episode: {} \t Reward: {} \t Score: {} \t Success (at goal at end): {} \t Reached goal: {}'.format(
             ep, round(ep_reward, 2), round(ep_score, 1), ep_success, ep_reached))
+        rows.append([ep, start[0], start[1], ep_reward, ep_score, int(ep_success), int(ep_reached)])
         ep_reward = 0
 
     env.close()
+
+    if out is None and seed is not None:
+        out = os.path.join(ROOT, "PPO_logs", env_name, "eval_PPO_{}_{}_seed{}.csv".format(random_seed, run_num_pretrained, seed))
+    if out is not None:
+        # same columns as the csv of test_diffuser.py, without plan_seconds
+        os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+        with open(out, "w", newline="") as f:
+            writer = csv.writer(f)
+            writer.writerow(["episode", "start_x", "start_y", "reward", "score", "success", "reached"])
+            writer.writerows(rows)
 
     print("============================================================================================")
 
@@ -118,6 +138,8 @@ def test(env_name="maze2d-umaze-v1", total_test_episodes=10, render=True):
     print("average normalized score : " + str(round(test_running_score / total_test_episodes, 1)))
     print("success rate (at goal at end) : " + str(round(test_successes / total_test_episodes, 2)))
     print("reached goal rate : " + str(round(test_reached / total_test_episodes, 2)))
+    if out is not None:
+        print("results saved in : " + out)
 
     print("============================================================================================")
 
@@ -128,6 +150,8 @@ if __name__ == '__main__':
     parser.add_argument("--env", default="maze2d-umaze-v1", help="maze2d-umaze-v1 / maze2d-medium-v1 / maze2d-large-v1")
     parser.add_argument("--episodes", type=int, default=10, help="number of test episodes")
     parser.add_argument("--no_render", action="store_true", help="no window (no display needed)")
+    parser.add_argument("--seed", type=int, default=None, help="seed of the start positions (default: unseeded)")
+    parser.add_argument("--out", default=None, help="csv output (default with --seed: PPO_logs/<env>/eval_PPO_1_0_seed<seed>.csv)")
     args = parser.parse_args()
 
-    test(args.env, args.episodes, not args.no_render)
+    test(args.env, args.episodes, not args.no_render, args.seed, args.out)
