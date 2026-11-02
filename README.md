@@ -66,7 +66,7 @@ python script/test_diffuser.py --env <env> [--episodes 10] [--epoch N]     # pla
   64 pas de diffusion). L'entraînement d'origine compte 2 000 000 de pas : compter ~13 jours sur CPU
   (1,7 pas/s sur 4 cœurs), d'où la valeur par défaut plus courte de `--steps`.
 - Poids dans `Diffuser_preTrained/<env>/diffusion/H<horizon>_T<diffusion>/state_<N>.pt` (~30 Mo chacun ;
-  seul le dernier d'umaze est versionné) ; `--logbase <dossier>` les place ailleurs, et les deux scripts doivent recevoir le même.
+  seul le dernier de chaque labyrinthe est versionné) ; `--logbase <dossier>` les place ailleurs, et les deux scripts doivent recevoir le même.
   La première exécution télécharge le jeu de données D4RL (35 Mo pour umaze) dans `~/.d4rl/datasets`,
   ou dans `D4RL_DATASET_DIR` si cette variable est définie.
 - `state_<N>.pt` est réécrit tous les 1000 pas jusqu'à la prochaine étiquette : le pas réel est affiché à
@@ -204,6 +204,27 @@ fichiers de configuration nécessaires à son chargement. Il n'a pas encore ét�
 
 ```bash
 python script/test_diffuser.py --episodes 100
+```
+
+`maze2d-medium-v1` et `maze2d-large-v1` ont ensuite été entraînés sur la même carte, 500 000 pas chacun
+(le quart des 2 M de l'article), seed 1, un poids tous les 20 000 pas. Avec 8 Go de RAM, il faut réduire
+la mémoire réservée au jeu de données, sans perte de données (segment le plus long : 13 024 pas pour
+medium, 30 470 pour large ; large compte 1 062 épisodes) :
+
+```bash
+python -u script/train_diffuser.py --env maze2d-medium-v1 --steps 500000 --saves 25 --max_path_length 13056
+python -u script/train_diffuser.py --env maze2d-large-v1 --steps 500000 --saves 25 --max_path_length 30496 --max_n_episodes 1100
+```
+
+- medium : ~17 pas/s, pic de 1,08 Go de mémoire vidéo ; large : ~14 pas/s, pic de 1,14 Go.
+- Journaux dans `Diffuser_logs/<env>/train_gpu.log`. L'entraînement de large a été lancé par un script
+  temporaire équivalent à `--max_n_episodes 1100`, ajouté ensuite à `train_diffuser.py`.
+- Le dernier poids de chacun (`state_480000.pt`, pas réel 499 000) est versionné avec ses fichiers de
+  configuration. Ils n'ont pas encore été évalués :
+
+```bash
+python script/test_diffuser.py --env maze2d-medium-v1 --episodes 100
+python script/test_diffuser.py --env maze2d-large-v1 --episodes 100
 ```
 
 ## Crédits et références

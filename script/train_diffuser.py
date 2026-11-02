@@ -25,9 +25,16 @@ if __name__ == '__main__':
     parser.add_argument("--saves", type=int, default=10, help="number of checkpoints kept along the training")
     parser.add_argument("--seed", type=int, default=1, help="seed of the training")
     parser.add_argument("--logbase", default=os.path.join(ROOT, "Diffuser_preTrained"), help="folder of the checkpoints")
+    parser.add_argument("--max_n_episodes", type=int, default=10000,
+                        help="episode slots reserved for the dataset (upstream: 10000; large needs 1100 on 8 GB of RAM)")
     args, extras = parser.parse_known_args()
 
     set_seed(args.seed)
+
+    # upstream reserves max_n_episodes x max_path_length rows per field; not a config flag, so set its default here
+    import diffuser.datasets.sequence as sequence
+    init = sequence.SequenceDataset.__init__
+    init.__defaults__ = tuple(args.max_n_episodes if d == 10000 else d for d in init.__defaults__)
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print("device : " + device)
