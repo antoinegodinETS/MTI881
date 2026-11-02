@@ -11,25 +11,61 @@ Conventions used throughout:
   scores above 100). The reward is 1 per step spent at the goal: the score therefore mostly measures
   **how long** the agent stays at the goal, see [Why lead with the success rate](#why-lead-with-the-success-rate).
 - **± standard error**: standard deviation of per-episode scores divided by √(number of episodes).
+- **± std across seeds**: sample standard deviation of the 5 per-seed values (success rate or mean score).
 - **Actual step**: training step at which the checkpoint was written, displayed by `test_diffuser.py`. It differs from
   the label of the `state_<N>.pt` file (see [Known limits](#known-limits)).
-- All Diffuser evaluations cover 100 episodes with `--seed 1`: same start positions from one
-  model to another for a given maze.
+- **Evaluation seed**: it fixes the start positions. Diffuser (`test_diffuser.py --seed N`) and PPO
+  (`test.py --seed N`) get the same starts for a given maze and seed. Every evaluation covers 100 episodes. The
+  main results use seeds 1 to 5; the detailed tables and the figures below use seed 1 only.
+
+## Main results (5 evaluation seeds)
+
+Provided weights of each method (one trained model per method and maze), evaluated with seeds 1 to 5, 100
+episodes per seed, by `script/eval_multiseed.py` on the RTX 2060 PC. Mean ± std across seeds:
+
+| Maze | Diffuser success | PPO success | Diffuser score | PPO score |
+|---|---|---|---|---|
+| umaze | 99.6% ± 0.5 | **100.0% ± 0.0** | 111.5 ± 2.2 | **162.7 ± 1.7** |
+| medium | 97.6% ± 0.9 | **100.0% ± 0.0** | 128.4 ± 1.1 | **180.0 ± 1.7** |
+| large | **77.0% ± 4.2** | 60.0% ± 3.2 | 114.4 ± 8.8 | **145.6 ± 8.0** |
+
+Diffuser checkpoints: umaze actual step 1,999,000 (2 M-step training), medium and large actual step 499,000 (500 k
+steps). PPO: 1 M steps on each maze. Mean of the per-seed standard errors of the score: Diffuser 3.8, 2.5 and 6.7,
+PPO 2.1, 1.8 and 12.3 (umaze, medium, large).
+
+Successes on large, seeds 1 to 5 (out of 100):
+
+| Seed | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Diffuser | 82 | 80 | 76 | 76 | 71 |
+| PPO | 61 | 58 | 59 | 57 | 65 |
+
+- **Success on large**: Diffuser beats PPO on every seed, 77.0% versus 60.0% on average.
+- **Success on umaze and medium**: both almost always succeed; PPO succeeds in every episode, Diffuser fails 2 of
+  500 episodes on umaze and 12 of 500 on medium.
+- **Normalized score**: PPO is higher on all three mazes, on large too, even though it succeeds less often there
+  (see [Why lead with the success rate](#why-lead-with-the-success-rate)).
+- **What the spread covers**: only the evaluation starts. There is one trained model per method and maze, so
+  these numbers say nothing about the variation between training runs.
+
+Files: [summary](../Diffuser_logs/multiseed_summary.csv), [log](../Diffuser_logs/multiseed_eval.log), per-episode
+CSVs `Diffuser_logs/<env>/eval_step<step>_seed<N>.csv` and `PPO_logs/<env>/eval_PPO_1_0_seed<N>.csv`.
 
 ## PPO
 
 Provided models (`PPO_preTrained/<env>/PPO_<env>_1_0.pth`), 1 M steps each, seed 1, default parameters of
-`train.py`. Evaluation over 100 episodes, without exploration noise:
+`train.py`. Evaluation without exploration noise, 100 episodes with seed 1 (5-seed results above):
 
-| Maze | Success | D4RL normalized score | Video |
-|---|---|---|---|
-| `maze2d-umaze-v1` | **100%** | **162.4** | [GIF](../video/PPO_maze2d-umaze-v1.gif) |
-| `maze2d-medium-v1` | **100%** | **180.9** | [GIF](../video/PPO_maze2d-medium-v1.gif) |
-| `maze2d-large-v1` | **51%** | **122.6** | [GIF](../video/PPO_maze2d-large-v1.gif) |
+| Maze | Success | D4RL normalized score (± standard error) | Details | Video |
+|---|---|---|---|---|
+| `maze2d-umaze-v1` | **100%** | **165.2 ± 2.3** | [CSV](../PPO_logs/maze2d-umaze-v1/eval_PPO_1_0_seed1.csv) | [GIF](../video/PPO_maze2d-umaze-v1.gif) |
+| `maze2d-medium-v1` | **100%** | **180.5 ± 1.8** | [CSV](../PPO_logs/maze2d-medium-v1/eval_PPO_1_0_seed1.csv) | [GIF](../video/PPO_maze2d-medium-v1.gif) |
+| `maze2d-large-v1` | **61%** | **147.2 ± 12.2** | [CSV](../PPO_logs/maze2d-large-v1/eval_PPO_1_0_seed1.csv) | [GIF](../video/PPO_maze2d-large-v1.gif) |
 
 - **umaze, medium**: the agent reaches the goal and stays there from every start cell.
-- **large**: succeeds from cells 4 cells or fewer from the goal, about one time in two between 6 and 14
-  cells, and never at 15 cells or more.
+- **large**: succeeds from every start 4 cells or fewer from the goal, 46 times out of 77 between 5 and 14
+  cells, and never at 15 cells or more (seed-1 table by distance in
+  [Diffuser on medium and large](#diffuser-on-medium-and-large-499000-steps)).
 - **During large training**, the mean success in the log plateaus around 60% from 200 k steps on
   (0.55, 0.60, 0.63 then 0.56 per 200 k-step block, versus 0.14 over the first 200 k;
   [log](../PPO_logs/maze2d-large-v1/PPO_maze2d-large-v1_log_0.csv)). This is the sparse-reward exploration
@@ -40,12 +76,11 @@ Provided models (`PPO_preTrained/<env>/PPO_<env>_1_0.pth`), 1 M steps each, seed
 
 Limits:
 
-- The PPO 100-episode evaluations and the sweep were not saved to a file: these
-  numbers come from the commit messages of `0d51da8` and `db99591` and from the README of the time. Only the training
-  logs are versioned.
-- The per-distance breakdown of PPO on large is qualitative and does not follow the same bins as Diffuser
-  (see below); a per-distance evaluation of PPO remains to be done.
-- A single seed per maze.
+- The sweep was not saved to a file: its numbers come from the commit messages of `0d51da8` and `db99591` and
+  from the README of the time.
+- The first PPO evaluations (umaze 162.4, medium 180.9, large 51% and 122.6) were not seeded, so their starts
+  differ from Diffuser's; they are replaced by the seeded evaluations above.
+- A single training seed per maze.
 
 ## Diffuser on umaze (2,000,000 steps)
 
@@ -78,14 +113,16 @@ Last versioned checkpoint: `state_480000.pt`, written at actual step 499,000.
 | `maze2d-medium-v1` | **98%** | **128.6 ± 2.4** | (6, 6) | [CSV](../Diffuser_logs/maze2d-medium-v1/eval_step499000_seed1.csv) |
 | `maze2d-large-v1` | **82%** | **123.4 ± 6.3** | (7, 9) | [CSV](../Diffuser_logs/maze2d-large-v1/eval_step499000_seed1.csv) |
 
-Success by distance from start to goal:
+Seed 1 only; 5-seed results in [Main results](#main-results-5-evaluation-seeds).
 
-| Distance (cells) | medium | large |
-|---|---|---|
-| 0–4 | 21/21 | 12/15 |
-| 5–9 | 70/70 | 36/39 |
-| 10–14 | 7/9 | 33/38 |
-| 15–19 | — | 1/8 |
+Success by distance from start to goal, seed 1 (the same 100 starts for Diffuser and PPO):
+
+| Distance (cells) | Diffuser medium | PPO medium | Diffuser large | PPO large |
+|---|---|---|---|---|
+| 0–4 | 21/21 | 21/21 | 12/15 | 15/15 |
+| 5–9 | 70/70 | 70/70 | 36/39 | 22/39 |
+| 10–14 | 7/9 | 9/9 | 33/38 | 24/38 |
+| 15–19 | — | — | 1/8 | 0/8 |
 
 **Method**: the start cell is the start position from the CSV (`start_x`, `start_y`) rounded to the nearest
 integer (D4RL draws the start at the center of a free cell, within ±0.1). The distance is the length of the shortest
@@ -98,28 +135,29 @@ path in cells, from that cell to the goal cell, passing only through adjacent fr
   (6, 2), (7, 1) and (5, 2)). Yet 3 failures start 4 cells or fewer from the goal: (6, 8) at 2 cells, (5, 8) at
   3 cells and (5, 9) at 4 cells. They are noted but have not been studied.
 - In both mazes, no failed episode touched the goal (`reached` = 0): the agent does not arrive,
-  rather than arriving and then leaving.
+  rather than arriving and then leaving. The same holds for PPO's seed-1 failures on large.
 
 ## Comparison with PPO and the paper
 
+5 evaluation seeds, mean ± std across seeds:
+
 | Maze | PPO 1 M steps | Diffuser (this project) | Diffuser (paper, 2 M steps) |
 |---|---|---|---|
-| umaze | 100%; 162.4 | 99%; 110.7 ± 4.1 (1,999,000 steps) | 113.9 ± 3.1 |
-| medium | 100%; 180.9 | 98%; 128.6 ± 2.4 (499,000 steps) | 121.5 |
-| large | 51%; 122.6 | **82%**; 123.4 ± 6.3 (499,000 steps) | 123.0 |
+| umaze | 100.0%; 162.7 ± 1.7 | 99.6%; 111.5 ± 2.2 (1,999,000 steps) | 113.9 ± 3.1 |
+| medium | 100.0%; 180.0 ± 1.7 | 97.6%; 128.4 ± 1.1 (499,000 steps) | 121.5 |
+| large | 60.0%; 145.6 ± 8.0 | **77.0%**; 114.4 ± 8.8 (499,000 steps) | 123.0 |
 
 Each cell gives the success rate then the normalized score; the paper reports only the score.
 
-- **With the paper**: at a quarter of the training steps, medium exceeds the paper's score and large matches it,
-  within the standard error. umaze, trained to the end, stays within the paper's standard error.
-- **With PPO, on large**: Diffuser succeeds 82% versus 51%. It does better mostly far from the goal: PPO
-  succeeds only about one time in two between 6 and 14 cells and never at 15 cells or more, whereas Diffuser
-  succeeds 69 out of 77 between 5 and 14 cells and 1 out of 8 at 15 cells or more. Near the goal, PPO always succeeds,
-  whereas Diffuser fails 3 times out of 15.
-- **With PPO, on umaze and medium**: both almost always succeed; PPO gets a much higher
-  score.
-- Limits: a single seed on each side, Diffuser medium and large at 500 k steps versus 2 M in the paper,
-  and a qualitative per-distance breakdown for PPO, without a table.
+- **With the paper**: umaze, trained to the end, stays within the paper's standard error. At a quarter of the
+  training steps, medium exceeds the paper's score; large is 8.6 points below it, within one std across seeds
+  (seed 1 alone gave 123.4).
+- **With PPO, on large**: Diffuser succeeds more on every seed (77.0% versus 60.0%). On seed 1 (82% versus 61%) it
+  does better mostly between 5 and 14 cells from the goal, 69 out of 77 versus 46 out of 77. Near the goal, PPO
+  always succeeds, whereas Diffuser fails 3 times out of 15; at 15 cells or more, both almost always fail.
+- **With PPO, on umaze and medium**: both almost always succeed; PPO gets a much higher score.
+- Limits: one trained model per method and maze (the seeds vary only the evaluation starts), and Diffuser medium
+  and large at 500 k steps versus 2 M in the paper.
 
 ## Why lead with the success rate
 
@@ -129,12 +167,13 @@ the normalized score does not:
 - The reward is 1 per step spent at the goal. The score therefore mostly measures **how fast** the agent arrives,
   then whether it stays at the goal, and depends heavily on the start distance. It exceeds 100 because D4RL's
   "expert" controller, which serves as the reference, is not optimal.
-- **medium**: PPO (180.9) is well ahead of Diffuser (128.6), even though both almost always succeed.
+- **medium**: PPO (180.0) is well ahead of Diffuser (128.4), even though both almost always succeed.
   PPO is trained to maximize exactly this reward, hence to arrive fast. Diffuser, for its part, imitates the
   dataset's trajectories, produced by the D4RL controller (likely explanation, not verified).
-- **large**: the scores are almost equal (123.4 versus 122.6), even though Diffuser succeeds in 82% of episodes
-  and PPO in 51%. Fast successes near the goal offset the failures in the mean.
-- The standard error of the score is large on large (± 6.3), because per-episode scores range from about 0 (failure, -2.5 at the lowest) to 164.
+- **large**: PPO's score is higher (145.6 versus 114.4), even though Diffuser succeeds in 77% of episodes and PPO
+  in 60%. PPO's fast successes offset its failures in the mean.
+- The standard error of the score is large on large (Diffuser 6.7, PPO 12.3 on average per seed), because
+  per-episode scores range from about 0 (failure) to well above 100 (fast success).
 
 The score is still reported, because it is the paper's only measure: it serves to compare with the paper,
 not to compare Diffuser and PPO.
@@ -223,7 +262,8 @@ Logs: [umaze](../Diffuser_logs/maze2d-umaze-v1/train_gpu.log),
   on the last batch only. The first is divided by `gradient_accumulate_every` (2), the second is not.
 - `timing/seconds_per_100_steps_excl_stalls_and_epoch_starts`: training speed, with stalls excluded.
 - `eval_100ep/success_rate`, `reached_rate`, `normalized_score_mean`, `normalized_score_stderr`: one point per
-  100-episode evaluation, placed at the checkpoint's actual step (one per maze, at the end of training).
+  100-episode evaluation, placed at the checkpoint's actual step (one per maze, at the end of training). Seeds
+  other than 1 go under `eval_100ep_seed<N>/`.
   umaze step 0 is the **untrained** model, not a checkpoint of the GPU run.
 - `train_ppo/episode_reward_window_avg`, `success_rate_window_avg`, `reached_rate_window_avg`: means over the
   episodes of each log interval, exploration noise included. Raw reward, not to be compared with Diffuser's
@@ -231,7 +271,9 @@ Logs: [umaze](../Diffuser_logs/maze2d-umaze-v1/train_gpu.log),
 
 ## Known limits
 
-- **A single seed** (1) for each training run, of PPO as of Diffuser, and for each evaluation.
+- **A single training seed** (1) for each training run, of PPO as of Diffuser: the 5 evaluation seeds vary only
+  the start positions, not the trained model.
+- **Seed-1 detail**: the tables by distance, the failure analysis and the figures use evaluation seed 1 only.
 - **umaze has not been evaluated at 499,000 steps**: the comparison at the same number of steps as medium and large remains
   to be done (`test_diffuser.py --epoch 480000`, on the second machine that has the intermediate checkpoints).
 - **Large, 15 cells or more**: only 8 episodes, too few to quantify success at this distance.
@@ -241,7 +283,5 @@ Logs: [umaze](../Diffuser_logs/maze2d-umaze-v1/train_gpu.log),
   1,999,000. Evaluations are always named and placed at the actual step.
 - **Medium and large at 500 k steps** versus 2 M in the paper: their results say nothing about the effect of
   longer training.
-- **PPO**: 100-episode evaluations and sweep not saved to files (see [PPO](#ppo)).
-- **PPO evaluation seeding**: the reported PPO numbers come from unseeded evaluation runs, so their start
-  positions differ from Diffuser's; a seeded multi-seed evaluation is pending.
+- **PPO sweep** not saved to files (see [PPO](#ppo)).
 - **Multimodality** not measured: only one start per maze and one seed are shown on medium and large (see [Plan figures](#plan-figures-and-multimodality)).
