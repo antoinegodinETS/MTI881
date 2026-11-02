@@ -17,11 +17,33 @@ from diffuser.guides.policies import Policy
 from diffuser.utils.rendering import MAZE_BOUNDS
 
 WALL = 10                       # value of a wall in env.maze_arr
-EXECUTED_CELLS = [(3, 1), (3, 3), (2, 3), (1, 3)]   # (3, 1) is the cell farthest from the goal
-SAMPLED_CELLS = [(3, 1), (3, 3)]
-DENOISING_CELL = (3, 1)
 N_SAMPLES = 12
-DENOISING_PANELS = [64, 56, 48, 40, 32, 24, 16, 8, 4, 0]    # diffusion step t: 64 = noise, 0 = final plan
+
+# start cells of each maze, and the diffusion steps t drawn by the denoising figure (first = noise, 0 = final plan)
+CELLS = {
+    'maze2d-umaze-v1': dict(
+        executed=[(3, 1), (3, 3), (2, 3), (1, 3)],      # (3, 1) is the cell farthest from the goal
+        sampled=[(3, 1), (3, 3)],
+        denoising=(3, 1),
+        panels=[64, 56, 48, 40, 32, 24, 16, 8, 4, 0],
+    ),
+    'maze2d-medium-v1': dict(
+        # (1, 1) is the farthest cell; (5, 1), where both failures of the evaluation started, has two routes of
+        # 10 cells to the goal, around the wall block in the middle: by row 3 or by row 6
+        executed=[(1, 1), (5, 1), (1, 6), (6, 3)],
+        sampled=[(5, 1)],
+        denoising=(1, 1),
+        panels=[256, 224, 192, 160, 128, 96, 64, 32, 16, 0],
+    ),
+    'maze2d-large-v1': dict(
+        # (7, 1) is the farthest cell (18 cells, 3 failures of 3 in the evaluation); (1, 8) has two routes of
+        # 11 cells to the goal, by the left (column 6) or by the right (column 10)
+        executed=[(7, 1), (1, 1), (1, 8), (5, 4)],
+        sampled=[(1, 8)],
+        denoising=(7, 1),
+        panels=[256, 224, 192, 160, 128, 96, 64, 32, 16, 0],
+    ),
+}
 
 
 class PlanFigures:
@@ -31,6 +53,7 @@ class PlanFigures:
         self.seed = seed
         self.out = out
         self.env = gym.make(env_name)
+        self.cells = CELLS[env_name]
 
         params = plan_params(env_name)
         path = "diffusion/H{}_T{}".format(params['horizon'], params['n_diffusion_steps'])
@@ -113,15 +136,18 @@ class PlanFigures:
 
     def save(self, fig, name):
         os.makedirs(self.out, exist_ok=True)
-        path = os.path.join(self.out, "{}_step{}_seed{}.png".format(name, self.train_step, self.seed))
+        # umaze keeps its original file names; the other mazes have their name in the file name
+        maze = "" if self.env_name == 'maze2d-umaze-v1' else self.env_name + "_"
+        path = os.path.join(self.out, "{}{}_step{}_seed{}.png".format(maze, name, self.train_step, self.seed))
         fig.savefig(path, dpi=110, bbox_inches="tight")
         plt.close(fig)
         print("saved : " + path)
 
     def plan_vs_executed(self):
         self.seed_all()
-        fig, axes = plt.subplots(2, len(EXECUTED_CELLS), figsize=(3 * len(EXECUTED_CELLS), 7.2))
-        for column, cell in enumerate(EXECUTED_CELLS):
+        executed = self.cells['executed']
+        fig, axes = plt.subplots(2, len(executed), figsize=(3 * len(executed), 7.2))
+        for column, cell in enumerate(executed):
             obs, target, cond = self.start(cell)
             plan = self.sample_plans(cond, self.batch_size)[0]
             path, rewards = self.execute(obs, plan)
@@ -137,7 +163,7 @@ class PlanFigures:
             print("start {} : success {}, first at goal at step {}, {} steps at goal of {}, {} plan states in a wall".format(
                 cell, success, arrival, int((rewards > 0).sum()), len(rewards), int(self.in_wall(plan[:, :2]).sum())))
         axes[0, 0].legend(loc="lower right", fontsize=8, framealpha=1)
-        fig.suptitle("Plan de Diffuser et trajet exécuté, maze2d-umaze-v1 — " + self.tag())
+        fig.suptitle("Plan de Diffuser et trajet exécuté, {} — {}".format(self.env_name, self.tag()))
         self.save(fig, "plan_vs_executed")
 
     def plan_samples(self, cell):
@@ -166,8 +192,8 @@ class PlanFigures:
         walls = int(self.in_wall(plans).any(axis=1).sum())
         summary = "écart moyen au plan moyen : {:.2f} case (max {:.2f}) ; {} suite(s) de cases distincte(s) ; {} plan(s) touchant un mur".format(
             spread.mean(), spread.max(), len(routes), walls).replace(".", ",")
-        fig.suptitle("{} plans tirés, même départ {} et même but, maze2d-umaze-v1 — {}\n{}".format(
-            N_SAMPLES, cell, self.tag(), summary))
+        fig.suptitle("{} plans tirés, même départ {} et même but, {} — {}\n{}".format(
+            N_SAMPLES, cell, self.env_name, self.tag(), summary))
         self.save(fig, "plan_samples_start{}-{}".format(*cell))
         print("start {} : {}".format(cell, summary))
         for route in sorted(routes):
@@ -175,17 +201,19 @@ class PlanFigures:
 
     def denoising(self):
         self.seed_all()
-        obs, target, cond = self.start(DENOISING_CELL)
+        cell = self.cells['denoising']
+        obs, target, cond = self.start(cell)
         conditions = self.policy._format_conditions(cond, 1)
         with suppress_output():
             _, chain = self.diffusion(conditions, return_diffusion=True)
         chain = utils.to_np(chain)[0, :, :, self.policy.action_dim:]    # [ diffusion steps + 1 x horizon x observation_dim ]
         n_steps = len(chain) - 1
 
+        panels = self.cells['panels']
         rows = 2
-        columns = len(DENOISING_PANELS) // rows
+        columns = len(panels) // rows
         fig, axes = plt.subplots(rows, columns, figsize=(2.6 * columns, 5.6))
-        for ax, t in zip(axes.flat, DENOISING_PANELS):
+        for ax, t in zip(axes.flat, panels):
             # unnormalize also clips the noise to the limits of the dataset: the first panels stay inside the frame
             with suppress_output():
                 plan = self.normalizer.unnormalize(chain[n_steps - t], 'observations')
@@ -193,14 +221,14 @@ class PlanFigures:
             self.draw_path(ax, plan[:, :2])
             self.draw_ends(ax, obs[:2], target)
             ax.set_title("t = {}".format(t) + (" (bruit)" if t == n_steps else " (plan final)" if t == 0 else ""), fontsize=10)
-        fig.suptitle("Débruitage d'un plan depuis {}, maze2d-umaze-v1 — {}\n"
-                     "points hors limites du jeu de données ramenés aux limites à l'affichage".format(DENOISING_CELL, self.tag()))
-        self.save(fig, "denoising_start{}-{}".format(*DENOISING_CELL))
+        fig.suptitle("Débruitage d'un plan depuis {}, {} — {}\n"
+                     "points hors limites du jeu de données ramenés aux limites à l'affichage".format(cell, self.env_name, self.tag()))
+        self.save(fig, "denoising_start{}-{}".format(*cell))
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Draw the plans of a trained Diffuser model on the maze")
-    parser.add_argument("--env", default="maze2d-umaze-v1", help="only umaze has the start cells of this script")
+    parser.add_argument("--env", default="maze2d-umaze-v1", choices=sorted(CELLS), help="maze, and so the model drawn")
     parser.add_argument("--logbase", default=os.path.join(ROOT, "Diffuser_preTrained"), help="folder of the checkpoints")
     parser.add_argument("--epoch", default="latest", help="checkpoint label, the N of state_N.pt")
     parser.add_argument("--seed", type=int, default=1, help="seed of the start positions and of the plans")
@@ -210,6 +238,6 @@ if __name__ == '__main__':
     figures = PlanFigures(args.env, args.logbase, args.epoch, args.seed, args.out)
     print("checkpoint : state_{}.pt, saved at training step {}".format(figures.checkpoint, figures.train_step))
     figures.plan_vs_executed()
-    for cell in SAMPLED_CELLS:
+    for cell in figures.cells['sampled']:
         figures.plan_samples(cell)
     figures.denoising()
