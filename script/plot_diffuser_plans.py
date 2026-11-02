@@ -67,8 +67,8 @@ class PlanFigures:
         self.batch_size = params['batch_size']
 
     def tag(self):
-        return "pas d'entraînement {}, seed {} (state_{}.pt)".format(
-            format(self.train_step, ",").replace(",", " "), self.seed, self.checkpoint)
+        return "training step {}, seed {} (state_{}.pt)".format(
+            format(self.train_step, ","), self.seed, self.checkpoint)
 
     def seed_all(self):
         self.env.reset(seed=self.seed)
@@ -121,9 +121,9 @@ class PlanFigures:
 
     def draw_ends(self, ax, start, target):
         i, j = self.to_axes(np.asarray(start))
-        ax.scatter(i, j, marker="o", s=110, c="lime", edgecolors="black", zorder=30, label="départ")
+        ax.scatter(i, j, marker="o", s=110, c="lime", edgecolors="black", zorder=30, label="start")
         i, j = self.to_axes(np.asarray(target))
-        ax.scatter(i, j, marker="*", s=220, c="red", edgecolors="black", zorder=30, label="but")
+        ax.scatter(i, j, marker="*", s=220, c="red", edgecolors="black", zorder=30, label="goal")
 
     def in_wall(self, xy):
         cells = np.rint(xy).astype(int)
@@ -157,13 +157,14 @@ class PlanFigures:
                 self.draw_maze(ax)
                 self.draw_path(ax, xy[:, :2])
                 self.draw_ends(ax, obs[:2], target)
-            axes[0, column].set_title("Plan depuis {} ({} pas)".format(cell, len(plan)), fontsize=10)
-            axes[1, column].set_title("Exécuté : {}\nau but dès le pas {}\n{} pas au but sur {}".format(
-                "réussi" if success else "échec", arrival, int((rewards > 0).sum()), len(rewards)), fontsize=10)
+            axes[0, column].set_title("Plan from {} ({} steps)".format(cell, len(plan)), fontsize=10)
+            reached = "at goal from step {}".format(arrival) if arrival else "never reached the goal"
+            axes[1, column].set_title("Executed: {}\n{}\n{} steps at goal of {}".format(
+                "success" if success else "failure", reached, int((rewards > 0).sum()), len(rewards)), fontsize=10)
             print("start {} : success {}, first at goal at step {}, {} steps at goal of {}, {} plan states in a wall".format(
                 cell, success, arrival, int((rewards > 0).sum()), len(rewards), int(self.in_wall(plan[:, :2]).sum())))
         axes[0, 0].legend(loc="lower right", fontsize=8, framealpha=1)
-        fig.suptitle("Plan de Diffuser et trajet exécuté, {} — {}".format(self.env_name, self.tag()))
+        fig.suptitle("Diffuser plan and executed path, {} — {}".format(self.env_name, self.tag()))
         self.save(fig, "plan_vs_executed")
 
     def plan_samples(self, cell):
@@ -179,7 +180,7 @@ class PlanFigures:
             ax.plot(*self.to_axes(plan), lw=1, alpha=.7, zorder=10)
         self.draw_ends(ax, obs[:2], target)
         ax.legend(loc="lower right", fontsize=8, framealpha=1)
-        ax.set_title("Les {} plans superposés".format(N_SAMPLES), fontsize=10)
+        ax.set_title("The {} plans overlaid".format(N_SAMPLES), fontsize=10)
         for k, plan in enumerate(plans):
             ax = fig.add_subplot(grid[k // 4, 3 + k % 4])
             self.draw_maze(ax)
@@ -190,9 +191,9 @@ class PlanFigures:
         spread = np.linalg.norm(plans - plans.mean(axis=0), axis=2).mean(axis=0)
         routes = {self.route(plan) for plan in plans}
         walls = int(self.in_wall(plans).any(axis=1).sum())
-        summary = "écart moyen au plan moyen : {:.2f} case (max {:.2f}) ; {} suite(s) de cases distincte(s) ; {} plan(s) touchant un mur".format(
-            spread.mean(), spread.max(), len(routes), walls).replace(".", ",")
-        fig.suptitle("{} plans tirés, même départ {} et même but, {} — {}\n{}".format(
+        summary = "mean distance to the mean plan: {:.2f} cell (max {:.2f}); {} distinct cell sequence(s); {} plan(s) touching a wall".format(
+            spread.mean(), spread.max(), len(routes), walls)
+        fig.suptitle("{} sampled plans, same start {} and same goal, {} — {}\n{}".format(
             N_SAMPLES, cell, self.env_name, self.tag(), summary))
         self.save(fig, "plan_samples_start{}-{}".format(*cell))
         print("start {} : {}".format(cell, summary))
@@ -220,9 +221,9 @@ class PlanFigures:
             self.draw_maze(ax)
             self.draw_path(ax, plan[:, :2])
             self.draw_ends(ax, obs[:2], target)
-            ax.set_title("t = {}".format(t) + (" (bruit)" if t == n_steps else " (plan final)" if t == 0 else ""), fontsize=10)
-        fig.suptitle("Débruitage d'un plan depuis {}, {} — {}\n"
-                     "points hors limites du jeu de données ramenés aux limites à l'affichage".format(cell, self.env_name, self.tag()))
+            ax.set_title("t = {}".format(t) + (" (noise)" if t == n_steps else " (final plan)" if t == 0 else ""), fontsize=10)
+        fig.suptitle("Denoising of a plan from {}, {} — {}\n"
+                     "points outside the dataset limits are clipped to those limits for display".format(cell, self.env_name, self.tag()))
         self.save(fig, "denoising_start{}-{}".format(*cell))
 
 
