@@ -5,6 +5,7 @@ Comparison of Diffuser (diffusion planning) and a PPO baseline on the D4RL Maze2
 reward (state: position, velocity and goal; action: 2D force; reward 1 at the goal).
 
 Results, analysis and limitations: [`documentation/resultats.md`](documentation/resultats.md).
+What is done and what remains: [`documentation/progress.md`](documentation/progress.md).
 
 ## Requirements
 
