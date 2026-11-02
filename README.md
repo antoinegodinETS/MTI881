@@ -125,7 +125,7 @@ CUDA_VISIBLE_DEVICES= python script/test_diffuser.py --epoch 20000 --episodes 10
 
 Le code d'origine réserve `max_n_episodes × max_path_length` lignes par champ pour le jeu de données, trop pour
 8 Go de RAM. Ces options la réduisent sans perte de données (elles restent au-dessus du plus long segment et du
-nombre d'épisodes de chaque jeu, voir [résultats](documentation/resultats.md#détails-des-entraînements)) :
+nombre d'épisodes de chaque jeu, voir [résultats](documentation/resultats.md#training-details)) :
 
 ```bash
 python -u script/train_diffuser.py --env maze2d-medium-v1 --steps 500000 --saves 25 --max_path_length 13056 \
@@ -165,7 +165,7 @@ tensorboard --logdir tensorboard_logs --samples_per_plugin scalars=25000   # htt
 - Lire l'axe **STEP**, le pas réel d'entraînement, et mettre le lissage à 0 pour voir les valeurs brutes.
 - Une exécution par entraînement GPU de Diffuser (`diffuser_<labyrinthe>_gpu_seed1`) et par journal PPO ; les
   évaluations sont trouvées d'après les fichiers `Diffuser_logs/<env>/eval_step<pas>_seed<seed>.csv`.
-- Signification de chaque courbe : [résultats](documentation/resultats.md#graphes-tensorboard--signification-des-étiquettes).
+- Signification de chaque courbe : [résultats](documentation/resultats.md#tensorboard-graphs-meaning-of-the-tags).
 
 ## Structure
 
