@@ -1,0 +1,13 @@
+method,env,goal_set,goal_cells,seeds,episodes_per_seed,success_mean,success_std,reached_mean,reached_std,score_mean,score_std
+diffuser,maze2d-umaze-v1,train,5,1,20,1.0,0.0,1.0,0.0,129.55582928773276,0.0
+diffuser,maze2d-umaze-v1,test,2,1,20,1.0,0.0,1.0,0.0,131.91073110644155,0.0
+diffuser,maze2d-medium-v1,train,13,1,20,0.95,0.0,0.95,0.0,124.05206993112843,0.0
+diffuser,maze2d-medium-v1,test,7,1,20,1.0,0.0,1.0,0.0,138.05343222583818,0.0
+diffuser,maze2d-large-v1,train,16,1,20,0.9,0.0,0.9,0.0,134.87223614800405,0.0
+diffuser,maze2d-large-v1,test,10,1,20,1.0,0.0,1.0,0.0,156.02903213737886,0.0
+ppo,maze2d-umaze-v1,train,5,1,20,0.25,0.0,0.4,0.0,33.258459531917964,0.0
+ppo,maze2d-umaze-v1,test,2,1,20,0.0,0.0,0.2,0.0,-14.781537569741323,0.0
+ppo,maze2d-medium-v1,train,13,1,20,0.05,0.0,0.15,0.0,5.437826383107545,0.0
+ppo,maze2d-medium-v1,test,7,1,20,0.0,0.0,0.15,0.0,-4.003632785892681,0.0
+ppo,maze2d-large-v1,train,16,1,20,0.05,0.0,0.15,0.0,9.652437427513187,0.0
+ppo,maze2d-large-v1,test,10,1,20,0.05,0.0,0.1,0.0,9.68984997568184,0.0
