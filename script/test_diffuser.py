@@ -18,6 +18,8 @@ import diffuser.utils as utils
 from diffuser.datasets.d4rl import suppress_output
 from diffuser.guides.policies import Policy
 
+from random_goal_env import make_env, GOAL_SETS
+
 
 def plan_params(env_name):
     # planning hyperparameters of config/maze2d.py: base values, then the overrides of this maze
@@ -37,16 +39,20 @@ def controller_action(sequence, t, obs):
 
 
 #################################### Testing ###################################
-def test(env_name="maze2d-umaze-v1", total_test_episodes=10, logbase=None, epoch="latest", seed=1, out=None):
+def test(env_name="maze2d-umaze-v1", total_test_episodes=10, logbase=None, epoch="latest", seed=1, out=None, goals=None):
     # env_name : must match the env of the model (or --env on the command line)
     # total_test_episodes : total num of testing episodes (or --episodes)
     # logbase : folder of the checkpoints given to script/train_diffuser.py (or --logbase)
     # epoch : checkpoint label, the N of state_N.pt, "latest" for the last one (or --epoch)
+    # goals : None = fixed D4RL goal; "train" / "test" = a new goal every episode from that set (or --goals).
+    #         No retraining: the plan is conditioned on the episode's goal like on the fixed one.
     print("============================================================================================")
 
     max_ep_len = gym.spec(env_name).max_episode_steps   # episode length set by D4RL (umaze: 300, medium: 600, large: 800)
 
-    env = gym.make(env_name)
+    env = make_env(env_name, goals)
+    if goals is not None:
+        print("goals : a new {} goal every episode ({} cells)".format(goals, len(env.goal_cells)))
 
     params = plan_params(env_name)
     diffusion_loadpath = "diffusion/H{}_T{}".format(params['horizon'], params['n_diffusion_steps'])
@@ -105,15 +111,25 @@ def test(env_name="maze2d-umaze-v1", total_test_episodes=10, logbase=None, epoch
         test_running_score += ep_score
         print('Episode: {} \t Reward: {} \t Score: {} \t Success (at goal at end): {} \t Reached goal: {}'.format(
             ep, round(ep_reward, 2), round(ep_score, 1), ep_success, ep_reached))
-        rows.append([ep, start[0], start[1], ep_reward, ep_score, int(ep_success), int(ep_reached), plan_time])
+        row = [ep, start[0], start[1], ep_reward, ep_score, int(ep_success), int(ep_reached), plan_time]
+        if goals is not None:
+            row = [ep, goals, *env.goal_cell, *env.start_cell] + row[1:]
+        rows.append(row)
 
     env.close()
 
-    out = out or os.path.join(ROOT, "Diffuser_logs", env_name, "eval_step{}_seed{}.csv".format(train_step, seed))
+    if goals is None:
+        out = out or os.path.join(ROOT, "Diffuser_logs", env_name, "eval_step{}_seed{}.csv".format(train_step, seed))
+    else:
+        out = out or os.path.join(ROOT, "Diffuser_logs", env_name, "generalization",
+                                  "eval_step{}_{}_seed{}.csv".format(train_step, goals, seed))
+    header = ["episode", "start_x", "start_y", "reward", "score", "success", "reached", "plan_seconds"]
+    if goals is not None:
+        header = ["episode", "goal_set", "goal_cell_x", "goal_cell_y", "start_cell_x", "start_cell_y"] + header[1:]
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, "w", newline="") as f:
         writer = csv.writer(f)
-        writer.writerow(["episode", "start_x", "start_y", "reward", "score", "success", "reached", "plan_seconds"])
+        writer.writerow(header)
         writer.writerows(rows)
 
     print("============================================================================================")
@@ -139,6 +155,9 @@ if __name__ == '__main__':
     parser.add_argument("--epoch", default="latest", help="checkpoint label, the N of state_N.pt (default: last one)")
     parser.add_argument("--seed", type=int, default=1, help="seed of the start positions and of the plans")
     parser.add_argument("--out", default=None, help="csv output (default: Diffuser_logs/<env>/eval_step<step>_seed<seed>.csv)")
+    parser.add_argument("--goals", choices=GOAL_SETS, default=None,
+                        help="a new goal every episode from the train or held-out (test) goals of script/goal_split.json "
+                             "(default: the fixed D4RL goal); default csv: Diffuser_logs/<env>/generalization/")
     args = parser.parse_args()
 
-    test(args.env, args.episodes, args.logbase, args.epoch, args.seed, args.out)
+    test(args.env, args.episodes, args.logbase, args.epoch, args.seed, args.out, args.goals)

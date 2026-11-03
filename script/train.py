@@ -10,6 +10,7 @@ import gym
 import d4rl  # registers the maze2d-* environments
 
 from ppo import PPO
+from random_goal_env import make_env, SPLIT_PATH
 
 
 # repo root (parent of script/): logs and models live there, wherever the script is launched from
@@ -30,9 +31,11 @@ def flatten_obs(obs, env):
     return np.concatenate([obs, env.unwrapped.get_target()]).astype(np.float32)
 
 ################################### Training ###################################
-def train(env_name="maze2d-medium-v1", max_training_timesteps=int(1e6)):
+def train(env_name="maze2d-medium-v1", max_training_timesteps=int(1e6), random_goals=False):
     # env_name : D4RL Maze2D, maze2d-umaze-v1 / maze2d-medium-v1 / maze2d-large-v1 (or --env on the command line)
     # max_training_timesteps : break training loop if timeteps > max_training_timesteps (or --steps)
+    # random_goals : goal-conditioned training (or --random_goals): a new goal every episode, drawn from the
+    #                train goals of script/goal_split.json; logs and weights get their own names (see below)
     print("============================================================================================")
 
     ####### initialize environment hyperparameters ######
@@ -74,7 +77,10 @@ def train(env_name="maze2d-medium-v1", max_training_timesteps=int(1e6)):
 
     # sparse reward: 1 on every step the agent is within 0.5 of the goal, else 0.
     # The episode never ends at the goal; it stops after max_ep_len steps.
-    env = gym.make(env_name)
+    # With random_goals, the goal moves to a train goal of the split at every reset (script/random_goal_env.py).
+    env = make_env(env_name, "train" if random_goals else None)
+    if random_goals:
+        print("goal-conditioned training : {} train goals from {}".format(len(env.goal_cells), SPLIT_PATH))
 
     # state space dimension: observation (x, y, vx, vy) + goal (gx, gy)
     state_dim = env.observation_space.shape[0] + 2
@@ -93,6 +99,8 @@ def train(env_name="maze2d-medium-v1", max_training_timesteps=int(1e6)):
           os.makedirs(log_dir)
 
     log_dir = log_dir + '/' + env_name + '/'
+    if random_goals:
+        log_dir = log_dir + 'random_goals/'     # own folder: own run numbering, fixed-goal logs untouched
     if not os.path.exists(log_dir):
           os.makedirs(log_dir)
 
@@ -102,7 +110,7 @@ def train(env_name="maze2d-medium-v1", max_training_timesteps=int(1e6)):
     run_num = len(current_num_files)
 
     #### create new log file for each run
-    log_f_name = log_dir + '/PPO_' + env_name + "_log_" + str(run_num) + ".csv"
+    log_f_name = log_dir + '/PPO_' + env_name + ("_goals" if random_goals else "") + "_log_" + str(run_num) + ".csv"
 
     print("current logging run number for " + env_name + " : ", run_num)
     print("logging at : " + log_f_name)
@@ -120,7 +128,9 @@ def train(env_name="maze2d-medium-v1", max_training_timesteps=int(1e6)):
           os.makedirs(directory)
 
 
-    checkpoint_path = directory + "PPO_{}_{}_{}.pth".format(env_name, random_seed, run_num_pretrained)
+    # goal-conditioned weights: PPO_<env>_goals_<seed>_<run>.pth, never the provided fixed-goal PPO_<env>_<seed>_<run>.pth
+    model_name = env_name + ("_goals" if random_goals else "")
+    checkpoint_path = directory + "PPO_{}_{}_{}.pth".format(model_name, random_seed, run_num_pretrained)
     print("save checkpoint path : " + checkpoint_path)
     #####################################################
 
@@ -311,7 +321,14 @@ if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser(description="Train PPO on D4RL Maze2D")
     parser.add_argument("--env", default="maze2d-medium-v1", help="maze2d-umaze-v1 / maze2d-medium-v1 / maze2d-large-v1")
-    parser.add_argument("--steps", type=int, default=int(1e6), help="total training timesteps")
+    parser.add_argument("--steps", type=int, default=None,
+                        help="total training timesteps (default: 1e6, or 5e6 with --random_goals)")
+    parser.add_argument("--random_goals", action="store_true",
+                        help="goal-conditioned training: a new train goal of script/goal_split.json every episode; "
+                             "weights PPO_preTrained/<env>/PPO_<env>_goals_1_0.pth, logs PPO_logs/<env>/random_goals/")
     args = parser.parse_args()
 
-    train(args.env, args.steps)
+    # LONGER DEFAULT RUN for --random_goals (not tuned): one goal among up to 34 instead of a single one,
+    # while the fixed-goal run already needs 1e6 steps; --steps overrides it
+    steps = args.steps if args.steps is not None else int(5e6) if args.random_goals else int(1e6)
+    train(args.env, steps, args.random_goals)

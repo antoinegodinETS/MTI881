@@ -12,15 +12,19 @@ import d4rl  # registers the maze2d-* environments
 
 from ppo import PPO
 from train import flatten_obs, top_down_camera, ROOT
+from random_goal_env import make_env, GOAL_SETS
 
 
 #################################### Testing ###################################
-def test(env_name="maze2d-umaze-v1", total_test_episodes=10, render=True, seed=None, out=None):
+def test(env_name="maze2d-umaze-v1", total_test_episodes=10, render=True, seed=None, out=None, goals=None,
+         goal_weights=False):
     # env_name : must match the env used in train.py (or --env on the command line)
     # total_test_episodes : total num of testing episodes (or --episodes)
     # render : render environment on screen, needs a display: WSLg / X server (--no_render to disable)
     # seed : seed of the start positions (or --seed); None leaves them unseeded, as before
     # out : per-episode csv (or --out); written when out or seed is given
+    # goals : None = fixed D4RL goal; "train" / "test" = a new goal every episode from that set (or --goals)
+    # goal_weights : load the goal-conditioned weights PPO_<env>_goals_1_0.pth (or --goal_weights)
     print("============================================================================================")
 
     ################## hyperparameters ##################
@@ -40,7 +44,7 @@ def test(env_name="maze2d-umaze-v1", total_test_episodes=10, render=True, seed=N
 
     #####################################################
 
-    env = gym.make(env_name)
+    env = make_env(env_name, goals)
 
     # state space dimension: observation (x, y, vx, vy) + goal (gx, gy)
     state_dim = env.observation_space.shape[0] + 2
@@ -60,8 +64,11 @@ def test(env_name="maze2d-umaze-v1", total_test_episodes=10, render=True, seed=N
     run_num_pretrained = 0      #### set this to load a particular checkpoint num
 
     directory = os.path.join(ROOT, "PPO_preTrained") + '/' + env_name + '/'
-    checkpoint_path = directory + "PPO_{}_{}_{}.pth".format(env_name, random_seed, run_num_pretrained)
+    model_name = env_name + ("_goals" if goal_weights else "")
+    checkpoint_path = directory + "PPO_{}_{}_{}.pth".format(model_name, random_seed, run_num_pretrained)
     print("loading network from : " + checkpoint_path)
+    if goals is not None:
+        print("goals : a new {} goal every episode ({} cells)".format(goals, len(env.goal_cells)))
 
     ppo_agent.load(checkpoint_path)
 
@@ -115,19 +122,29 @@ def test(env_name="maze2d-umaze-v1", total_test_episodes=10, render=True, seed=N
         test_running_score += ep_score
         print('Episode: {} \t Reward: {} \t Score: {} \t Success (at goal at end): {} \t Reached goal: {}'.format(
             ep, round(ep_reward, 2), round(ep_score, 1), ep_success, ep_reached))
-        rows.append([ep, start[0], start[1], ep_reward, ep_score, int(ep_success), int(ep_reached)])
+        row = [ep, start[0], start[1], ep_reward, ep_score, int(ep_success), int(ep_reached)]
+        if goals is not None:
+            row = [ep, goals, *env.goal_cell, *env.start_cell] + row[1:]
+        rows.append(row)
         ep_reward = 0
 
     env.close()
 
     if out is None and seed is not None:
-        out = os.path.join(ROOT, "PPO_logs", env_name, "eval_PPO_{}_{}_seed{}.csv".format(random_seed, run_num_pretrained, seed))
+        if goals is None:
+            out = os.path.join(ROOT, "PPO_logs", env_name, "eval_PPO_{}_{}_seed{}.csv".format(random_seed, run_num_pretrained, seed))
+        else:
+            out = os.path.join(ROOT, "PPO_logs", env_name, "generalization", "eval_PPO{}_{}_{}_{}_seed{}.csv".format(
+                "_goals" if goal_weights else "", random_seed, run_num_pretrained, goals, seed))
     if out is not None:
         # same columns as the csv of test_diffuser.py, without plan_seconds
+        header = ["episode", "start_x", "start_y", "reward", "score", "success", "reached"]
+        if goals is not None:
+            header = ["episode", "goal_set", "goal_cell_x", "goal_cell_y", "start_cell_x", "start_cell_y"] + header[1:]
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
         with open(out, "w", newline="") as f:
             writer = csv.writer(f)
-            writer.writerow(["episode", "start_x", "start_y", "reward", "score", "success", "reached"])
+            writer.writerow(header)
             writer.writerows(rows)
 
     print("============================================================================================")
@@ -152,6 +169,11 @@ if __name__ == '__main__':
     parser.add_argument("--no_render", action="store_true", help="no window (no display needed)")
     parser.add_argument("--seed", type=int, default=None, help="seed of the start positions (default: unseeded)")
     parser.add_argument("--out", default=None, help="csv output (default with --seed: PPO_logs/<env>/eval_PPO_1_0_seed<seed>.csv)")
+    parser.add_argument("--goals", choices=GOAL_SETS, default=None,
+                        help="a new goal every episode from the train or held-out (test) goals of script/goal_split.json "
+                             "(default: the fixed D4RL goal); default csv with --seed: PPO_logs/<env>/generalization/")
+    parser.add_argument("--goal_weights", action="store_true",
+                        help="load the goal-conditioned weights PPO_<env>_goals_1_0.pth (train.py --random_goals)")
     args = parser.parse_args()
 
-    test(args.env, args.episodes, not args.no_render, args.seed, args.out)
+    test(args.env, args.episodes, not args.no_render, args.seed, args.out, args.goals, args.goal_weights)
