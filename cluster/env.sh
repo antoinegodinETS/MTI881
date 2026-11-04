@@ -22,10 +22,10 @@ export SBATCH_ACCOUNT=$MTI881_ACCOUNT SALLOC_ACCOUNT=$MTI881_ACCOUNT SLURM_ACCOU
 # modules: jobs inherit the submitting shell, so always start clean
 module purge
 module load StdEnv/2023 "$MTI881_PYTHON_MODULE"
-if [ -f "$MTI881_VENV/bin/activate" ]; then
+if [ -f "$MTI881_VENV/.mti881-setup-ok" ]; then   # written by setup.sh once its import check passes
     source "$MTI881_VENV/bin/activate"
 else
-    echo "env.sh: no virtualenv in $MTI881_VENV yet (run cluster/setup.sh)" >&2
+    echo "env.sh: virtualenv $MTI881_VENV missing or unfinished: run cluster/setup.sh (not activated)" >&2
 fi
 
 # mujoco-py 2.1: MuJoCo 2.1.0 binaries, CPU (OSMesa) build everywhere; MIG slices have no OpenGL/EGL

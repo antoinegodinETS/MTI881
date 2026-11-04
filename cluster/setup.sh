@@ -12,6 +12,12 @@ step() { echo; echo "=== $* ==="; }
 [ -n "$SLURM_JOB_ID" ] && die "run this on a login node, not in a job (it needs internet)"
 source "$(dirname "${BASH_SOURCE[0]}")/env.sh"
 [ -n "$MTI881_ACCOUNT" ] || die "set MTI881_ACCOUNT in $MTI881_REPO/cluster/env.sh first"
+# build with the module's python, never from inside a virtualenv (one may be active in the calling shell)
+if [ -n "$VIRTUAL_ENV" ]; then
+    PATH=$(echo "$PATH" | tr ':' '\n' | grep -vxF "$VIRTUAL_ENV/bin" | paste -sd:); export PATH
+    unset VIRTUAL_ENV
+fi
+hash -r
 
 step "1. Modules: StdEnv/2023 $MTI881_PYTHON_MODULE"
 python3 --version 2>&1 | grep -q "Python 3.1[01]\." ||
@@ -52,7 +58,8 @@ done
 ls -l "$MTI881_PROJECT/d4rl_datasets"
 
 step "5. Wheels missing from the Alliance wheelhouse -> $MTI881_PROJECT/wheels"
-if ! ls "$MTI881_PROJECT"/wheels/D4RL-*.whl "$MTI881_PROJECT"/wheels/mjrl-*.whl >/dev/null 2>&1; then
+have_wheel() { ls "$MTI881_PROJECT/wheels" 2>/dev/null | grep -qi "^$1-.*\.whl$"; }   # pip writes d4rl-..., any case
+if ! have_wheel d4rl || ! have_wheel mjrl; then
     rm -rf "$HOME/tmp-wheelbuild"
     virtualenv --no-download "$HOME/tmp-wheelbuild" && source "$HOME/tmp-wheelbuild/bin/activate" &&
     pip install --no-index --upgrade pip &&
@@ -66,13 +73,22 @@ fi
 ls "$MTI881_PROJECT/wheels"
 
 step "6. Project virtualenv: $MTI881_VENV"
-if [ ! -f "$MTI881_VENV/bin/activate" ]; then
+# env.sh activates the virtualenv only once step 7 has passed and written this marker
+rm -f "$MTI881_VENV/.mti881-setup-ok"
+if [ -e "$MTI881_VENV" ] && ! "$MTI881_VENV/bin/python" -m pip --version >/dev/null 2>&1; then
+    [ -f "$MTI881_VENV/pyvenv.cfg" ] ||
+        die "$MTI881_VENV exists but is not a virtualenv; move it away or set MTI881_VENV in env.sh"
+    echo "unfinished virtualenv (no working pip): rebuilding $MTI881_VENV"
+    rm -rf "$MTI881_VENV"
+fi
+if [ ! -e "$MTI881_VENV" ]; then
     virtualenv --no-download "$MTI881_VENV" || die "virtualenv failed"
 fi
 source "$MTI881_VENV/bin/activate"
+# a previous run that stopped during this install is simply completed
 pip install --no-index --upgrade pip &&
 pip install --no-index --find-links "$MTI881_PROJECT/wheels" \
-    "torch==2.6.*" "numpy==1.23.5" "cython<3" h5py matplotlib pandas scipy einops gitpython \
+    "torch==2.6.*" "numpy==1.22.4" "cython<3" h5py matplotlib pandas scipy einops gitpython \
     tensorboard termcolor click tqdm imageio cffi "fasteners~=0.15" glfw \
     gym==0.23.1 mujoco-py==2.1.2.14 typed-argument-parser scikit-video ||
     die "pip install failed. For 'No matching distribution found for X': avail_wheels X;
@@ -94,6 +110,7 @@ python -c "
 import sys; sys.path.insert(0, '$MTI881_REPO/third_party/diffuser')
 import diffuser.utils, diffuser.models, diffuser.datasets; print('OK diffuser imports')
 " || die "Diffuser import failed"
+touch "$MTI881_VENV/.mti881-setup-ok"
 
 echo
 echo "Setup done. Next: the GPU check and the benchmark (cluster/README.md, steps 3 and 4)."

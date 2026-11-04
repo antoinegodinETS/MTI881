@@ -42,7 +42,10 @@ bash cluster/setup.sh
 `setup.sh` stops at the first problem with what to do, and can be run again: finished steps are skipped.
 The first time, it stops at step 4 and prints the command that copies the three D4RL datasets (243 MB)
 from the PC (WSL) into the project space; run it on the PC, then `bash cluster/setup.sh` again.
-It ends with `OK python 3.10... torch 2.6...` and `OK diffuser imports`.
+It ends with `OK python 3.10... torch 2.6...` and `OK diffuser imports`, then marks the virtualenv as ready
+(`~/venvs/mti881/.mti881-setup-ok`): `env.sh` activates it only then, so a virtualenv left unfinished by a
+failed run is never used by a job; the next `setup.sh` completes it (or rebuilds it if it has no working pip).
+A virtualenv built before this marker existed (or by hand) needs one more `bash cluster/setup.sh`.
 Every later session starts with `cd ~/MTI881 && source cluster/env.sh`: it loads the modules and the
 virtualenv, and makes `sbatch` charge `MTI881_ACCOUNT`.
 
