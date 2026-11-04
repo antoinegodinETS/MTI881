@@ -71,13 +71,14 @@ python script/test_diffuser.py --env <env> [--episodes 10] [--epoch N]     # pla
 - The hyperparameters are those of `third_party/diffuser/config/maze2d.py` (umaze: horizon 128,
   64 diffusion steps; medium: 256 and 256; large: 384 and 256). The original training runs 2,000,000
   steps: about 10 days on CPU for umaze (~2.4 steps/s measured), hence the shorter default of `--steps`.
-- Weights in `Diffuser_preTrained/<env>/diffusion/H<horizon>_T<diffusion>/state_<N>.pt` (~30 MB each;
-  only the last one of each maze is versioned); `--logbase <folder>` puts them elsewhere, and both scripts must be given the same one.
+- Weights in `Diffuser_preTrained/<env>/diffusion/H<horizon>_T<diffusion>/state_<N>.pt` (~60 MB each with the
+  optimizer state; only the last one of each maze is versioned, ~30 MB without it); `--logbase <folder>` puts them elsewhere, and both scripts must be given the same one.
   The first run downloads the D4RL dataset (35 MB for umaze) to `~/.d4rl/datasets`,
   or to `D4RL_DATASET_DIR` if that variable is set.
 - `state_<N>.pt` is rewritten every 1000 steps until the next label: the actual step is printed at
   evaluation. During training, only evaluate labels that already have a next one.
-- **Warning**: running `train_diffuser.py` again with the same `--logbase` overwrites the existing weights.
+- **Warning**: running `train_diffuser.py` again with the same `--logbase` overwrites the existing weights,
+  unless `--resume` is given (see below).
 
 ### Training on GPU
 
@@ -100,7 +101,7 @@ python -c "import torch; print(torch.__version__, torch.cuda.is_available(), tor
 # 4. Throughput measurement (~1 min on GPU)
 python -u script/train_diffuser.py --steps 1000 --saves 1 --logbase /tmp/diffuser_debit | grep -E '^device|^gpu memory|^[0-9]+: '
 
-# 5. Full training, one checkpoint every 20,000 steps (~3 GB in total)
+# 5. Full training, one checkpoint every 20,000 steps (~6 GB in total)
 mkdir -p Diffuser_logs/maze2d-umaze-v1
 nohup python -u script/train_diffuser.py --steps 2000000 --saves 100 \
     > Diffuser_logs/maze2d-umaze-v1/train_gpu.log 2>&1 &
@@ -120,10 +121,13 @@ CUDA_VISIBLE_DEVICES= python script/test_diffuser.py --epoch 20000 --episodes 10
   40000, etc. `--epoch 20000` is only complete once `state_40000.pt` exists. To evaluate on another
   machine, copy the whole `H128_T64/` folder (the `.pkl` files and the `.pt`), then pass `--logbase`: a model
   trained on GPU also loads on CPU.
-- **Resuming: not supported.** The original code does not save the optimizer state and always starts
-  again from step 0. After an interruption, the weights already written can still be evaluated, but training
-  must start over, with another `--logbase` so as not to overwrite them. Prevent Windows from going to sleep
-  during training: sleep interrupts WSL.
+- **Resuming**: after an interruption, run the same command with `--resume` (same `--env`, `--steps`,
+  `--saves` and `--logbase`): training continues from the latest checkpoint, with its optimizer state, up to
+  the same total (at most 1000 steps are redone). Checkpoints written before this option have no optimizer
+  state: they can be evaluated but not resumed. Prevent Windows from going to sleep during training: sleep
+  interrupts WSL.
+
+Training on the Alliance clusters (Rorqual, H100 slices, chained 24 h jobs): [`cluster/README.md`](cluster/README.md).
 
 ### Medium and large: dataset memory
 

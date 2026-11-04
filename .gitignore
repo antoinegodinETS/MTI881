@@ -3,3 +3,7 @@ __pycache__/
 MUJOCO_LOG.TXT
 Diffuser_preTrained/
 tensorboard_logs/
+
+# Slurm job output (cluster/) and runs copied back from the cluster
+*.out
+cluster_runs/

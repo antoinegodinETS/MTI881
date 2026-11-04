@@ -101,10 +101,13 @@ class Trainer(object):
     #------------------------------------ api ------------------------------------#
     #-----------------------------------------------------------------------------#
 
-    def train(self, n_train_steps):
-
+    def train(self, until_step):
+        '''
+            trains from the current step up to (not including) `until_step`, so a
+            trainer restored with `resume` continues to the same total
+        '''
         timer = Timer()
-        for step in range(n_train_steps):
+        for step in range(self.step, until_step):
             for i in range(self.gradient_accumulate_every):
                 batch = next(self.dataloader)
                 batch = batch_to_device(batch)
@@ -143,10 +146,15 @@ class Trainer(object):
         data = {
             'step': self.step,
             'model': self.model.state_dict(),
-            'ema': self.ema_model.state_dict()
+            'ema': self.ema_model.state_dict(),
+            'optimizer': self.optimizer.state_dict(),
         }
         savepath = os.path.join(self.logdir, f'state_{epoch}.pt')
-        torch.save(data, savepath)
+        ## write then rename: a job killed mid-save keeps the previous state_{epoch}.pt
+        ## (the temporary name does not match get_latest_epoch's 'state_*')
+        tmppath = os.path.join(self.logdir, f'.state_{epoch}.pt.tmp')
+        torch.save(data, tmppath)
+        os.replace(tmppath, savepath)
         print(f'[ utils/training ] Saved model to {savepath}')
         if self.bucket is not None:
             sync_logs(self.logdir, bucket=self.bucket, background=self.save_parallel)
@@ -161,6 +169,27 @@ class Trainer(object):
         self.step = data['step']
         self.model.load_state_dict(data['model'])
         self.ema_model.load_state_dict(data['ema'])
+        ## checkpoints written before resume support have no optimizer state
+        if 'optimizer' in data:
+            self.optimizer.load_state_dict(data['optimizer'])
+        return 'optimizer' in data
+
+    def resume(self, epoch):
+        '''
+            restores state_{epoch}.pt to continue its training: model, ema,
+            optimizer, and the step after the one it was saved at
+        '''
+        if not self.load(epoch):
+            raise RuntimeError(f'[ utils/training ] state_{epoch}.pt has no optimizer state '
+                               '(saved before resume support): it cannot be resumed')
+        ## the label of a step depends on label_freq = n_train_steps // n_saves
+        if self.step // self.label_freq * self.label_freq != epoch:
+            raise RuntimeError(f'[ utils/training ] state_{epoch}.pt holds step {self.step}, which this run '
+                               f'would label {self.step // self.label_freq * self.label_freq}: resume with '
+                               'the n_train_steps and n_saves of the original run')
+        ## the saved step was completed (optimizer step, ema, save): continue with the next one
+        self.step += 1
+        print(f'[ utils/training ] Resumed state_{epoch}.pt: continuing at step {self.step}')
 
     #-----------------------------------------------------------------------------#
     #--------------------------------- rendering ---------------------------------#

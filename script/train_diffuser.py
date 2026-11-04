@@ -17,6 +17,8 @@ from diffuser.utils import set_seed
 # Thin launcher around the upstream training loop (third_party/diffuser/scripts/train.py):
 # every hyperparameter comes from third_party/diffuser/config/maze2d.py, this only sets the
 # CPU device, the output folder and a shorter training than upstream's 2e6 steps.
+# --resume is handled upstream (local change, see UPSTREAM.md): the latest state_*.pt of the run
+# folder <logbase>/<env>/diffusion/H*_T* is restored with its optimizer state and step.
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description="Train a Diffuser model on D4RL Maze2D",
                                      epilog="other flags are passed to upstream, eg --batch_size 64")
@@ -27,6 +29,9 @@ if __name__ == '__main__':
     parser.add_argument("--logbase", default=os.path.join(ROOT, "Diffuser_preTrained"), help="folder of the checkpoints")
     parser.add_argument("--max_n_episodes", type=int, default=10000,
                         help="episode slots reserved for the dataset (upstream: 10000; large needs 1100 on 8 GB of RAM)")
+    parser.add_argument("--resume", action="store_true",
+                        help="continue the run from its latest checkpoint in --logbase (same --env, --steps and --saves); "
+                             "starts at step 0 when there is none, exits when the run is already complete")
     args, extras = parser.parse_known_args()
 
     set_seed(args.seed)
@@ -48,7 +53,7 @@ if __name__ == '__main__':
                 "--n_train_steps", str(args.steps),
                 "--n_saves", str(args.saves),
                 "--n_steps_per_epoch", str(min(10000, args.steps)),
-                "--sample_freq", "0"] + extras
+                "--sample_freq", "0"] + (["--resume"] if args.resume else []) + extras
 
     runpy.run_path(sys.argv[0], run_name="__main__")
 

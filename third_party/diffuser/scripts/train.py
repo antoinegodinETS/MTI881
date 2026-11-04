@@ -1,3 +1,6 @@
+import os
+import sys
+import torch
 import diffuser.utils as utils
 import pdb
 
@@ -9,8 +12,25 @@ import pdb
 class Parser(utils.Parser):
     dataset: str = 'maze2d-large-v1'
     config: str = 'config.maze2d'
+    resume: bool = False    # continue from the latest state_*.pt in savepath
 
 args = Parser().parse_args('diffusion')
+
+n_epochs = int(args.n_train_steps // args.n_steps_per_epoch)
+total_steps = n_epochs * args.n_steps_per_epoch
+
+## --resume: the latest checkpoint of this run, if any; stop here when it is already
+## the last checkpoint of the run (steps after the last save are never saved)
+resume_epoch = utils.get_latest_epoch((args.savepath,)) if args.resume else -1
+if resume_epoch >= 0:
+    saved_step = torch.load(os.path.join(args.savepath, f'state_{resume_epoch}.pt'), map_location='cpu')['step']
+    last_save_step = (total_steps - 1) // args.save_freq * args.save_freq
+    if saved_step >= last_save_step:
+        print(f'[ scripts/train ] Training already complete: state_{resume_epoch}.pt holds step {saved_step}, '
+              f'the last checkpoint of a {total_steps}-step run')
+        sys.exit(0)
+elif args.resume:
+    print(f'[ scripts/train ] No checkpoint in {args.savepath}: starting from step 0')
 
 
 #-----------------------------------------------------------------------------#
@@ -99,6 +119,11 @@ diffusion = diffusion_config(model)
 
 trainer = trainer_config(diffusion, dataset, renderer)
 
+if resume_epoch >= 0:
+    trainer.resume(resume_epoch)
+    ## new random stream per chunk, so a resumed run does not replay the first batches and noise
+    utils.set_seed((torch.initial_seed() + trainer.step) % 2**32)
+
 
 #-----------------------------------------------------------------------------#
 #------------------------ test forward & backward pass -----------------------#
@@ -117,9 +142,10 @@ print('✓')
 #--------------------------------- main loop ---------------------------------#
 #-----------------------------------------------------------------------------#
 
-n_epochs = int(args.n_train_steps // args.n_steps_per_epoch)
-
-for i in range(n_epochs):
+## epoch i trains steps [i * n_steps_per_epoch, (i + 1) * n_steps_per_epoch); a resumed
+## trainer starts inside its epoch and runs to the same total
+for i in range(trainer.step // args.n_steps_per_epoch, n_epochs):
     print(f'Epoch {i} / {n_epochs} | {args.savepath}')
-    trainer.train(n_train_steps=args.n_steps_per_epoch)
+    trainer.train(until_step=(i + 1) * args.n_steps_per_epoch)
 
+print(f'[ scripts/train ] Training complete: {trainer.step} of {total_steps} steps | {args.savepath}')
