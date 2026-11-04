@@ -28,6 +28,8 @@ PPO_RUNS = {"ppo_umaze_log_1": "maze2d-umaze-v1/PPO_maze2d-umaze-v1_log_1.csv",
             "ppo_umaze_log_0_old_params": "maze2d-umaze-v1/PPO_maze2d-umaze-v1_log_0.csv",
             "ppo_medium_log_0": "maze2d-medium-v1/PPO_maze2d-medium-v1_log_0.csv",
             "ppo_large_log_0": "maze2d-large-v1/PPO_maze2d-large-v1_log_0.csv"}
+# goal-conditioned PPO (train.py --random_goals): every log found, one run ppo_goals_<maze>_log_<n> each
+GOALS_LOG = re.compile(r"maze2d-(\w+)-v1/random_goals/PPO_maze2d-\1-v1_goals_log_(\d+)\.csv")
 
 # the only lines kept from a Diffuser log; the warnings and config dumps around them never match
 TRAIN_LINE = re.compile(r"(\d+):\s+(-?[\d.]+) \| a0_loss:\s+(-?[\d.]+) \| t:\s+(-?[\d.]+)")
@@ -120,8 +122,17 @@ def convert_diffuser(out_dir):
         writer.close()
 
 
+def goals_runs():
+    runs = {}
+    for path in sorted(glob.glob(os.path.join(PPO_LOGS, "maze2d-*-v1", "random_goals", "PPO_*_goals_log_*.csv"))):
+        match = GOALS_LOG.fullmatch(os.path.relpath(path, PPO_LOGS).replace(os.sep, "/"))
+        if match:
+            runs["ppo_goals_{}_log_{}".format(match[1], match[2])] = os.path.relpath(path, PPO_LOGS)
+    return runs
+
+
 def convert_ppo(out_dir):
-    for run, log in PPO_RUNS.items():
+    for run, log in {**PPO_RUNS, **goals_runs()}.items():
         with open(os.path.join(PPO_LOGS, log), newline="") as f:
             rows = list(csv.DictReader(f))
         writer = open_run(out_dir, run)

@@ -283,7 +283,8 @@ Logs: [umaze](../Diffuser_logs/maze2d-umaze-v1/train_gpu.log),
 
 ## TensorBoard graphs: meaning of the tags
 
-`script/logs_to_tensorboard.py` creates one run per training run: `diffuser_<maze>_gpu_seed1` and `ppo_*`.
+`script/logs_to_tensorboard.py` creates one run per training run: `diffuser_<maze>_gpu_seed1` and `ppo_*`
+(`ppo_goals_<maze>_log_<n>` for goal-conditioned PPO, same tags).
 
 - Read the **STEP** axis, the actual training step: the logs have no timestamps, so the time axes
   are meaningless.

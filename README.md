@@ -251,7 +251,8 @@ tensorboard --logdir tensorboard_logs --samples_per_plugin scalars=25000   # htt
 
 - Without `--samples_per_plugin`, TensorBoard only shows a sample of 1000 points per curve.
 - Read the **STEP** axis, the actual training step, and set smoothing to 0 to see the raw values.
-- One run per Diffuser GPU training (`diffuser_<maze>_gpu_seed1`) and per PPO log; the
+- One run per Diffuser GPU training (`diffuser_<maze>_gpu_seed1`) and per PPO log, goal-conditioned PPO logs
+  included (`ppo_goals_<maze>_log_<n>`, from `PPO_logs/<env>/random_goals/`); the
   evaluations are found from the files `Diffuser_logs/<env>/eval_step<step>_seed<seed>.csv`.
 - Meaning of each curve: [results](documentation/resultats.md#tensorboard-graphs-meaning-of-the-tags).
 

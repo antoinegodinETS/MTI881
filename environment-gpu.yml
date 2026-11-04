@@ -1,25 +1,25 @@
-# Variante GPU de environment.yml pour l'entraînement complet de Diffuser (voir README, « Entraînement sur GPU »).
-# Mêmes paquets, sauf torch : version CUDA la plus récente offerte pour Python 3.9.
+# GPU variant of environment.yml for the full Diffuser training (see README, "Training on GPU").
+# Same packages, except torch: the latest CUDA build available for Python 3.9.
 # Installation : bash setup_wsl.sh environment-gpu.yml
 name: mti881-gpu
 channels:
   - conda-forge
 dependencies:
-  - python=3.9          # D4RL exige Python < 3.11
+  - python=3.9          # D4RL requires Python < 3.11
   - pip
   - pip:
       - --extra-index-url https://download.pytorch.org/whl/cu129
-      - torch==2.8.0+cu129  # dernière version de torch pour Python 3.9
-      - numpy<1.24          # gym 0.23 utilise des alias numpy retirés dans 1.24
-      - gym==0.23.1         # D4RL exige gym < 0.24
-      - cython<3            # mujoco-py compile son extension avec Cython 0.29
+      - torch==2.8.0+cu129  # last torch version for Python 3.9
+      - numpy<1.24          # gym 0.23 uses numpy aliases removed in 1.24
+      - gym==0.23.1         # D4RL requires gym < 0.24
+      - cython<3            # mujoco-py builds its extension with Cython 0.29
       - mujoco-py>=2.1,<2.2
-      - mujoco==3.1.6       # dépendance de dm_control (via D4RL) ; dernières versions sans wheel Python 3.9
+      - mujoco==3.1.6       # dm_control dependency (through D4RL); later versions have no Python 3.9 wheel
       - dm_control==1.0.20
       - d4rl @ git+https://github.com/Farama-Foundation/D4RL@master
       - matplotlib
       - pandas
-      - tensorboard         # graphes des journaux : script/logs_to_tensorboard.py
+      - tensorboard         # graphs of the logs: script/logs_to_tensorboard.py
       # Diffuser (third_party/diffuser)
       - einops
       - typed-argument-parser

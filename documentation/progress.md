@@ -55,8 +55,10 @@ Where the project stands, as of November 4, 2026. Details and numbers: [results]
   goal-conditioned PPO is trained, and report the results.
 - **Sample efficiency**: success rate against training steps for Diffuser (saved checkpoints) and PPO.
 - **Research question 3, multimodality**: count routes over many starts and many plans, not one start.
+- **Trajectory length** (promised in the proposal): steps from the start to the goal for Diffuser and PPO, per
+  maze, on the same seeds and starts. The evaluation CSVs do not record it; the closest proxy is episode length
+  minus `reward` (steps spent at the goal), exact only for episodes that never leave the goal once there.
 - **Large-maze failures**: investigate, especially the farthest start (7, 1).
 - **Optional**: more training seeds.
 - **Presentation**: last class, around December 2 (about 20 minutes).
 - **Report**: December 9, about 15 pages, with the declaration of AI assistance.
-- **Team size**: confirm the 2-person team with the professor (the assignment asks for 3 or 4).

@@ -1,24 +1,24 @@
-# D4RL Maze2D (maze2d-umaze-v1, ...) : Linux / WSL seulement (mujoco-py ne supporte pas Windows).
-# Utiliser setup_wsl.sh, qui installe aussi MuJoCo 2.1 et les paquets système requis.
+# D4RL Maze2D (maze2d-umaze-v1, ...): Linux / WSL only (mujoco-py does not support Windows).
+# Use setup_wsl.sh, which also installs MuJoCo 2.1 and the required system packages.
 name: mti881
 channels:
   - conda-forge
 dependencies:
-  - python=3.9          # D4RL exige Python < 3.11
+  - python=3.9          # D4RL requires Python < 3.11
   - pip
   - pip:
       - --extra-index-url https://download.pytorch.org/whl/cpu
       - torch
-      - numpy<1.24          # gym 0.23 utilise des alias numpy retirés dans 1.24
-      - gym==0.23.1         # D4RL exige gym < 0.24
-      - cython<3            # mujoco-py compile son extension avec Cython 0.29
+      - numpy<1.24          # gym 0.23 uses numpy aliases removed in 1.24
+      - gym==0.23.1         # D4RL requires gym < 0.24
+      - cython<3            # mujoco-py builds its extension with Cython 0.29
       - mujoco-py>=2.1,<2.2
-      - mujoco==3.1.6       # dépendance de dm_control (via D4RL) ; dernières versions sans wheel Python 3.9
+      - mujoco==3.1.6       # dm_control dependency (through D4RL); later versions have no Python 3.9 wheel
       - dm_control==1.0.20
       - d4rl @ git+https://github.com/Farama-Foundation/D4RL@master
       - matplotlib
       - pandas
-      - tensorboard         # graphes des journaux : script/logs_to_tensorboard.py
+      - tensorboard         # graphs of the logs: script/logs_to_tensorboard.py
       # Diffuser (third_party/diffuser)
       - einops
       - typed-argument-parser
