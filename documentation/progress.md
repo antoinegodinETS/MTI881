@@ -44,8 +44,9 @@ Where the project stands, as of November 4, 2026. Details and numbers: [results]
 
 ## In progress
 
-- **Benchmarks** of the GPU slice sizes on Rorqual: queued.
-- **Diffuser 2,000,000 steps on medium and large** on the cluster, after the benchmarks (umaze already has 2 M).
+- **Diffuser 2,000,000 steps on medium and large** on Rorqual (umaze already has 2 M), being submitted as
+  `--array=1-2%1 --time=24:00:00` on the H100 1g.10gb slice. The benchmarks chose it: the cheapest slice, 29 to
+  35 steps/s, so each 2M run fits in one 24 h job (2g and 3g only reach 37 to 39 steps/s).
 - **Goal-conditioned PPO training** on the three mazes, on the RTX PC.
 
 ## To do

@@ -90,7 +90,7 @@ Tested on an RTX 2060 (6 GB): ~21 steps/s on umaze, ~17 on medium, ~13 on large,
 nvidia-smi
 
 # 2. Installation, with Miniconda already installed in Ubuntu (see Installation)
-git clone https://github.com/Larolivier/MTI881.git
+git clone https://github.com/antoinegodinETS/MTI881.git
 cd MTI881
 bash setup_wsl.sh environment-gpu.yml
 conda activate mti881-gpu    # in every new terminal

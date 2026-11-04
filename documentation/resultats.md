@@ -256,6 +256,10 @@ and excluding the first line of each epoch.
 | medium | 500,000 | 256 | 17.0 steps/s | 7.9 h | 1.08 GB |
 | large | 500,000 | 384 | 13.2 steps/s | 10.3 h | 1.14 GB |
 
+- **Cluster benchmark** (Rorqual, H100 MIG slices, `cluster/bench_diffuser.sh`, 3000 steps per maze), steps/s
+  for umaze / medium / large: 1g.10gb 34.9 / 32.6 / 29.2, 2g.20gb 39.2 / 38.7 / 36.6, 3g.40gb 38.0 / 38.3 / 37.8;
+  peak video memory 0.26 / 0.35 / 0.44 GB. On the 1g.10gb slice a 2,000,000-step run takes 15.9 / 17.0 / 19.0 h.
+  The 2M-step medium and large runs use that slice.
 - **Video memory**: peak reserved by PyTorch (last line of each GPU log). It is not a
   constraint: less than 1.2 GB out of 6.4 GB.
 - **Stalls**: 100-step intervals more than 10 times longer than the median, where the run froze and then

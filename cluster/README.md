@@ -34,6 +34,10 @@ Already checked on Rorqual (first login, 2026-11-04):
   `nvidia_h100_80gb_hbm3_2g.20gb`, `nvidia_h100_80gb_hbm3_3g.40gb`. The short `h100_1g.10gb` form is rejected.
 - Setup (step 2) completed and GPU check (step 3) passed on 2026-11-04: `nvidia_h100_80gb_hbm3_1g.10gb` slice,
   about 31 steps/s on umaze.
+- Benchmark (step 4), 2026-11-04, steps/s for umaze / medium / large: 1g.10gb 34.9 / 32.6 / 29.2 (2M steps in
+  15.9 / 17.0 / 19.0 h), 2g.20gb 39.2 / 38.7 / 36.6, 3g.40gb 38.0 / 38.3 / 37.8; peak GPU memory 0.26 / 0.35 /
+  0.44 GB. The full-H100 job was cancelled (3g was no faster than 2g). Chosen: the 1g.10gb slice, the cheapest,
+  on which each 2M run fits in one 24 h chunk (N = 1).
 
 ## 2. Setup (once, about 30 min)
 
@@ -93,8 +97,8 @@ With the RTX 2060 rates (medium ~17 steps/s, large ~13), 2,000,000 steps take ~3
 
 ```bash
 cd ~/MTI881 && source cluster/env.sh
-sbatch --array=1-3%1 --time=24:00:00 cluster/train_diffuser.sh medium 1 2000000   # N from the benchmark (+1 spare)
-sbatch --array=1-3%1 --time=24:00:00 cluster/train_diffuser.sh large 1 2000000
+sbatch --array=1-2%1 --time=24:00:00 cluster/train_diffuser.sh medium 1 2000000   # N = 1 from the benchmark, +1 spare
+sbatch --array=1-2%1 --time=24:00:00 cluster/train_diffuser.sh large 1 2000000
 ```
 
 - Arguments: maze (`umaze`, `medium`, `large`), seed (default 1), total steps (default 2,000,000).
