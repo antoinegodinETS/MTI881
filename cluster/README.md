@@ -4,6 +4,10 @@ Scripts to train Diffuser on the Digital Research Alliance of Canada GPU cluster
 (H100 MIG slices, Slurm, no internet on compute nodes). Steps in order; commands run on the Rorqual
 login node unless marked **PC**.
 
+One team member runs the cluster work: only the Rorqual user `godinets` uses it, so the paths, the GitHub SSH
+key, the virtualenv and the runs below are that account's. Someone else would set up their own copy with their
+user name (`MTI881_USER` in `env.sh`).
+
 | File | Role |
 |---|---|
 | `env.sh` | environment of every job and of the login shell: account, paths, modules, virtualenv, MuJoCo |
@@ -32,9 +36,9 @@ Already checked on Rorqual (first login, 2026-11-04):
 ## 2. Setup (once, about 30 min)
 
 ```bash
-# code: the repository in ~/MTI881 (private repository: use a GitHub token, or rsync it from the PC)
-git clone https://github.com/Larolivier/MTI881.git ~/MTI881
-cd ~/MTI881 && git checkout fm/mti881-cluster-ready      # main once merged
+# code: the repository in ~/MTI881, over SSH (the cluster account's SSH key is registered on GitHub)
+git clone git@github.com:antoinegodinETS/MTI881.git ~/MTI881
+cd ~/MTI881
 nano cluster/env.sh                                     # check MTI881_ACCOUNT=def-chdesa
 bash cluster/setup.sh
 ```
