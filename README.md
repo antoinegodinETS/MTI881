@@ -90,7 +90,7 @@ Tested on an RTX 2060 (6 GB): ~21 steps/s on umaze, ~17 on medium, ~13 on large,
 nvidia-smi
 
 # 2. Installation, with Miniconda already installed in Ubuntu (see Installation)
-git clone --branch fm/mti881-diffuser-umaze https://github.com/Larolivier/MTI881.git
+git clone https://github.com/Larolivier/MTI881.git
 cd MTI881
 bash setup_wsl.sh environment-gpu.yml
 conda activate mti881-gpu    # in every new terminal
@@ -263,11 +263,13 @@ script/          # ppo.py (PPO agent), train.py, test.py, record.py; train_diffu
                  # logs_to_tensorboard.py (graphs); random_goal_env.py + goal_split.json (variable goal),
                  # check_random_goal_env.py, eval_generalization.py (train vs held-out goals)
 third_party/     # reused code: diffuser/ (see UPSTREAM.md)
+cluster/         # Diffuser training on the Alliance clusters (see cluster/README.md)
 video/           # PPO_<env>.gif: the trained agent in action, one GIF per maze
 figures/         # Diffuser plans on the maze (PNG)
-documentation/   # results and analysis (resultats.md), project statement and proposal (PDF)
+documentation/   # results and analysis (resultats.md), progress (progress.md), project statement and proposal (PDF)
 PPO_logs/  PPO_preTrained/   # provided logs and trained models
-Diffuser_logs/   # Diffuser logs and evaluations, multi-seed summary; Diffuser_preTrained/ (weights, only the last one of each maze is versioned)
+Diffuser_logs/   # Diffuser logs and evaluations, multi-seed summary, generalization_smoke_20ep/ (moving-goal smoke test);
+                 # Diffuser_preTrained/ (weights, only the last one of each maze is versioned)
 setup_wsl.sh     # installation in WSL
 environment.yml  # mti881 conda environment; environment-gpu.yml: CUDA variant mti881-gpu
 ```

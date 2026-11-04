@@ -220,6 +220,30 @@ So on medium and large, the 12 plans from one start do not all take the same rou
 routes to the goal. This is one start per maze and one seed, without a count of how often each route is
 executed successfully.
 
+## Generalization to new goals: preliminary smoke test (20 episodes, 1 seed)
+
+**Preliminary, not results for the report**: an end-to-end check of the moving-goal evaluation
+(`script/eval_generalization.py --seeds 1 --episodes 20`), 20 episodes per maze and goal set, evaluation seed 1.
+Each episode draws its goal from the train or held-out goals of `script/goal_split.json` (method in the
+[README](../README.md#generalization-to-new-goals)). Diffuser is not retrained (versioned checkpoints, conditioned
+on the episode's goal); PPO is the fixed-goal model, never trained for other goals. Goal-conditioned PPO was not
+trained yet. Both methods got the same goals and starts. Successes out of 20:
+
+| Maze | Diffuser train goals | Diffuser held-out goals | Fixed-goal PPO train goals | Fixed-goal PPO held-out goals |
+|---|---|---|---|---|
+| umaze | 20/20 | 20/20 | 5/20 | 0/20 |
+| medium | 19/20 | 20/20 | 1/20 | 0/20 |
+| large | 18/20 | 20/20 | 1/20 | 1/20 |
+
+- Diffuser succeeds in 117 of 120 episodes; all 60 held-out-goal episodes succeed.
+- Fixed-goal PPO mostly fails: its 5 umaze successes are the 5 episodes whose goal was its D4RL training goal.
+- Too few episodes and a single seed to compare the goal sets; the comparison that matters, with
+  goal-conditioned PPO, is still to run.
+
+Files: [summary](../Diffuser_logs/generalization_smoke_20ep/generalization_summary.csv),
+[README of the run](../Diffuser_logs/generalization_smoke_20ep/README.md), per-episode CSVs under
+`Diffuser_logs/generalization_smoke_20ep/`.
+
 ## Training details
 
 All GPU training runs ran on a 6 GB RTX 2060 (6.44 GB according to PyTorch), in WSL, with 8 GB
@@ -247,7 +271,8 @@ and excluding the first line of each epoch.
 
   Segments and episodes: `Segmented` and `Finalized replay buffer` lines of the logs.
 - **Planning time** (`plan_seconds` column of the CSVs, one plan per episode): on average 0.7 s on umaze,
-  3.8 s on medium and 4.5 s on large.
+  3.8 s on medium and 4.5 s on large in the seed-1 evaluations; about 0.5 s, 1.9 s and 1.9 s in the seed 2 to 5
+  evaluations of `eval_multiseed.py`.
 
 Logs: [umaze](../Diffuser_logs/maze2d-umaze-v1/train_gpu.log),
 [medium](../Diffuser_logs/maze2d-medium-v1/train_gpu.log), [large](../Diffuser_logs/maze2d-large-v1/train_gpu.log).
@@ -284,4 +309,5 @@ Logs: [umaze](../Diffuser_logs/maze2d-umaze-v1/train_gpu.log),
 - **Medium and large at 500 k steps** versus 2 M in the paper: their results say nothing about the effect of
   longer training.
 - **PPO sweep** not saved to files (see [PPO](#ppo)).
+- **Generalization to new goals**: only a 20-episode, 1-seed smoke test so far, without goal-conditioned PPO.
 - **Multimodality** not measured: only one start per maze and one seed are shown on medium and large (see [Plan figures](#plan-figures-and-multimodality)).

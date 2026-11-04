@@ -1,6 +1,6 @@
 # Project progress
 
-Where the project stands, as of November 3, 2026. Details and numbers: [results](resultats.md).
+Where the project stands, as of November 4, 2026. Details and numbers: [results](resultats.md).
 
 ## Done
 
@@ -25,25 +25,37 @@ Where the project stands, as of November 3, 2026. Details and numbers: [results]
   cover both routes to the goal: a first sign of multimodality.
 - **TensorBoard graphs** built from the saved logs.
 - **Results document** in English ([resultats.md](resultats.md)).
+- **Moving-goal Maze2D** for research question 2 (`script/random_goal_env.py`): one goal per episode, from a
+  fixed seeded split of the open cells (`script/goal_split.json`, ~75 % train / ~25 % held-out, D4RL goal never
+  held out). Goal-conditioned PPO training (`train.py --random_goals`, 5 M steps by default, saved apart from
+  the fixed-goal model) and `script/eval_generalization.py` (Diffuser, fixed-goal PPO, goal-conditioned PPO;
+  train vs held-out goals) are implemented. Commands in the README.
+- **Moving-goal smoke test** (20 episodes, seed 1, `Diffuser_logs/generalization_smoke_20ep/`): Diffuser 18 to
+  20/20 on train and held-out goals, fixed-goal PPO 0 to 5/20. Preliminary, see [resultats.md](resultats.md).
+- **Alliance cluster setup** (`cluster/`, [cluster README](../cluster/README.md)): Python 3.10 fix in the
+  Diffuser code, resumable training (`--resume`, optimizer state in the checkpoints), chained 24 h Slurm jobs.
+  Setup completed on Rorqual on November 4; the GPU check passed on an H100 1g.10gb slice (~31 steps/s on umaze).
+
+## Decisions (November 4)
+
+- **Multi2D dropped**: the multi-goal map variant promised in the proposal is not done; the moving-goal mazes
+  answer the generalization question.
+- **Sample efficiency** = success rate against training steps, for both methods.
 
 ## In progress
 
-- **Research question 2, new goals**: code implemented, training and evaluation pending (on the better GPU PC).
-  - Variable-goal Maze2D (`script/random_goal_env.py`): one goal per episode, from a fixed seeded split of the
-    open cells (`script/goal_split.json`, ~75 % train / ~25 % held-out, D4RL goal never held out).
-  - PPO is handled by training a goal-conditioned model: `train.py --random_goals` (5 M steps by default), saved
-    apart from the fixed-goal model. The fixed-goal PPO is evaluated on new goals as the baseline.
-  - `script/eval_generalization.py`: Diffuser (no retraining), fixed-goal PPO and goal-conditioned PPO, train vs
-    held-out goals, seeds 1 to 5, 100 episodes each. Commands in the README.
-  - Pending: train goal-conditioned PPO on the three mazes, run the evaluation, report the results.
+- **Benchmarks** of the GPU slice sizes on Rorqual: queued.
+- **Diffuser 2,000,000 steps on medium and large** on the cluster, after the benchmarks (umaze already has 2 M).
+- **Goal-conditioned PPO training** on the three mazes, on the RTX PC.
 
 ## To do
 
-- **Research question 2, new goals**: train goal-conditioned PPO and run `eval_generalization.py` (see In progress).
+- **Research question 2, new goals**: run `eval_generalization.py` (seeds 1 to 5, 100 episodes) once
+  goal-conditioned PPO is trained, and report the results.
+- **Sample efficiency**: success rate against training steps for Diffuser (saved checkpoints) and PPO.
 - **Research question 3, multimodality**: count routes over many starts and many plans, not one start.
-- **Success vs training step** curve, from the saved checkpoints.
 - **Large-maze failures**: investigate, especially the farthest start (7, 1).
-- **Optional**: more training seeds; resuming an interrupted training.
+- **Optional**: more training seeds.
 - **Presentation**: last class, around December 2 (about 20 minutes).
 - **Report**: December 9, about 15 pages, with the declaration of AI assistance.
 - **Team size**: confirm the 2-person team with the professor (the assignment asks for 3 or 4).

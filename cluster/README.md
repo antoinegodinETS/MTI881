@@ -32,6 +32,8 @@ Already checked on Rorqual (first login, 2026-11-04):
   its step 3; the fallback is Plan B of the cluster report (section 4.5, Apptainer image).
 - GPU names Slurm accepts (`sinfo -o "%G"`): `h100` (whole GPU), `nvidia_h100_80gb_hbm3_1g.10gb`,
   `nvidia_h100_80gb_hbm3_2g.20gb`, `nvidia_h100_80gb_hbm3_3g.40gb`. The short `h100_1g.10gb` form is rejected.
+- Setup (step 2) completed and GPU check (step 3) passed on 2026-11-04: `nvidia_h100_80gb_hbm3_1g.10gb` slice,
+  about 31 steps/s on umaze.
 
 ## 2. Setup (once, about 30 min)
 
