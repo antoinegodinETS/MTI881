@@ -184,6 +184,60 @@ python script/eval_multiseed.py 2>&1 | tee Diffuser_logs/multiseed_eval.log
   - `Diffuser_logs/multiseed_summary.csv`: per method and maze, success, reached and normalized score as mean ±
     std across seeds, and the mean of the per-seed standard errors (`score_se_mean`); the same table is printed.
 
+## Generalization to new goals
+
+Research question 2: does Diffuser reach goals it was not evaluated on better than PPO? The variable-goal
+Maze2D (`script/random_goal_env.py`) keeps the mazes, dynamics, sparse reward, episode length and success
+(at the goal at the last step) of D4RL; only the goal moves. Each episode draws one goal from a fixed split of the
+open cells, set through D4RL's `set_target`, so the reward and the goal in the observation follow it. The start is
+drawn as in D4RL, on any other open cell.
+
+- **Split** (`script/goal_split.json`, versioned, seed 0): about 25 % of the open cells are held-out goals
+  (`test`), the others are training goals (`train`). The D4RL goal cell is always a training goal, so a held-out
+  goal is new to every model. umaze: 5 train / 2 held-out, medium: 19 / 7, large: 34 / 12.
+  `python script/random_goal_env.py` prints the split as maps; `--check` verifies the json against a fresh generation.
+- **Checks** (a few seconds): `python script/check_random_goal_env.py` (split, goal sets, start ≠ goal,
+  seeding, reward that follows the goal).
+
+On the GPU PC:
+
+```bash
+conda activate mti881-gpu
+cd ~/MTI881 && git pull
+python script/check_random_goal_env.py
+
+# 1. Goal-conditioned PPO, one run per maze (~17 min per million steps): a new train goal every episode
+for maze in umaze medium large; do
+    python -u script/train.py --env maze2d-$maze-v1 --random_goals 2>&1 | tee PPO_logs/train_goals_$maze.log
+done
+
+# 2. Evaluation: Diffuser, fixed-goal PPO and goal-conditioned PPO, train vs held-out goals, seeds 1 to 5, 100 episodes each
+python script/eval_generalization.py 2>&1 | tee Diffuser_logs/generalization_eval.log
+```
+
+- `train.py --random_goals` trains **5,000,000 steps by default** (1,000,000 without it): a longer default, not
+  tuned, because the policy must learn up to 34 goals instead of one; `--steps` overrides it. The other
+  hyperparameters are those of the fixed-goal run.
+- Training outputs, which never touch the provided fixed-goal model: weights
+  `PPO_preTrained/<env>/PPO_<env>_goals_1_0.pth`, logs `PPO_logs/<env>/random_goals/PPO_<env>_goals_log_<n>.csv`
+  (same columns, success per interval). Running it again overwrites these weights.
+- Diffuser is not retrained: `test_diffuser.py --goals train|test` conditions each plan on the episode's goal (last
+  state of the plan), with the versioned checkpoints. `test.py --goals train|test [--goal_weights]` does the same for
+  PPO, with the fixed-goal or the goal-conditioned weights.
+- `eval_generalization.py` methods: `diffuser`, `ppo` (fixed-goal weights: the baseline never trained for other
+  goals) and `ppo_goals` (goal-conditioned weights, skipped with a message until they exist). Options as in
+  `eval_multiseed.py`, plus `--goal-sets train test`. A given seed gives the same goals and starts to every method.
+  An evaluation already done is skipped, so the same command resumes, or adds `ppo_goals` once it is trained.
+- Outputs:
+  - `Diffuser_logs/<env>/generalization/eval_step<actual step>_<train|test>_seed<N>.csv`;
+  - `PPO_logs/<env>/generalization/eval_PPO_1_0_<train|test>_seed<N>.csv` (fixed-goal PPO) and
+    `eval_PPO_goals_1_0_<train|test>_seed<N>.csv` (goal-conditioned PPO);
+  - per episode: goal set, goal cell, start cell, start position, reward, score, success, reached;
+  - `Diffuser_logs/generalization_summary.csv`: per method, maze and goal set, success, reached and normalized
+    score as mean ± std across seeds, and the number of distinct goal cells drawn; the same table is printed.
+- The D4RL normalized score uses reference returns measured for the D4RL goal: with other goals it only compares
+  methods on the same goals and starts, not with the fixed-goal results. Success is the main metric here.
+
 ## Training graphs (TensorBoard)
 
 The training runs do not write TensorBoard data: `logs_to_tensorboard.py` converts the versioned logs
@@ -206,7 +260,8 @@ tensorboard --logdir tensorboard_logs --samples_per_plugin scalars=25000   # htt
 ```
 script/          # ppo.py (PPO agent), train.py, test.py, record.py; train_diffuser.py, test_diffuser.py;
                  # eval_multiseed.py (several seeds), plot_diffuser_plans.py (plan figures),
-                 # logs_to_tensorboard.py (graphs)
+                 # logs_to_tensorboard.py (graphs); random_goal_env.py + goal_split.json (variable goal),
+                 # check_random_goal_env.py, eval_generalization.py (train vs held-out goals)
 third_party/     # reused code: diffuser/ (see UPSTREAM.md)
 video/           # PPO_<env>.gif: the trained agent in action, one GIF per maze
 figures/         # Diffuser plans on the maze (PNG)

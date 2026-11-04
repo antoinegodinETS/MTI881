@@ -1,0 +1,1136 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+goal split : /home/godin/MTI881/script/goal_split.json (version 1, seed 0)
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test_diffuser.py --epoch 1980000 --env maze2d-umaze-v1 --goals train --episodes 20 --seed 1 --out /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/Diffuser_logs/maze2d-umaze-v1/generalization/eval_step1999000_train_seed1.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/MTI881/third_party/diffuser/diffuser/utils/config.py:21: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  class Config(collections.Mapping):
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+/home/godin/MTI881/third_party/diffuser/diffuser/datasets/buffer.py:12: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  'path_lengths': np.zeros(max_n_episodes, dtype=np.int),
+[ utils/colab ] Warning: not importing colab dependencies
+============================================================================================
+goals : a new train goal every episode (5 cells)
+loading diffusion model from : /home/godin/MTI881/Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64/dataset_config.pkl
+
+[utils/config ] Config: <class 'diffuser.datasets.sequence.GoalDataset'>
+    env: maze2d-umaze-v1
+    horizon: 128
+    max_path_length: 4096
+    normalizer: LimitsNormalizer
+    preprocess_fns: ['maze2d_set_terminals']
+    use_padding: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64/render_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.rendering.Maze2dRenderer'>
+    env: maze2d-umaze-v1
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64/model_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.temporal.TemporalUnet'>
+    cond_dim: 4
+    dim_mults: (1, 4, 8)
+    horizon: 128
+    transition_dim: 6
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64/diffusion_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.diffusion.GaussianDiffusion'>
+    action_dim: 2
+    action_weight: 1
+    clip_denoised: True
+    horizon: 128
+    loss_discount: 1
+    loss_type: l2
+    loss_weights: None
+    n_timesteps: 64
+    observation_dim: 4
+    predict_epsilon: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64/trainer_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.training.Trainer'>
+    bucket: None
+    ema_decay: 0.995
+    gradient_accumulate_every: 2
+    label_freq: 20000
+    n_reference: 50
+    n_samples: 10
+    results_folder: /home/godin/MTI881/Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64
+    sample_freq: 0
+    save_freq: 1000
+    save_parallel: False
+    train_batch_size: 32
+    train_lr: 0.0002
+
+load datafile:   0%|          | 0/8 [00:00<?, ?it/s]load datafile:  38%|███▊      | 3/8 [00:00<00:00, 23.80it/s]load datafile:  75%|███████▌  | 6/8 [00:00<00:00, 22.11it/s]load datafile: 100%|██████████| 8/8 [00:00<00:00, 29.24it/s]
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+[ utils/preprocessing ] Segmented maze2d-umaze-v1 | 1565 paths | min length: 96 | max length: 3993
+[ datasets/buffer ] Finalized replay buffer | 1566 episodes
+[ datasets/buffer ] Fields:
+    actions: (1566, 4096, 2)
+    infos/goal: (1566, 4096, 2)
+    infos/qpos: (1566, 4096, 2)
+    infos/qvel: (1566, 4096, 2)
+    observations: (1566, 4096, 4)
+    rewards: (1566, 4096, 1)
+    terminals: (1566, 4096, 1)
+    timeouts: (1566, 4096, 1)
+    next_observations: (1566, 4096, 4)
+    normed_observations: (1566, 4096, 4)
+    normed_actions: (1566, 4096, 2)
+[ models/temporal ] Channel dimensions: [(6, 32), (32, 128), (128, 256)]
+[(6, 32), (32, 128), (128, 256)]
+
+[ utils/serialization ] Loading model epoch: 1980000
+
+checkpoint : state_1980000.pt, saved at training step 1999000
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 193.0 	 Score: 122.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 2 	 Reward: 218.0 	 Score: 140.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 3 	 Reward: 195.0 	 Score: 124.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 4 	 Reward: 241.0 	 Score: 157.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 5 	 Reward: 196.0 	 Score: 124.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 6 	 Reward: 196.0 	 Score: 124.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 7 	 Reward: 194.0 	 Score: 123.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 8 	 Reward: 209.0 	 Score: 134.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 9 	 Reward: 195.0 	 Score: 124.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 10 	 Reward: 193.0 	 Score: 122.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 11 	 Reward: 219.0 	 Score: 141.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 12 	 Reward: 193.0 	 Score: 122.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 13 	 Reward: 188.0 	 Score: 118.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 14 	 Reward: 196.0 	 Score: 124.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 15 	 Reward: 226.0 	 Score: 146.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 16 	 Reward: 193.0 	 Score: 122.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 17 	 Reward: 211.0 	 Score: 135.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 18 	 Reward: 209.0 	 Score: 134.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 19 	 Reward: 195.0 	 Score: 124.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 20 	 Reward: 193.0 	 Score: 122.6 	 Success (at goal at end): True 	 Reached goal: True
+============================================================================================
+episodes : 20 (training step 1999000, seed 1)
+average test reward : 202.65
+average normalized score : 129.6
+success rate (at goal at end) : 1.0
+reached goal rate : 1.0
+results saved in : /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/Diffuser_logs/maze2d-umaze-v1/generalization/eval_step1999000_train_seed1.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test_diffuser.py --epoch 1980000 --env maze2d-umaze-v1 --goals test --episodes 20 --seed 1 --out /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/Diffuser_logs/maze2d-umaze-v1/generalization/eval_step1999000_test_seed1.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/MTI881/third_party/diffuser/diffuser/utils/config.py:21: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  class Config(collections.Mapping):
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+/home/godin/MTI881/third_party/diffuser/diffuser/datasets/buffer.py:12: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  'path_lengths': np.zeros(max_n_episodes, dtype=np.int),
+[ utils/colab ] Warning: not importing colab dependencies
+============================================================================================
+goals : a new test goal every episode (2 cells)
+loading diffusion model from : /home/godin/MTI881/Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64/dataset_config.pkl
+
+[utils/config ] Config: <class 'diffuser.datasets.sequence.GoalDataset'>
+    env: maze2d-umaze-v1
+    horizon: 128
+    max_path_length: 4096
+    normalizer: LimitsNormalizer
+    preprocess_fns: ['maze2d_set_terminals']
+    use_padding: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64/render_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.rendering.Maze2dRenderer'>
+    env: maze2d-umaze-v1
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64/model_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.temporal.TemporalUnet'>
+    cond_dim: 4
+    dim_mults: (1, 4, 8)
+    horizon: 128
+    transition_dim: 6
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64/diffusion_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.diffusion.GaussianDiffusion'>
+    action_dim: 2
+    action_weight: 1
+    clip_denoised: True
+    horizon: 128
+    loss_discount: 1
+    loss_type: l2
+    loss_weights: None
+    n_timesteps: 64
+    observation_dim: 4
+    predict_epsilon: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64/trainer_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.training.Trainer'>
+    bucket: None
+    ema_decay: 0.995
+    gradient_accumulate_every: 2
+    label_freq: 20000
+    n_reference: 50
+    n_samples: 10
+    results_folder: /home/godin/MTI881/Diffuser_preTrained/maze2d-umaze-v1/diffusion/H128_T64
+    sample_freq: 0
+    save_freq: 1000
+    save_parallel: False
+    train_batch_size: 32
+    train_lr: 0.0002
+
+load datafile:   0%|          | 0/8 [00:00<?, ?it/s]load datafile:  38%|███▊      | 3/8 [00:00<00:00, 28.75it/s]load datafile:  75%|███████▌  | 6/8 [00:00<00:00, 24.58it/s]load datafile: 100%|██████████| 8/8 [00:00<00:00, 32.76it/s]
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+[ utils/preprocessing ] Segmented maze2d-umaze-v1 | 1565 paths | min length: 96 | max length: 3993
+[ datasets/buffer ] Finalized replay buffer | 1566 episodes
+[ datasets/buffer ] Fields:
+    actions: (1566, 4096, 2)
+    infos/goal: (1566, 4096, 2)
+    infos/qpos: (1566, 4096, 2)
+    infos/qvel: (1566, 4096, 2)
+    observations: (1566, 4096, 4)
+    rewards: (1566, 4096, 1)
+    terminals: (1566, 4096, 1)
+    timeouts: (1566, 4096, 1)
+    next_observations: (1566, 4096, 4)
+    normed_observations: (1566, 4096, 4)
+    normed_actions: (1566, 4096, 2)
+[ models/temporal ] Channel dimensions: [(6, 32), (32, 128), (128, 256)]
+[(6, 32), (32, 128), (128, 256)]
+
+[ utils/serialization ] Loading model epoch: 1980000
+
+checkpoint : state_1980000.pt, saved at training step 1999000
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 217.0 	 Score: 140.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 2 	 Reward: 198.0 	 Score: 126.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 3 	 Reward: 214.0 	 Score: 137.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 4 	 Reward: 183.0 	 Score: 115.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 5 	 Reward: 193.0 	 Score: 122.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 6 	 Reward: 188.0 	 Score: 118.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 7 	 Reward: 191.0 	 Score: 121.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 8 	 Reward: 195.0 	 Score: 124.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 9 	 Reward: 206.0 	 Score: 132.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 10 	 Reward: 200.0 	 Score: 127.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 11 	 Reward: 225.0 	 Score: 145.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 12 	 Reward: 211.0 	 Score: 135.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 13 	 Reward: 210.0 	 Score: 134.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 14 	 Reward: 193.0 	 Score: 122.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 15 	 Reward: 224.0 	 Score: 145.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 16 	 Reward: 148.0 	 Score: 90.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 17 	 Reward: 221.0 	 Score: 142.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 18 	 Reward: 221.0 	 Score: 142.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 19 	 Reward: 238.0 	 Score: 155.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 20 	 Reward: 242.0 	 Score: 158.1 	 Success (at goal at end): True 	 Reached goal: True
+============================================================================================
+episodes : 20 (training step 1999000, seed 1)
+average test reward : 205.9
+average normalized score : 131.9
+success rate (at goal at end) : 1.0
+reached goal rate : 1.0
+results saved in : /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/Diffuser_logs/maze2d-umaze-v1/generalization/eval_step1999000_test_seed1.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test_diffuser.py --epoch 480000 --env maze2d-medium-v1 --goals train --episodes 20 --seed 1 --out /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/Diffuser_logs/maze2d-medium-v1/generalization/eval_step499000_train_seed1.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/MTI881/third_party/diffuser/diffuser/utils/config.py:21: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  class Config(collections.Mapping):
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+/home/godin/MTI881/third_party/diffuser/diffuser/datasets/buffer.py:12: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  'path_lengths': np.zeros(max_n_episodes, dtype=np.int),
+[ utils/colab ] Warning: not importing colab dependencies
+============================================================================================
+goals : a new train goal every episode (19 cells)
+loading diffusion model from : /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/dataset_config.pkl
+
+[utils/config ] Config: <class 'diffuser.datasets.sequence.GoalDataset'>
+    env: maze2d-medium-v1
+    horizon: 256
+    max_path_length: 13056
+    normalizer: LimitsNormalizer
+    preprocess_fns: ['maze2d_set_terminals']
+    use_padding: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/render_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.rendering.Maze2dRenderer'>
+    env: maze2d-medium-v1
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/model_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.temporal.TemporalUnet'>
+    cond_dim: 4
+    dim_mults: (1, 4, 8)
+    horizon: 256
+    transition_dim: 6
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/diffusion_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.diffusion.GaussianDiffusion'>
+    action_dim: 2
+    action_weight: 1
+    clip_denoised: True
+    horizon: 256
+    loss_discount: 1
+    loss_type: l2
+    loss_weights: None
+    n_timesteps: 256
+    observation_dim: 4
+    predict_epsilon: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/trainer_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.training.Trainer'>
+    bucket: None
+    ema_decay: 0.995
+    gradient_accumulate_every: 2
+    label_freq: 20000
+    n_reference: 50
+    n_samples: 10
+    results_folder: /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256
+    sample_freq: 0
+    save_freq: 1000
+    save_parallel: False
+    train_batch_size: 32
+    train_lr: 0.0002
+
+load datafile:   0%|          | 0/8 [00:00<?, ?it/s]load datafile:  25%|██▌       | 2/8 [00:00<00:00, 17.03it/s]load datafile:  50%|█████     | 4/8 [00:00<00:00, 13.65it/s]load datafile:  75%|███████▌  | 6/8 [00:00<00:00, 12.50it/s]load datafile: 100%|██████████| 8/8 [00:00<00:00, 17.09it/s]
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+[ utils/preprocessing ] Segmented maze2d-medium-v1 | 1316 paths | min length: 70 | max length: 13024
+[ datasets/buffer ] Finalized replay buffer | 1317 episodes
+[ datasets/buffer ] Fields:
+    actions: (1317, 13056, 2)
+    infos/goal: (1317, 13056, 2)
+    infos/qpos: (1317, 13056, 2)
+    infos/qvel: (1317, 13056, 2)
+    observations: (1317, 13056, 4)
+    rewards: (1317, 13056, 1)
+    terminals: (1317, 13056, 1)
+    timeouts: (1317, 13056, 1)
+    next_observations: (1317, 13056, 4)
+    normed_observations: (1317, 13056, 4)
+    normed_actions: (1317, 13056, 2)
+[ models/temporal ] Channel dimensions: [(6, 32), (32, 128), (128, 256)]
+[(6, 32), (32, 128), (128, 256)]
+
+[ utils/serialization ] Loading model epoch: 480000
+
+checkpoint : state_480000.pt, saved at training step 499000
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 2 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 3 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 4 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 5 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 6 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 7 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 8 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 9 	 Reward: 352.0 	 Score: 128.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 10 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 11 	 Reward: 361.0 	 Score: 131.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 12 	 Reward: 360.0 	 Score: 131.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 13 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 14 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 15 	 Reward: 336.0 	 Score: 122.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 16 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 17 	 Reward: 373.0 	 Score: 136.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 18 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 19 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 20 	 Reward: 265.0 	 Score: 95.3 	 Success (at goal at end): True 	 Reached goal: True
+============================================================================================
+episodes : 20 (training step 499000, seed 1)
+average test reward : 340.95
+average normalized score : 124.1
+success rate (at goal at end) : 0.95
+reached goal rate : 0.95
+results saved in : /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/Diffuser_logs/maze2d-medium-v1/generalization/eval_step499000_train_seed1.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test_diffuser.py --epoch 480000 --env maze2d-medium-v1 --goals test --episodes 20 --seed 1 --out /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/Diffuser_logs/maze2d-medium-v1/generalization/eval_step499000_test_seed1.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/MTI881/third_party/diffuser/diffuser/utils/config.py:21: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  class Config(collections.Mapping):
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+/home/godin/MTI881/third_party/diffuser/diffuser/datasets/buffer.py:12: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  'path_lengths': np.zeros(max_n_episodes, dtype=np.int),
+[ utils/colab ] Warning: not importing colab dependencies
+============================================================================================
+goals : a new test goal every episode (7 cells)
+loading diffusion model from : /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/dataset_config.pkl
+
+[utils/config ] Config: <class 'diffuser.datasets.sequence.GoalDataset'>
+    env: maze2d-medium-v1
+    horizon: 256
+    max_path_length: 13056
+    normalizer: LimitsNormalizer
+    preprocess_fns: ['maze2d_set_terminals']
+    use_padding: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/render_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.rendering.Maze2dRenderer'>
+    env: maze2d-medium-v1
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/model_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.temporal.TemporalUnet'>
+    cond_dim: 4
+    dim_mults: (1, 4, 8)
+    horizon: 256
+    transition_dim: 6
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/diffusion_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.diffusion.GaussianDiffusion'>
+    action_dim: 2
+    action_weight: 1
+    clip_denoised: True
+    horizon: 256
+    loss_discount: 1
+    loss_type: l2
+    loss_weights: None
+    n_timesteps: 256
+    observation_dim: 4
+    predict_epsilon: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/trainer_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.training.Trainer'>
+    bucket: None
+    ema_decay: 0.995
+    gradient_accumulate_every: 2
+    label_freq: 20000
+    n_reference: 50
+    n_samples: 10
+    results_folder: /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256
+    sample_freq: 0
+    save_freq: 1000
+    save_parallel: False
+    train_batch_size: 32
+    train_lr: 0.0002
+
+load datafile:   0%|          | 0/8 [00:00<?, ?it/s]load datafile:  25%|██▌       | 2/8 [00:00<00:00, 18.03it/s]load datafile:  50%|█████     | 4/8 [00:00<00:00, 14.27it/s]load datafile:  75%|███████▌  | 6/8 [00:00<00:00, 12.93it/s]load datafile: 100%|██████████| 8/8 [00:00<00:00, 17.73it/s]
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+[ utils/preprocessing ] Segmented maze2d-medium-v1 | 1316 paths | min length: 70 | max length: 13024
+[ datasets/buffer ] Finalized replay buffer | 1317 episodes
+[ datasets/buffer ] Fields:
+    actions: (1317, 13056, 2)
+    infos/goal: (1317, 13056, 2)
+    infos/qpos: (1317, 13056, 2)
+    infos/qvel: (1317, 13056, 2)
+    observations: (1317, 13056, 4)
+    rewards: (1317, 13056, 1)
+    terminals: (1317, 13056, 1)
+    timeouts: (1317, 13056, 1)
+    next_observations: (1317, 13056, 4)
+    normed_observations: (1317, 13056, 4)
+    normed_actions: (1317, 13056, 2)
+[ models/temporal ] Channel dimensions: [(6, 32), (32, 128), (128, 256)]
+[(6, 32), (32, 128), (128, 256)]
+
+[ utils/serialization ] Loading model epoch: 480000
+
+checkpoint : state_480000.pt, saved at training step 499000
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 2 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 3 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 4 	 Reward: 384.0 	 Score: 140.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 5 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 6 	 Reward: 385.0 	 Score: 140.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 7 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 8 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 9 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 10 	 Reward: 388.0 	 Score: 141.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 11 	 Reward: 372.0 	 Score: 135.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 12 	 Reward: 405.0 	 Score: 148.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 13 	 Reward: 404.0 	 Score: 147.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 14 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 15 	 Reward: 393.0 	 Score: 143.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 16 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 17 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 18 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 19 	 Reward: 414.0 	 Score: 151.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 20 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+============================================================================================
+episodes : 20 (training step 499000, seed 1)
+average test reward : 377.95
+average normalized score : 138.1
+success rate (at goal at end) : 1.0
+reached goal rate : 1.0
+results saved in : /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/Diffuser_logs/maze2d-medium-v1/generalization/eval_step499000_test_seed1.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test_diffuser.py --epoch 480000 --env maze2d-large-v1 --goals train --episodes 20 --seed 1 --out /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/Diffuser_logs/maze2d-large-v1/generalization/eval_step499000_train_seed1.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/MTI881/third_party/diffuser/diffuser/utils/config.py:21: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  class Config(collections.Mapping):
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+/home/godin/MTI881/third_party/diffuser/diffuser/datasets/buffer.py:12: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  'path_lengths': np.zeros(max_n_episodes, dtype=np.int),
+[ utils/colab ] Warning: not importing colab dependencies
+============================================================================================
+goals : a new train goal every episode (34 cells)
+loading diffusion model from : /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/dataset_config.pkl
+
+[utils/config ] Config: <class 'diffuser.datasets.sequence.GoalDataset'>
+    env: maze2d-large-v1
+    horizon: 384
+    max_path_length: 30496
+    normalizer: LimitsNormalizer
+    preprocess_fns: ['maze2d_set_terminals']
+    use_padding: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/render_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.rendering.Maze2dRenderer'>
+    env: maze2d-large-v1
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/model_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.temporal.TemporalUnet'>
+    cond_dim: 4
+    dim_mults: (1, 4, 8)
+    horizon: 384
+    transition_dim: 6
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/diffusion_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.diffusion.GaussianDiffusion'>
+    action_dim: 2
+    action_weight: 1
+    clip_denoised: True
+    horizon: 384
+    loss_discount: 1
+    loss_type: l2
+    loss_weights: None
+    n_timesteps: 256
+    observation_dim: 4
+    predict_epsilon: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/trainer_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.training.Trainer'>
+    bucket: None
+    ema_decay: 0.995
+    gradient_accumulate_every: 2
+    label_freq: 20000
+    n_reference: 50
+    n_samples: 10
+    results_folder: /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256
+    sample_freq: 0
+    save_freq: 1000
+    save_parallel: False
+    train_batch_size: 32
+    train_lr: 0.0002
+
+load datafile:   0%|          | 0/8 [00:00<?, ?it/s]load datafile:  12%|█▎        | 1/8 [00:00<00:01,  5.96it/s]load datafile:  38%|███▊      | 3/8 [00:00<00:00,  7.67it/s]load datafile:  50%|█████     | 4/8 [00:00<00:00,  6.76it/s]load datafile:  62%|██████▎   | 5/8 [00:00<00:00,  4.54it/s]load datafile: 100%|██████████| 8/8 [00:00<00:00,  8.06it/s]
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+[ utils/preprocessing ] Segmented maze2d-large-v1 | 1061 paths | min length: 67 | max length: 30470
+[ datasets/buffer ] Finalized replay buffer | 1062 episodes
+[ datasets/buffer ] Fields:
+    actions: (1062, 30496, 2)
+    infos/goal: (1062, 30496, 2)
+    infos/qpos: (1062, 30496, 2)
+    infos/qvel: (1062, 30496, 2)
+    observations: (1062, 30496, 4)
+    rewards: (1062, 30496, 1)
+    terminals: (1062, 30496, 1)
+    timeouts: (1062, 30496, 1)
+    next_observations: (1062, 30496, 4)
+    normed_observations: (1062, 30496, 4)
+    normed_actions: (1062, 30496, 2)
+[ models/temporal ] Channel dimensions: [(6, 32), (32, 128), (128, 256)]
+[(6, 32), (32, 128), (128, 256)]
+
+[ utils/serialization ] Loading model epoch: 480000
+
+checkpoint : state_480000.pt, saved at training step 499000
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 2 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 3 	 Reward: 428.0 	 Score: 157.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 4 	 Reward: 461.0 	 Score: 170.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 5 	 Reward: 220.0 	 Score: 79.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 6 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 7 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 8 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 9 	 Reward: 318.0 	 Score: 116.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 10 	 Reward: 444.0 	 Score: 163.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 11 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 12 	 Reward: 449.0 	 Score: 165.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 13 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 14 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 15 	 Reward: 461.0 	 Score: 170.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 16 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 17 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 18 	 Reward: 160.0 	 Score: 57.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 19 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 20 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+============================================================================================
+episodes : 20 (training step 499000, seed 1)
+average test reward : 367.2
+average normalized score : 134.9
+success rate (at goal at end) : 0.9
+reached goal rate : 0.9
+results saved in : /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/Diffuser_logs/maze2d-large-v1/generalization/eval_step499000_train_seed1.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test_diffuser.py --epoch 480000 --env maze2d-large-v1 --goals test --episodes 20 --seed 1 --out /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/Diffuser_logs/maze2d-large-v1/generalization/eval_step499000_test_seed1.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/MTI881/third_party/diffuser/diffuser/utils/config.py:21: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working
+  class Config(collections.Mapping):
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+/home/godin/MTI881/third_party/diffuser/diffuser/datasets/buffer.py:12: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  'path_lengths': np.zeros(max_n_episodes, dtype=np.int),
+[ utils/colab ] Warning: not importing colab dependencies
+============================================================================================
+goals : a new test goal every episode (12 cells)
+loading diffusion model from : /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/dataset_config.pkl
+
+[utils/config ] Config: <class 'diffuser.datasets.sequence.GoalDataset'>
+    env: maze2d-large-v1
+    horizon: 384
+    max_path_length: 30496
+    normalizer: LimitsNormalizer
+    preprocess_fns: ['maze2d_set_terminals']
+    use_padding: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/render_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.rendering.Maze2dRenderer'>
+    env: maze2d-large-v1
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/model_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.temporal.TemporalUnet'>
+    cond_dim: 4
+    dim_mults: (1, 4, 8)
+    horizon: 384
+    transition_dim: 6
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/diffusion_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.diffusion.GaussianDiffusion'>
+    action_dim: 2
+    action_weight: 1
+    clip_denoised: True
+    horizon: 384
+    loss_discount: 1
+    loss_type: l2
+    loss_weights: None
+    n_timesteps: 256
+    observation_dim: 4
+    predict_epsilon: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/trainer_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.training.Trainer'>
+    bucket: None
+    ema_decay: 0.995
+    gradient_accumulate_every: 2
+    label_freq: 20000
+    n_reference: 50
+    n_samples: 10
+    results_folder: /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256
+    sample_freq: 0
+    save_freq: 1000
+    save_parallel: False
+    train_batch_size: 32
+    train_lr: 0.0002
+
+load datafile:   0%|          | 0/8 [00:00<?, ?it/s]load datafile:  12%|█▎        | 1/8 [00:00<00:01,  6.46it/s]load datafile:  38%|███▊      | 3/8 [00:00<00:00,  7.78it/s]load datafile:  50%|█████     | 4/8 [00:00<00:00,  7.05it/s]load datafile:  62%|██████▎   | 5/8 [00:00<00:00,  4.92it/s]load datafile: 100%|██████████| 8/8 [00:00<00:00,  8.60it/s]
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+[ utils/preprocessing ] Segmented maze2d-large-v1 | 1061 paths | min length: 67 | max length: 30470
+[ datasets/buffer ] Finalized replay buffer | 1062 episodes
+[ datasets/buffer ] Fields:
+    actions: (1062, 30496, 2)
+    infos/goal: (1062, 30496, 2)
+    infos/qpos: (1062, 30496, 2)
+    infos/qvel: (1062, 30496, 2)
+    observations: (1062, 30496, 4)
+    rewards: (1062, 30496, 1)
+    terminals: (1062, 30496, 1)
+    timeouts: (1062, 30496, 1)
+    next_observations: (1062, 30496, 4)
+    normed_observations: (1062, 30496, 4)
+    normed_actions: (1062, 30496, 2)
+[ models/temporal ] Channel dimensions: [(6, 32), (32, 128), (128, 256)]
+[(6, 32), (32, 128), (128, 256)]
+
+[ utils/serialization ] Loading model epoch: 480000
+
+checkpoint : state_480000.pt, saved at training step 499000
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 421.0 	 Score: 155.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 2 	 Reward: 284.0 	 Score: 103.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 3 	 Reward: 469.0 	 Score: 173.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 4 	 Reward: 370.0 	 Score: 135.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 5 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 6 	 Reward: 488.0 	 Score: 180.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 7 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 8 	 Reward: 487.0 	 Score: 179.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 9 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 10 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 11 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 12 	 Reward: 424.0 	 Score: 156.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 13 	 Reward: 253.0 	 Score: 92.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 14 	 Reward: 443.0 	 Score: 163.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 15 	 Reward: 444.0 	 Score: 163.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 16 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 17 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 18 	 Reward: 430.0 	 Score: 158.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 19 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 20 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+============================================================================================
+episodes : 20 (training step 499000, seed 1)
+average test reward : 423.75
+average normalized score : 156.0
+success rate (at goal at end) : 1.0
+reached goal rate : 1.0
+results saved in : /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/Diffuser_logs/maze2d-large-v1/generalization/eval_step499000_test_seed1.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test.py --no_render --env maze2d-umaze-v1 --goals train --episodes 20 --seed 1 --out /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/PPO_logs/maze2d-umaze-v1/generalization/eval_PPO_1_0_train_seed1.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+============================================================================================
+Device set to : NVIDIA GeForce RTX 2060
+============================================================================================
+============================================================================================
+loading network from : /home/godin/MTI881/PPO_preTrained/maze2d-umaze-v1/PPO_maze2d-umaze-v1_1_0.pth
+goals : a new train goal every episode (5 cells)
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 2 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 3 	 Reward: 259.0 	 Score: 170.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 4 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 5 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 6 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 7 	 Reward: 280.0 	 Score: 185.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 8 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 9 	 Reward: 26.0 	 Score: 1.6 	 Success (at goal at end): False 	 Reached goal: True
+Episode: 10 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 11 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 12 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 13 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 14 	 Reward: 261.0 	 Score: 171.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 15 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 16 	 Reward: 226.0 	 Score: 146.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 17 	 Reward: 33.0 	 Score: 6.6 	 Success (at goal at end): False 	 Reached goal: True
+Episode: 18 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 19 	 Reward: 280.0 	 Score: 185.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 20 	 Reward: 30.0 	 Score: 4.5 	 Success (at goal at end): False 	 Reached goal: True
+============================================================================================
+average test reward : 69.75
+average normalized score : 33.3
+success rate (at goal at end) : 0.25
+reached goal rate : 0.4
+results saved in : /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/PPO_logs/maze2d-umaze-v1/generalization/eval_PPO_1_0_train_seed1.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test.py --no_render --env maze2d-umaze-v1 --goals test --episodes 20 --seed 1 --out /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/PPO_logs/maze2d-umaze-v1/generalization/eval_PPO_1_0_test_seed1.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+============================================================================================
+Device set to : NVIDIA GeForce RTX 2060
+============================================================================================
+============================================================================================
+loading network from : /home/godin/MTI881/PPO_preTrained/maze2d-umaze-v1/PPO_maze2d-umaze-v1_1_0.pth
+goals : a new test goal every episode (2 cells)
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 13.0 	 Score: -7.9 	 Success (at goal at end): False 	 Reached goal: True
+Episode: 2 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 3 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 4 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 5 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 6 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 7 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 8 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 9 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 10 	 Reward: 16.0 	 Score: -5.7 	 Success (at goal at end): False 	 Reached goal: True
+Episode: 11 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 12 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 13 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 14 	 Reward: 20.0 	 Score: -2.8 	 Success (at goal at end): False 	 Reached goal: True
+Episode: 15 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 16 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 17 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 18 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 19 	 Reward: 0.0 	 Score: -17.3 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 20 	 Reward: 20.0 	 Score: -2.8 	 Success (at goal at end): False 	 Reached goal: True
+============================================================================================
+average test reward : 3.45
+average normalized score : -14.8
+success rate (at goal at end) : 0.0
+reached goal rate : 0.2
+results saved in : /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/PPO_logs/maze2d-umaze-v1/generalization/eval_PPO_1_0_test_seed1.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test.py --no_render --env maze2d-medium-v1 --goals train --episodes 20 --seed 1 --out /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/PPO_logs/maze2d-medium-v1/generalization/eval_PPO_1_0_train_seed1.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+============================================================================================
+Device set to : NVIDIA GeForce RTX 2060
+============================================================================================
+============================================================================================
+loading network from : /home/godin/MTI881/PPO_preTrained/maze2d-medium-v1/PPO_maze2d-medium-v1_1_0.pth
+goals : a new train goal every episode (19 cells)
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 2 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 3 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 4 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 5 	 Reward: 18.0 	 Score: 1.8 	 Success (at goal at end): False 	 Reached goal: True
+Episode: 6 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 7 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 8 	 Reward: 513.0 	 Score: 189.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 9 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 10 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 11 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 12 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 13 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 14 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 15 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 16 	 Reward: 19.0 	 Score: 2.2 	 Success (at goal at end): False 	 Reached goal: True
+Episode: 17 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 18 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 19 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 20 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+============================================================================================
+average test reward : 27.5
+average normalized score : 5.4
+success rate (at goal at end) : 0.05
+reached goal rate : 0.15
+results saved in : /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/PPO_logs/maze2d-medium-v1/generalization/eval_PPO_1_0_train_seed1.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test.py --no_render --env maze2d-medium-v1 --goals test --episodes 20 --seed 1 --out /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/PPO_logs/maze2d-medium-v1/generalization/eval_PPO_1_0_test_seed1.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+============================================================================================
+Device set to : NVIDIA GeForce RTX 2060
+============================================================================================
+============================================================================================
+loading network from : /home/godin/MTI881/PPO_preTrained/maze2d-medium-v1/PPO_maze2d-medium-v1_1_0.pth
+goals : a new test goal every episode (7 cells)
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 2 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 3 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 4 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 5 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 6 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 7 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 8 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 9 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 10 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 11 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 12 	 Reward: 11.0 	 Score: -0.8 	 Success (at goal at end): False 	 Reached goal: True
+Episode: 13 	 Reward: 21.0 	 Score: 3.0 	 Success (at goal at end): False 	 Reached goal: True
+Episode: 14 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 15 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 16 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 17 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 18 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 19 	 Reward: 19.0 	 Score: 2.2 	 Success (at goal at end): False 	 Reached goal: True
+Episode: 20 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+============================================================================================
+average test reward : 2.55
+average normalized score : -4.0
+success rate (at goal at end) : 0.0
+reached goal rate : 0.15
+results saved in : /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/PPO_logs/maze2d-medium-v1/generalization/eval_PPO_1_0_test_seed1.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test.py --no_render --env maze2d-large-v1 --goals train --episodes 20 --seed 1 --out /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/PPO_logs/maze2d-large-v1/generalization/eval_PPO_1_0_train_seed1.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+============================================================================================
+Device set to : NVIDIA GeForce RTX 2060
+============================================================================================
+============================================================================================
+loading network from : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_1_0.pth
+goals : a new train goal every episode (34 cells)
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 36.0 	 Score: 11.0 	 Success (at goal at end): False 	 Reached goal: True
+Episode: 2 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 3 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 4 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 5 	 Reward: 584.0 	 Score: 216.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 6 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 7 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 8 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 9 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 10 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 11 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 12 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 13 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 14 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 15 	 Reward: 30.0 	 Score: 8.7 	 Success (at goal at end): False 	 Reached goal: True
+Episode: 16 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 17 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 18 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 19 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 20 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+============================================================================================
+average test reward : 32.5
+average normalized score : 9.7
+success rate (at goal at end) : 0.05
+reached goal rate : 0.15
+results saved in : /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/PPO_logs/maze2d-large-v1/generalization/eval_PPO_1_0_train_seed1.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test.py --no_render --env maze2d-large-v1 --goals test --episodes 20 --seed 1 --out /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/PPO_logs/maze2d-large-v1/generalization/eval_PPO_1_0_test_seed1.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+============================================================================================
+Device set to : NVIDIA GeForce RTX 2060
+============================================================================================
+============================================================================================
+loading network from : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_1_0.pth
+goals : a new test goal every episode (12 cells)
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 2 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 3 	 Reward: 647.0 	 Score: 239.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 4 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 5 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 6 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 7 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 8 	 Reward: 5.0 	 Score: -0.6 	 Success (at goal at end): False 	 Reached goal: True
+Episode: 9 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 10 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 11 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 12 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 13 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 14 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 15 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 16 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 17 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 18 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 19 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 20 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+============================================================================================
+average test reward : 32.6
+average normalized score : 9.7
+success rate (at goal at end) : 0.05
+reached goal rate : 0.1
+results saved in : /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/PPO_logs/maze2d-large-v1/generalization/eval_PPO_1_0_test_seed1.csv.partial
+============================================================================================
+skipping ppo_goals maze2d-umaze-v1 : no weights at /home/godin/MTI881/PPO_preTrained/maze2d-umaze-v1/PPO_maze2d-umaze-v1_goals_1_0.pth (train them with script/train.py --random_goals)
+skipping ppo_goals maze2d-medium-v1 : no weights at /home/godin/MTI881/PPO_preTrained/maze2d-medium-v1/PPO_maze2d-medium-v1_goals_1_0.pth (train them with script/train.py --random_goals)
+skipping ppo_goals maze2d-large-v1 : no weights at /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth (train them with script/train.py --random_goals)
+============================================================================================
+mean ± std across seeds; goal set test = held-out goals; goals = distinct goal cells drawn
+method     env                goals  cells seeds episodes      success (%)      reached (%)   normalized score
+diffuser   maze2d-umaze-v1    train      5     1       20      100.0 ± 0.0      100.0 ± 0.0        129.6 ± 0.0
+diffuser   maze2d-umaze-v1    test       2     1       20      100.0 ± 0.0      100.0 ± 0.0        131.9 ± 0.0
+diffuser   maze2d-medium-v1   train     13     1       20       95.0 ± 0.0       95.0 ± 0.0        124.1 ± 0.0
+diffuser   maze2d-medium-v1   test       7     1       20      100.0 ± 0.0      100.0 ± 0.0        138.1 ± 0.0
+diffuser   maze2d-large-v1    train     16     1       20       90.0 ± 0.0       90.0 ± 0.0        134.9 ± 0.0
+diffuser   maze2d-large-v1    test      10     1       20      100.0 ± 0.0      100.0 ± 0.0        156.0 ± 0.0
+ppo        maze2d-umaze-v1    train      5     1       20       25.0 ± 0.0       40.0 ± 0.0         33.3 ± 0.0
+ppo        maze2d-umaze-v1    test       2     1       20        0.0 ± 0.0       20.0 ± 0.0        -14.8 ± 0.0
+ppo        maze2d-medium-v1   train     13     1       20        5.0 ± 0.0       15.0 ± 0.0          5.4 ± 0.0
+ppo        maze2d-medium-v1   test       7     1       20        0.0 ± 0.0       15.0 ± 0.0         -4.0 ± 0.0
+ppo        maze2d-large-v1    train     16     1       20        5.0 ± 0.0       15.0 ± 0.0          9.7 ± 0.0
+ppo        maze2d-large-v1    test      10     1       20        5.0 ± 0.0       10.0 ± 0.0          9.7 ± 0.0
+summary saved in : /tmp/claude-1000/-home-godin-firstmate/580eb1ff-dec7-4b0b-95ce-cd83055ecbf0/scratchpad/gen_smoke/Diffuser_logs/generalization_summary.csv
+============================================================================================
