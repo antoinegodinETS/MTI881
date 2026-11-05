@@ -1,0 +1,995 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+============================================================================================
+Device set to : NVIDIA GeForce RTX 2060
+============================================================================================
+============================================================================================
+training environment name : maze2d-large-v1
+goal-conditioned training : 34 train goals from /home/godin/MTI881/script/goal_split.json
+current logging run number for maze2d-large-v1 :  0
+logging at : /home/godin/MTI881/PPO_logs/maze2d-large-v1/random_goals//PPO_maze2d-large-v1_goals_log_0.csv
+save checkpoint path : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+--------------------------------------------------------------------------------------------
+max training timesteps :  5000000
+max timesteps per episode :  800
+model saving frequency : 100000 timesteps
+log frequency : 1600 timesteps
+printing average reward over episodes in last : 8000 timesteps
+--------------------------------------------------------------------------------------------
+state space dimension :  6
+action space dimension :  2
+--------------------------------------------------------------------------------------------
+Initializing a continuous action space policy
+--------------------------------------------------------------------------------------------
+starting std of action distribution :  0.6
+decay rate of std of action distribution :  0.05
+minimum std of action distribution :  0.1
+decay frequency of std of action distribution : 250000 timesteps
+--------------------------------------------------------------------------------------------
+PPO update frequency : 4096 timesteps
+PPO K epochs :  10
+PPO minibatch size :  64
+GAE lambda :  0.95
+PPO epsilon clip :  0.2
+discount factor (gamma) :  0.995
+--------------------------------------------------------------------------------------------
+optimizer learning rate actor :  0.0003
+optimizer learning rate critic :  0.001
+--------------------------------------------------------------------------------------------
+setting random seed to  1
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+============================================================================================
+Started training at (GMT) :  2026-11-04 15:41:12
+============================================================================================
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+Episode : 9 	 Timestep : 8000 	 Average Reward : 4.44 	 Success (at goal at end) : 0.0 	 Reached goal : 0.22
+Episode : 19 	 Timestep : 16000 	 Average Reward : 5.6 	 Success (at goal at end) : 0.0 	 Reached goal : 0.2
+Episode : 29 	 Timestep : 24000 	 Average Reward : 0.0 	 Success (at goal at end) : 0.0 	 Reached goal : 0.0
+Episode : 39 	 Timestep : 32000 	 Average Reward : 2.7 	 Success (at goal at end) : 0.0 	 Reached goal : 0.1
+Episode : 49 	 Timestep : 40000 	 Average Reward : 0.0 	 Success (at goal at end) : 0.0 	 Reached goal : 0.0
+Episode : 59 	 Timestep : 48000 	 Average Reward : 0.2 	 Success (at goal at end) : 0.0 	 Reached goal : 0.1
+Episode : 69 	 Timestep : 56000 	 Average Reward : 0.0 	 Success (at goal at end) : 0.0 	 Reached goal : 0.0
+Episode : 79 	 Timestep : 64000 	 Average Reward : 6.8 	 Success (at goal at end) : 0.0 	 Reached goal : 0.2
+Episode : 89 	 Timestep : 72000 	 Average Reward : 2.5 	 Success (at goal at end) : 0.0 	 Reached goal : 0.1
+Episode : 99 	 Timestep : 80000 	 Average Reward : 31.0 	 Success (at goal at end) : 0.0 	 Reached goal : 0.2
+Episode : 109 	 Timestep : 88000 	 Average Reward : 11.5 	 Success (at goal at end) : 0.0 	 Reached goal : 0.2
+Episode : 119 	 Timestep : 96000 	 Average Reward : 0.2 	 Success (at goal at end) : 0.0 	 Reached goal : 0.1
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  0:10:26
+--------------------------------------------------------------------------------------------
+Episode : 129 	 Timestep : 104000 	 Average Reward : 16.0 	 Success (at goal at end) : 0.0 	 Reached goal : 0.3
+Episode : 139 	 Timestep : 112000 	 Average Reward : 32.4 	 Success (at goal at end) : 0.1 	 Reached goal : 0.4
+Episode : 149 	 Timestep : 120000 	 Average Reward : 4.6 	 Success (at goal at end) : 0.0 	 Reached goal : 0.1
+Episode : 159 	 Timestep : 128000 	 Average Reward : 3.3 	 Success (at goal at end) : 0.0 	 Reached goal : 0.1
+Episode : 169 	 Timestep : 136000 	 Average Reward : 20.1 	 Success (at goal at end) : 0.1 	 Reached goal : 0.1
+Episode : 179 	 Timestep : 144000 	 Average Reward : 23.4 	 Success (at goal at end) : 0.1 	 Reached goal : 0.1
+Episode : 189 	 Timestep : 152000 	 Average Reward : 25.1 	 Success (at goal at end) : 0.0 	 Reached goal : 0.4
+Episode : 199 	 Timestep : 160000 	 Average Reward : 54.9 	 Success (at goal at end) : 0.0 	 Reached goal : 0.4
+Episode : 209 	 Timestep : 168000 	 Average Reward : 4.9 	 Success (at goal at end) : 0.0 	 Reached goal : 0.2
+Episode : 219 	 Timestep : 176000 	 Average Reward : 48.9 	 Success (at goal at end) : 0.0 	 Reached goal : 0.1
+Episode : 229 	 Timestep : 184000 	 Average Reward : 76.2 	 Success (at goal at end) : 0.3 	 Reached goal : 0.5
+Episode : 239 	 Timestep : 192000 	 Average Reward : 36.9 	 Success (at goal at end) : 0.2 	 Reached goal : 0.3
+Episode : 249 	 Timestep : 200000 	 Average Reward : 62.4 	 Success (at goal at end) : 0.2 	 Reached goal : 0.4
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  0:20:58
+--------------------------------------------------------------------------------------------
+Episode : 259 	 Timestep : 208000 	 Average Reward : 35.6 	 Success (at goal at end) : 0.2 	 Reached goal : 0.5
+Episode : 269 	 Timestep : 216000 	 Average Reward : 69.4 	 Success (at goal at end) : 0.0 	 Reached goal : 0.6
+Episode : 279 	 Timestep : 224000 	 Average Reward : 95.4 	 Success (at goal at end) : 0.2 	 Reached goal : 0.4
+Episode : 289 	 Timestep : 232000 	 Average Reward : 91.8 	 Success (at goal at end) : 0.2 	 Reached goal : 0.4
+Episode : 299 	 Timestep : 240000 	 Average Reward : 156.8 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 309 	 Timestep : 248000 	 Average Reward : 321.6 	 Success (at goal at end) : 0.5 	 Reached goal : 0.6
+--------------------------------------------------------------------------------------------
+setting actor output action_std to :  0.55
+--------------------------------------------------------------------------------------------
+Episode : 319 	 Timestep : 256000 	 Average Reward : 346.1 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 329 	 Timestep : 264000 	 Average Reward : 248.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.7
+Episode : 339 	 Timestep : 272000 	 Average Reward : 309.9 	 Success (at goal at end) : 0.5 	 Reached goal : 0.6
+Episode : 349 	 Timestep : 280000 	 Average Reward : 113.9 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 359 	 Timestep : 288000 	 Average Reward : 315.1 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 369 	 Timestep : 296000 	 Average Reward : 258.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  0:31:31
+--------------------------------------------------------------------------------------------
+Episode : 379 	 Timestep : 304000 	 Average Reward : 123.3 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 389 	 Timestep : 312000 	 Average Reward : 175.3 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 399 	 Timestep : 320000 	 Average Reward : 292.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 409 	 Timestep : 328000 	 Average Reward : 130.5 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 419 	 Timestep : 336000 	 Average Reward : 363.5 	 Success (at goal at end) : 0.6 	 Reached goal : 0.7
+Episode : 429 	 Timestep : 344000 	 Average Reward : 464.5 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+Episode : 439 	 Timestep : 352000 	 Average Reward : 144.6 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 449 	 Timestep : 360000 	 Average Reward : 370.4 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 459 	 Timestep : 368000 	 Average Reward : 265.2 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 469 	 Timestep : 376000 	 Average Reward : 467.1 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 479 	 Timestep : 384000 	 Average Reward : 256.5 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 489 	 Timestep : 392000 	 Average Reward : 136.3 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 499 	 Timestep : 400000 	 Average Reward : 204.1 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  0:42:02
+--------------------------------------------------------------------------------------------
+Episode : 509 	 Timestep : 408000 	 Average Reward : 289.9 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 519 	 Timestep : 416000 	 Average Reward : 238.1 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 529 	 Timestep : 424000 	 Average Reward : 113.0 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 539 	 Timestep : 432000 	 Average Reward : 199.8 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 549 	 Timestep : 440000 	 Average Reward : 335.3 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 559 	 Timestep : 448000 	 Average Reward : 84.8 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 569 	 Timestep : 456000 	 Average Reward : 170.2 	 Success (at goal at end) : 0.2 	 Reached goal : 0.3
+Episode : 579 	 Timestep : 464000 	 Average Reward : 72.4 	 Success (at goal at end) : 0.1 	 Reached goal : 0.2
+Episode : 589 	 Timestep : 472000 	 Average Reward : 382.5 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 599 	 Timestep : 480000 	 Average Reward : 114.8 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 609 	 Timestep : 488000 	 Average Reward : 252.1 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 619 	 Timestep : 496000 	 Average Reward : 275.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+--------------------------------------------------------------------------------------------
+setting actor output action_std to :  0.5
+--------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  0:52:35
+--------------------------------------------------------------------------------------------
+Episode : 629 	 Timestep : 504000 	 Average Reward : 130.5 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 639 	 Timestep : 512000 	 Average Reward : 216.1 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 649 	 Timestep : 520000 	 Average Reward : 382.4 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 659 	 Timestep : 528000 	 Average Reward : 389.0 	 Success (at goal at end) : 0.6 	 Reached goal : 0.7
+Episode : 669 	 Timestep : 536000 	 Average Reward : 209.4 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 679 	 Timestep : 544000 	 Average Reward : 327.5 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 689 	 Timestep : 552000 	 Average Reward : 199.7 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 699 	 Timestep : 560000 	 Average Reward : 194.5 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 709 	 Timestep : 568000 	 Average Reward : 214.4 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 719 	 Timestep : 576000 	 Average Reward : 307.5 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 729 	 Timestep : 584000 	 Average Reward : 229.3 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 739 	 Timestep : 592000 	 Average Reward : 218.9 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 749 	 Timestep : 600000 	 Average Reward : 295.9 	 Success (at goal at end) : 0.5 	 Reached goal : 0.6
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  1:03:03
+--------------------------------------------------------------------------------------------
+Episode : 759 	 Timestep : 608000 	 Average Reward : 165.9 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 769 	 Timestep : 616000 	 Average Reward : 257.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 779 	 Timestep : 624000 	 Average Reward : 352.1 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 789 	 Timestep : 632000 	 Average Reward : 117.7 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 799 	 Timestep : 640000 	 Average Reward : 217.3 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 809 	 Timestep : 648000 	 Average Reward : 132.9 	 Success (at goal at end) : 0.2 	 Reached goal : 0.3
+Episode : 819 	 Timestep : 656000 	 Average Reward : 47.9 	 Success (at goal at end) : 0.1 	 Reached goal : 0.1
+Episode : 829 	 Timestep : 664000 	 Average Reward : 183.2 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 839 	 Timestep : 672000 	 Average Reward : 322.6 	 Success (at goal at end) : 0.5 	 Reached goal : 0.6
+Episode : 849 	 Timestep : 680000 	 Average Reward : 250.9 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 859 	 Timestep : 688000 	 Average Reward : 291.2 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 869 	 Timestep : 696000 	 Average Reward : 364.8 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  1:13:35
+--------------------------------------------------------------------------------------------
+Episode : 879 	 Timestep : 704000 	 Average Reward : 142.8 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 889 	 Timestep : 712000 	 Average Reward : 240.8 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 899 	 Timestep : 720000 	 Average Reward : 326.3 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 909 	 Timestep : 728000 	 Average Reward : 118.5 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 919 	 Timestep : 736000 	 Average Reward : 296.1 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 929 	 Timestep : 744000 	 Average Reward : 234.2 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+--------------------------------------------------------------------------------------------
+setting actor output action_std to :  0.45
+--------------------------------------------------------------------------------------------
+Episode : 939 	 Timestep : 752000 	 Average Reward : 56.6 	 Success (at goal at end) : 0.1 	 Reached goal : 0.1
+Episode : 949 	 Timestep : 760000 	 Average Reward : 259.7 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 959 	 Timestep : 768000 	 Average Reward : 183.6 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 969 	 Timestep : 776000 	 Average Reward : 299.0 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 979 	 Timestep : 784000 	 Average Reward : 234.5 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 989 	 Timestep : 792000 	 Average Reward : 259.5 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 999 	 Timestep : 800000 	 Average Reward : 272.7 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  1:24:09
+--------------------------------------------------------------------------------------------
+Episode : 1009 	 Timestep : 808000 	 Average Reward : 262.5 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1019 	 Timestep : 816000 	 Average Reward : 243.2 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1029 	 Timestep : 824000 	 Average Reward : 321.5 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1039 	 Timestep : 832000 	 Average Reward : 147.1 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 1049 	 Timestep : 840000 	 Average Reward : 197.6 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 1059 	 Timestep : 848000 	 Average Reward : 253.1 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1069 	 Timestep : 856000 	 Average Reward : 240.1 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1079 	 Timestep : 864000 	 Average Reward : 333.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1089 	 Timestep : 872000 	 Average Reward : 279.8 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 1099 	 Timestep : 880000 	 Average Reward : 272.1 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1109 	 Timestep : 888000 	 Average Reward : 442.8 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 1119 	 Timestep : 896000 	 Average Reward : 124.6 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  1:34:30
+--------------------------------------------------------------------------------------------
+Episode : 1129 	 Timestep : 904000 	 Average Reward : 338.5 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 1139 	 Timestep : 912000 	 Average Reward : 231.9 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1149 	 Timestep : 920000 	 Average Reward : 362.6 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 1159 	 Timestep : 928000 	 Average Reward : 224.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1169 	 Timestep : 936000 	 Average Reward : 137.8 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 1179 	 Timestep : 944000 	 Average Reward : 298.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1189 	 Timestep : 952000 	 Average Reward : 182.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1199 	 Timestep : 960000 	 Average Reward : 264.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1209 	 Timestep : 968000 	 Average Reward : 247.6 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1219 	 Timestep : 976000 	 Average Reward : 252.2 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1229 	 Timestep : 984000 	 Average Reward : 316.3 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1239 	 Timestep : 992000 	 Average Reward : 332.2 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+--------------------------------------------------------------------------------------------
+setting actor output action_std to :  0.4
+--------------------------------------------------------------------------------------------
+Episode : 1249 	 Timestep : 1000000 	 Average Reward : 115.3 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  1:43:37
+--------------------------------------------------------------------------------------------
+Episode : 1259 	 Timestep : 1008000 	 Average Reward : 282.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1269 	 Timestep : 1016000 	 Average Reward : 305.7 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 1279 	 Timestep : 1024000 	 Average Reward : 379.1 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 1289 	 Timestep : 1032000 	 Average Reward : 301.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1299 	 Timestep : 1040000 	 Average Reward : 272.2 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1309 	 Timestep : 1048000 	 Average Reward : 489.0 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+Episode : 1319 	 Timestep : 1056000 	 Average Reward : 313.9 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1329 	 Timestep : 1064000 	 Average Reward : 262.6 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1339 	 Timestep : 1072000 	 Average Reward : 181.3 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 1349 	 Timestep : 1080000 	 Average Reward : 252.5 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1359 	 Timestep : 1088000 	 Average Reward : 211.9 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 1369 	 Timestep : 1096000 	 Average Reward : 271.1 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  1:52:27
+--------------------------------------------------------------------------------------------
+Episode : 1379 	 Timestep : 1104000 	 Average Reward : 390.4 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 1389 	 Timestep : 1112000 	 Average Reward : 125.5 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 1399 	 Timestep : 1120000 	 Average Reward : 180.8 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 1409 	 Timestep : 1128000 	 Average Reward : 397.3 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 1419 	 Timestep : 1136000 	 Average Reward : 138.2 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 1429 	 Timestep : 1144000 	 Average Reward : 249.8 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1439 	 Timestep : 1152000 	 Average Reward : 270.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1449 	 Timestep : 1160000 	 Average Reward : 454.6 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 1459 	 Timestep : 1168000 	 Average Reward : 109.5 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 1469 	 Timestep : 1176000 	 Average Reward : 160.4 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 1479 	 Timestep : 1184000 	 Average Reward : 193.5 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 1489 	 Timestep : 1192000 	 Average Reward : 170.4 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 1499 	 Timestep : 1200000 	 Average Reward : 276.2 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  2:01:17
+--------------------------------------------------------------------------------------------
+Episode : 1509 	 Timestep : 1208000 	 Average Reward : 390.2 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 1519 	 Timestep : 1216000 	 Average Reward : 235.9 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1529 	 Timestep : 1224000 	 Average Reward : 254.3 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1539 	 Timestep : 1232000 	 Average Reward : 420.5 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 1549 	 Timestep : 1240000 	 Average Reward : 249.8 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1559 	 Timestep : 1248000 	 Average Reward : 359.5 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+--------------------------------------------------------------------------------------------
+setting actor output action_std to :  0.35
+--------------------------------------------------------------------------------------------
+Episode : 1569 	 Timestep : 1256000 	 Average Reward : 202.1 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 1579 	 Timestep : 1264000 	 Average Reward : 564.5 	 Success (at goal at end) : 0.9 	 Reached goal : 0.9
+Episode : 1589 	 Timestep : 1272000 	 Average Reward : 277.8 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1599 	 Timestep : 1280000 	 Average Reward : 310.2 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1609 	 Timestep : 1288000 	 Average Reward : 445.5 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 1619 	 Timestep : 1296000 	 Average Reward : 484.7 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  2:10:08
+--------------------------------------------------------------------------------------------
+Episode : 1629 	 Timestep : 1304000 	 Average Reward : 270.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1639 	 Timestep : 1312000 	 Average Reward : 329.4 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1649 	 Timestep : 1320000 	 Average Reward : 207.8 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 1659 	 Timestep : 1328000 	 Average Reward : 253.7 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1669 	 Timestep : 1336000 	 Average Reward : 363.9 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 1679 	 Timestep : 1344000 	 Average Reward : 53.0 	 Success (at goal at end) : 0.1 	 Reached goal : 0.1
+Episode : 1689 	 Timestep : 1352000 	 Average Reward : 131.7 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 1699 	 Timestep : 1360000 	 Average Reward : 82.9 	 Success (at goal at end) : 0.1 	 Reached goal : 0.2
+Episode : 1709 	 Timestep : 1368000 	 Average Reward : 199.9 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1719 	 Timestep : 1376000 	 Average Reward : 309.9 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1729 	 Timestep : 1384000 	 Average Reward : 344.2 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 1739 	 Timestep : 1392000 	 Average Reward : 309.6 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1749 	 Timestep : 1400000 	 Average Reward : 224.6 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  2:18:51
+--------------------------------------------------------------------------------------------
+Episode : 1759 	 Timestep : 1408000 	 Average Reward : 299.5 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1769 	 Timestep : 1416000 	 Average Reward : 319.6 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1779 	 Timestep : 1424000 	 Average Reward : 372.8 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 1789 	 Timestep : 1432000 	 Average Reward : 251.8 	 Success (at goal at end) : 0.3 	 Reached goal : 0.4
+Episode : 1799 	 Timestep : 1440000 	 Average Reward : 385.7 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 1809 	 Timestep : 1448000 	 Average Reward : 175.5 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 1819 	 Timestep : 1456000 	 Average Reward : 241.7 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1829 	 Timestep : 1464000 	 Average Reward : 283.5 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1839 	 Timestep : 1472000 	 Average Reward : 62.5 	 Success (at goal at end) : 0.1 	 Reached goal : 0.1
+Episode : 1849 	 Timestep : 1480000 	 Average Reward : 200.6 	 Success (at goal at end) : 0.3 	 Reached goal : 0.4
+Episode : 1859 	 Timestep : 1488000 	 Average Reward : 263.6 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1869 	 Timestep : 1496000 	 Average Reward : 259.9 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+--------------------------------------------------------------------------------------------
+setting actor output action_std to :  0.3
+--------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  2:27:43
+--------------------------------------------------------------------------------------------
+Episode : 1879 	 Timestep : 1504000 	 Average Reward : 240.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1889 	 Timestep : 1512000 	 Average Reward : 199.2 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1899 	 Timestep : 1520000 	 Average Reward : 395.0 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 1909 	 Timestep : 1528000 	 Average Reward : 271.0 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 1919 	 Timestep : 1536000 	 Average Reward : 178.4 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 1929 	 Timestep : 1544000 	 Average Reward : 311.9 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1939 	 Timestep : 1552000 	 Average Reward : 170.5 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 1949 	 Timestep : 1560000 	 Average Reward : 345.0 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 1959 	 Timestep : 1568000 	 Average Reward : 236.2 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 1969 	 Timestep : 1576000 	 Average Reward : 331.2 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1979 	 Timestep : 1584000 	 Average Reward : 360.7 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 1989 	 Timestep : 1592000 	 Average Reward : 338.8 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 1999 	 Timestep : 1600000 	 Average Reward : 304.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  2:36:39
+--------------------------------------------------------------------------------------------
+Episode : 2009 	 Timestep : 1608000 	 Average Reward : 271.3 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2019 	 Timestep : 1616000 	 Average Reward : 323.1 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2029 	 Timestep : 1624000 	 Average Reward : 280.3 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2039 	 Timestep : 1632000 	 Average Reward : 193.7 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 2049 	 Timestep : 1640000 	 Average Reward : 234.8 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2059 	 Timestep : 1648000 	 Average Reward : 231.5 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2069 	 Timestep : 1656000 	 Average Reward : 118.2 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 2079 	 Timestep : 1664000 	 Average Reward : 329.3 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2089 	 Timestep : 1672000 	 Average Reward : 279.1 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2099 	 Timestep : 1680000 	 Average Reward : 256.7 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2109 	 Timestep : 1688000 	 Average Reward : 352.9 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 2119 	 Timestep : 1696000 	 Average Reward : 309.4 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  2:45:35
+--------------------------------------------------------------------------------------------
+Episode : 2129 	 Timestep : 1704000 	 Average Reward : 438.9 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+Episode : 2139 	 Timestep : 1712000 	 Average Reward : 180.7 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 2149 	 Timestep : 1720000 	 Average Reward : 259.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2159 	 Timestep : 1728000 	 Average Reward : 483.8 	 Success (at goal at end) : 0.9 	 Reached goal : 0.9
+Episode : 2169 	 Timestep : 1736000 	 Average Reward : 327.9 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2179 	 Timestep : 1744000 	 Average Reward : 232.1 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+--------------------------------------------------------------------------------------------
+setting actor output action_std to :  0.25
+--------------------------------------------------------------------------------------------
+Episode : 2189 	 Timestep : 1752000 	 Average Reward : 336.1 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 2199 	 Timestep : 1760000 	 Average Reward : 231.6 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2209 	 Timestep : 1768000 	 Average Reward : 392.5 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 2219 	 Timestep : 1776000 	 Average Reward : 367.5 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 2229 	 Timestep : 1784000 	 Average Reward : 178.2 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 2239 	 Timestep : 1792000 	 Average Reward : 352.6 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 2249 	 Timestep : 1800000 	 Average Reward : 214.6 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  2:54:24
+--------------------------------------------------------------------------------------------
+Episode : 2259 	 Timestep : 1808000 	 Average Reward : 353.7 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 2269 	 Timestep : 1816000 	 Average Reward : 220.9 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2279 	 Timestep : 1824000 	 Average Reward : 258.8 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2289 	 Timestep : 1832000 	 Average Reward : 313.6 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2299 	 Timestep : 1840000 	 Average Reward : 140.4 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 2309 	 Timestep : 1848000 	 Average Reward : 415.4 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 2319 	 Timestep : 1856000 	 Average Reward : 43.1 	 Success (at goal at end) : 0.1 	 Reached goal : 0.1
+Episode : 2329 	 Timestep : 1864000 	 Average Reward : 224.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2339 	 Timestep : 1872000 	 Average Reward : 332.7 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 2349 	 Timestep : 1880000 	 Average Reward : 395.2 	 Success (at goal at end) : 0.7 	 Reached goal : 0.8
+Episode : 2359 	 Timestep : 1888000 	 Average Reward : 180.0 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 2369 	 Timestep : 1896000 	 Average Reward : 343.4 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  3:03:15
+--------------------------------------------------------------------------------------------
+Episode : 2379 	 Timestep : 1904000 	 Average Reward : 311.7 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 2389 	 Timestep : 1912000 	 Average Reward : 217.6 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2399 	 Timestep : 1920000 	 Average Reward : 247.9 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2409 	 Timestep : 1928000 	 Average Reward : 245.6 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2419 	 Timestep : 1936000 	 Average Reward : 130.0 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 2429 	 Timestep : 1944000 	 Average Reward : 175.8 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2439 	 Timestep : 1952000 	 Average Reward : 473.0 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+Episode : 2449 	 Timestep : 1960000 	 Average Reward : 166.5 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 2459 	 Timestep : 1968000 	 Average Reward : 327.6 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2469 	 Timestep : 1976000 	 Average Reward : 246.5 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2479 	 Timestep : 1984000 	 Average Reward : 268.8 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2489 	 Timestep : 1992000 	 Average Reward : 356.3 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+--------------------------------------------------------------------------------------------
+setting actor output action_std to :  0.2
+--------------------------------------------------------------------------------------------
+Episode : 2499 	 Timestep : 2000000 	 Average Reward : 188.3 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  3:12:06
+--------------------------------------------------------------------------------------------
+Episode : 2509 	 Timestep : 2008000 	 Average Reward : 224.3 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2519 	 Timestep : 2016000 	 Average Reward : 131.3 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 2529 	 Timestep : 2024000 	 Average Reward : 124.7 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 2539 	 Timestep : 2032000 	 Average Reward : 301.6 	 Success (at goal at end) : 0.5 	 Reached goal : 0.6
+Episode : 2549 	 Timestep : 2040000 	 Average Reward : 224.3 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 2559 	 Timestep : 2048000 	 Average Reward : 225.0 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2569 	 Timestep : 2056000 	 Average Reward : 479.2 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+Episode : 2579 	 Timestep : 2064000 	 Average Reward : 322.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2589 	 Timestep : 2072000 	 Average Reward : 228.1 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2599 	 Timestep : 2080000 	 Average Reward : 410.7 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 2609 	 Timestep : 2088000 	 Average Reward : 117.4 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 2619 	 Timestep : 2096000 	 Average Reward : 343.3 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  3:20:51
+--------------------------------------------------------------------------------------------
+Episode : 2629 	 Timestep : 2104000 	 Average Reward : 56.6 	 Success (at goal at end) : 0.1 	 Reached goal : 0.1
+Episode : 2639 	 Timestep : 2112000 	 Average Reward : 111.1 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 2649 	 Timestep : 2120000 	 Average Reward : 452.0 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 2659 	 Timestep : 2128000 	 Average Reward : 383.8 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 2669 	 Timestep : 2136000 	 Average Reward : 283.1 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2679 	 Timestep : 2144000 	 Average Reward : 338.9 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 2689 	 Timestep : 2152000 	 Average Reward : 330.5 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2699 	 Timestep : 2160000 	 Average Reward : 330.8 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2709 	 Timestep : 2168000 	 Average Reward : 265.6 	 Success (at goal at end) : 0.5 	 Reached goal : 0.6
+Episode : 2719 	 Timestep : 2176000 	 Average Reward : 294.6 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 2729 	 Timestep : 2184000 	 Average Reward : 123.4 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 2739 	 Timestep : 2192000 	 Average Reward : 150.2 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 2749 	 Timestep : 2200000 	 Average Reward : 453.1 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  3:29:39
+--------------------------------------------------------------------------------------------
+Episode : 2759 	 Timestep : 2208000 	 Average Reward : 246.3 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2769 	 Timestep : 2216000 	 Average Reward : 411.8 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 2779 	 Timestep : 2224000 	 Average Reward : 273.3 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2789 	 Timestep : 2232000 	 Average Reward : 375.0 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 2799 	 Timestep : 2240000 	 Average Reward : 301.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2809 	 Timestep : 2248000 	 Average Reward : 419.9 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+--------------------------------------------------------------------------------------------
+setting actor output action_std to :  0.15
+--------------------------------------------------------------------------------------------
+Episode : 2819 	 Timestep : 2256000 	 Average Reward : 183.1 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 2829 	 Timestep : 2264000 	 Average Reward : 279.6 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2839 	 Timestep : 2272000 	 Average Reward : 314.3 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2849 	 Timestep : 2280000 	 Average Reward : 244.6 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2859 	 Timestep : 2288000 	 Average Reward : 59.1 	 Success (at goal at end) : 0.1 	 Reached goal : 0.1
+Episode : 2869 	 Timestep : 2296000 	 Average Reward : 354.5 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  3:38:28
+--------------------------------------------------------------------------------------------
+Episode : 2879 	 Timestep : 2304000 	 Average Reward : 187.9 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2889 	 Timestep : 2312000 	 Average Reward : 306.8 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2899 	 Timestep : 2320000 	 Average Reward : 307.3 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2909 	 Timestep : 2328000 	 Average Reward : 332.2 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2919 	 Timestep : 2336000 	 Average Reward : 326.7 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 2929 	 Timestep : 2344000 	 Average Reward : 184.5 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 2939 	 Timestep : 2352000 	 Average Reward : 236.7 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2949 	 Timestep : 2360000 	 Average Reward : 411.6 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 2959 	 Timestep : 2368000 	 Average Reward : 315.4 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 2969 	 Timestep : 2376000 	 Average Reward : 252.8 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 2979 	 Timestep : 2384000 	 Average Reward : 73.7 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 2989 	 Timestep : 2392000 	 Average Reward : 139.5 	 Success (at goal at end) : 0.2 	 Reached goal : 0.3
+Episode : 2999 	 Timestep : 2400000 	 Average Reward : 307.2 	 Success (at goal at end) : 0.5 	 Reached goal : 0.6
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  5:04:57
+--------------------------------------------------------------------------------------------
+Episode : 3009 	 Timestep : 2408000 	 Average Reward : 275.1 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 3019 	 Timestep : 2416000 	 Average Reward : 278.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3029 	 Timestep : 2424000 	 Average Reward : 186.0 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 3039 	 Timestep : 2432000 	 Average Reward : 388.7 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 3049 	 Timestep : 2440000 	 Average Reward : 134.9 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 3059 	 Timestep : 2448000 	 Average Reward : 365.3 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 3069 	 Timestep : 2456000 	 Average Reward : 101.3 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 3079 	 Timestep : 2464000 	 Average Reward : 179.6 	 Success (at goal at end) : 0.3 	 Reached goal : 0.4
+Episode : 3089 	 Timestep : 2472000 	 Average Reward : 52.7 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 3099 	 Timestep : 2480000 	 Average Reward : 226.7 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 3109 	 Timestep : 2488000 	 Average Reward : 218.8 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 3119 	 Timestep : 2496000 	 Average Reward : 120.3 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+--------------------------------------------------------------------------------------------
+setting actor output action_std to min_action_std :  0.1
+--------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  5:13:46
+--------------------------------------------------------------------------------------------
+Episode : 3129 	 Timestep : 2504000 	 Average Reward : 195.3 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 3139 	 Timestep : 2512000 	 Average Reward : 219.2 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 3149 	 Timestep : 2520000 	 Average Reward : 349.2 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 3159 	 Timestep : 2528000 	 Average Reward : 144.1 	 Success (at goal at end) : 0.2 	 Reached goal : 0.3
+Episode : 3169 	 Timestep : 2536000 	 Average Reward : 240.7 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 3179 	 Timestep : 2544000 	 Average Reward : 135.8 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 3189 	 Timestep : 2552000 	 Average Reward : 161.0 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 3199 	 Timestep : 2560000 	 Average Reward : 54.0 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 3209 	 Timestep : 2568000 	 Average Reward : 242.5 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3219 	 Timestep : 2576000 	 Average Reward : 368.0 	 Success (at goal at end) : 0.6 	 Reached goal : 0.7
+Episode : 3229 	 Timestep : 2584000 	 Average Reward : 94.5 	 Success (at goal at end) : 0.1 	 Reached goal : 0.3
+Episode : 3239 	 Timestep : 2592000 	 Average Reward : 109.6 	 Success (at goal at end) : 0.3 	 Reached goal : 0.4
+Episode : 3249 	 Timestep : 2600000 	 Average Reward : 282.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  5:22:29
+--------------------------------------------------------------------------------------------
+Episode : 3259 	 Timestep : 2608000 	 Average Reward : 127.5 	 Success (at goal at end) : 0.2 	 Reached goal : 0.3
+Episode : 3269 	 Timestep : 2616000 	 Average Reward : 45.9 	 Success (at goal at end) : 0.1 	 Reached goal : 0.1
+Episode : 3279 	 Timestep : 2624000 	 Average Reward : 161.1 	 Success (at goal at end) : 0.2 	 Reached goal : 0.5
+Episode : 3289 	 Timestep : 2632000 	 Average Reward : 0.0 	 Success (at goal at end) : 0.0 	 Reached goal : 0.0
+Episode : 3299 	 Timestep : 2640000 	 Average Reward : 112.8 	 Success (at goal at end) : 0.2 	 Reached goal : 0.4
+Episode : 3309 	 Timestep : 2648000 	 Average Reward : 219.7 	 Success (at goal at end) : 0.3 	 Reached goal : 0.5
+Episode : 3319 	 Timestep : 2656000 	 Average Reward : 329.4 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 3329 	 Timestep : 2664000 	 Average Reward : 236.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3339 	 Timestep : 2672000 	 Average Reward : 214.4 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3349 	 Timestep : 2680000 	 Average Reward : 140.3 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 3359 	 Timestep : 2688000 	 Average Reward : 232.5 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3369 	 Timestep : 2696000 	 Average Reward : 189.2 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  5:31:21
+--------------------------------------------------------------------------------------------
+Episode : 3379 	 Timestep : 2704000 	 Average Reward : 310.1 	 Success (at goal at end) : 0.5 	 Reached goal : 0.7
+Episode : 3389 	 Timestep : 2712000 	 Average Reward : 286.7 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 3399 	 Timestep : 2720000 	 Average Reward : 216.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3409 	 Timestep : 2728000 	 Average Reward : 293.9 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 3419 	 Timestep : 2736000 	 Average Reward : 122.2 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 3429 	 Timestep : 2744000 	 Average Reward : 283.1 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+--------------------------------------------------------------------------------------------
+setting actor output action_std to min_action_std :  0.1
+--------------------------------------------------------------------------------------------
+Episode : 3439 	 Timestep : 2752000 	 Average Reward : 158.6 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 3449 	 Timestep : 2760000 	 Average Reward : 316.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3459 	 Timestep : 2768000 	 Average Reward : 193.3 	 Success (at goal at end) : 0.3 	 Reached goal : 0.4
+Episode : 3469 	 Timestep : 2776000 	 Average Reward : 298.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3479 	 Timestep : 2784000 	 Average Reward : 264.5 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3489 	 Timestep : 2792000 	 Average Reward : 354.0 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 3499 	 Timestep : 2800000 	 Average Reward : 178.3 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  5:40:11
+--------------------------------------------------------------------------------------------
+Episode : 3509 	 Timestep : 2808000 	 Average Reward : 299.2 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 3519 	 Timestep : 2816000 	 Average Reward : 286.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3529 	 Timestep : 2824000 	 Average Reward : 402.6 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 3539 	 Timestep : 2832000 	 Average Reward : 230.0 	 Success (at goal at end) : 0.3 	 Reached goal : 0.4
+Episode : 3549 	 Timestep : 2840000 	 Average Reward : 215.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 3559 	 Timestep : 2848000 	 Average Reward : 278.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 3569 	 Timestep : 2856000 	 Average Reward : 298.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3579 	 Timestep : 2864000 	 Average Reward : 339.8 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 3589 	 Timestep : 2872000 	 Average Reward : 144.2 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 3599 	 Timestep : 2880000 	 Average Reward : 231.5 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 3609 	 Timestep : 2888000 	 Average Reward : 285.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3619 	 Timestep : 2896000 	 Average Reward : 220.7 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  5:48:58
+--------------------------------------------------------------------------------------------
+Episode : 3629 	 Timestep : 2904000 	 Average Reward : 442.7 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 3639 	 Timestep : 2912000 	 Average Reward : 167.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 3649 	 Timestep : 2920000 	 Average Reward : 231.6 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 3659 	 Timestep : 2928000 	 Average Reward : 102.8 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 3669 	 Timestep : 2936000 	 Average Reward : 264.8 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3679 	 Timestep : 2944000 	 Average Reward : 230.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 3689 	 Timestep : 2952000 	 Average Reward : 109.3 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 3699 	 Timestep : 2960000 	 Average Reward : 353.4 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 3709 	 Timestep : 2968000 	 Average Reward : 269.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 3719 	 Timestep : 2976000 	 Average Reward : 278.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3729 	 Timestep : 2984000 	 Average Reward : 154.9 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 3739 	 Timestep : 2992000 	 Average Reward : 443.8 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+--------------------------------------------------------------------------------------------
+setting actor output action_std to min_action_std :  0.1
+--------------------------------------------------------------------------------------------
+Episode : 3749 	 Timestep : 3000000 	 Average Reward : 341.2 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  5:57:48
+--------------------------------------------------------------------------------------------
+Episode : 3759 	 Timestep : 3008000 	 Average Reward : 180.0 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 3769 	 Timestep : 3016000 	 Average Reward : 343.9 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 3779 	 Timestep : 3024000 	 Average Reward : 463.5 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+Episode : 3789 	 Timestep : 3032000 	 Average Reward : 352.7 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 3799 	 Timestep : 3040000 	 Average Reward : 257.2 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 3809 	 Timestep : 3048000 	 Average Reward : 203.6 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 3819 	 Timestep : 3056000 	 Average Reward : 119.5 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 3829 	 Timestep : 3064000 	 Average Reward : 215.6 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 3839 	 Timestep : 3072000 	 Average Reward : 222.4 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3849 	 Timestep : 3080000 	 Average Reward : 271.6 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3859 	 Timestep : 3088000 	 Average Reward : 217.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3869 	 Timestep : 3096000 	 Average Reward : 377.4 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  6:06:37
+--------------------------------------------------------------------------------------------
+Episode : 3879 	 Timestep : 3104000 	 Average Reward : 56.2 	 Success (at goal at end) : 0.1 	 Reached goal : 0.1
+Episode : 3889 	 Timestep : 3112000 	 Average Reward : 193.2 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 3899 	 Timestep : 3120000 	 Average Reward : 220.7 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 3909 	 Timestep : 3128000 	 Average Reward : 246.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 3919 	 Timestep : 3136000 	 Average Reward : 245.6 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3929 	 Timestep : 3144000 	 Average Reward : 166.6 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 3939 	 Timestep : 3152000 	 Average Reward : 234.1 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3949 	 Timestep : 3160000 	 Average Reward : 212.9 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 3959 	 Timestep : 3168000 	 Average Reward : 227.2 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 3969 	 Timestep : 3176000 	 Average Reward : 227.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 3979 	 Timestep : 3184000 	 Average Reward : 418.0 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 3989 	 Timestep : 3192000 	 Average Reward : 173.8 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 3999 	 Timestep : 3200000 	 Average Reward : 274.8 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  6:15:30
+--------------------------------------------------------------------------------------------
+Episode : 4009 	 Timestep : 3208000 	 Average Reward : 130.4 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 4019 	 Timestep : 3216000 	 Average Reward : 119.8 	 Success (at goal at end) : 0.2 	 Reached goal : 0.3
+Episode : 4029 	 Timestep : 3224000 	 Average Reward : 270.3 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 4039 	 Timestep : 3232000 	 Average Reward : 165.7 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 4049 	 Timestep : 3240000 	 Average Reward : 134.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4059 	 Timestep : 3248000 	 Average Reward : 355.4 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+--------------------------------------------------------------------------------------------
+setting actor output action_std to min_action_std :  0.1
+--------------------------------------------------------------------------------------------
+Episode : 4069 	 Timestep : 3256000 	 Average Reward : 284.2 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4079 	 Timestep : 3264000 	 Average Reward : 312.6 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 4089 	 Timestep : 3272000 	 Average Reward : 403.7 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+Episode : 4099 	 Timestep : 3280000 	 Average Reward : 203.8 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 4109 	 Timestep : 3288000 	 Average Reward : 212.9 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 4119 	 Timestep : 3296000 	 Average Reward : 93.2 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  6:24:13
+--------------------------------------------------------------------------------------------
+Episode : 4129 	 Timestep : 3304000 	 Average Reward : 257.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4139 	 Timestep : 3312000 	 Average Reward : 98.1 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 4149 	 Timestep : 3320000 	 Average Reward : 398.7 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+Episode : 4159 	 Timestep : 3328000 	 Average Reward : 262.8 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4169 	 Timestep : 3336000 	 Average Reward : 274.1 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4179 	 Timestep : 3344000 	 Average Reward : 372.4 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 4189 	 Timestep : 3352000 	 Average Reward : 317.9 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 4199 	 Timestep : 3360000 	 Average Reward : 122.2 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 4209 	 Timestep : 3368000 	 Average Reward : 450.4 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+Episode : 4219 	 Timestep : 3376000 	 Average Reward : 339.0 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 4229 	 Timestep : 3384000 	 Average Reward : 269.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4239 	 Timestep : 3392000 	 Average Reward : 383.4 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 4249 	 Timestep : 3400000 	 Average Reward : 271.6 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  6:33:05
+--------------------------------------------------------------------------------------------
+Episode : 4259 	 Timestep : 3408000 	 Average Reward : 200.2 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 4269 	 Timestep : 3416000 	 Average Reward : 305.1 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 4279 	 Timestep : 3424000 	 Average Reward : 171.1 	 Success (at goal at end) : 0.2 	 Reached goal : 0.4
+Episode : 4289 	 Timestep : 3432000 	 Average Reward : 368.4 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 4299 	 Timestep : 3440000 	 Average Reward : 388.3 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 4309 	 Timestep : 3448000 	 Average Reward : 128.5 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 4319 	 Timestep : 3456000 	 Average Reward : 187.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 4329 	 Timestep : 3464000 	 Average Reward : 158.4 	 Success (at goal at end) : 0.3 	 Reached goal : 0.4
+Episode : 4339 	 Timestep : 3472000 	 Average Reward : 233.1 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4349 	 Timestep : 3480000 	 Average Reward : 228.8 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 4359 	 Timestep : 3488000 	 Average Reward : 241.3 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 4369 	 Timestep : 3496000 	 Average Reward : 359.7 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+--------------------------------------------------------------------------------------------
+setting actor output action_std to min_action_std :  0.1
+--------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  6:41:51
+--------------------------------------------------------------------------------------------
+Episode : 4379 	 Timestep : 3504000 	 Average Reward : 372.4 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 4389 	 Timestep : 3512000 	 Average Reward : 131.0 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 4399 	 Timestep : 3520000 	 Average Reward : 307.1 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4409 	 Timestep : 3528000 	 Average Reward : 339.3 	 Success (at goal at end) : 0.6 	 Reached goal : 0.7
+Episode : 4419 	 Timestep : 3536000 	 Average Reward : 321.3 	 Success (at goal at end) : 0.5 	 Reached goal : 0.7
+Episode : 4429 	 Timestep : 3544000 	 Average Reward : 336.2 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4439 	 Timestep : 3552000 	 Average Reward : 33.3 	 Success (at goal at end) : 0.0 	 Reached goal : 0.3
+Episode : 4449 	 Timestep : 3560000 	 Average Reward : 216.7 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 4459 	 Timestep : 3568000 	 Average Reward : 321.7 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 4469 	 Timestep : 3576000 	 Average Reward : 218.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 4479 	 Timestep : 3584000 	 Average Reward : 125.4 	 Success (at goal at end) : 0.3 	 Reached goal : 0.4
+Episode : 4489 	 Timestep : 3592000 	 Average Reward : 374.0 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 4499 	 Timestep : 3600000 	 Average Reward : 195.5 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  6:50:40
+--------------------------------------------------------------------------------------------
+Episode : 4509 	 Timestep : 3608000 	 Average Reward : 114.6 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 4519 	 Timestep : 3616000 	 Average Reward : 251.6 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 4529 	 Timestep : 3624000 	 Average Reward : 170.4 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 4539 	 Timestep : 3632000 	 Average Reward : 240.6 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4549 	 Timestep : 3640000 	 Average Reward : 270.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4559 	 Timestep : 3648000 	 Average Reward : 232.1 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 4569 	 Timestep : 3656000 	 Average Reward : 342.5 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4579 	 Timestep : 3664000 	 Average Reward : 385.9 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+Episode : 4589 	 Timestep : 3672000 	 Average Reward : 413.5 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 4599 	 Timestep : 3680000 	 Average Reward : 394.2 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+Episode : 4609 	 Timestep : 3688000 	 Average Reward : 345.9 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 4619 	 Timestep : 3696000 	 Average Reward : 514.1 	 Success (at goal at end) : 0.9 	 Reached goal : 0.9
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  6:59:44
+--------------------------------------------------------------------------------------------
+Episode : 4629 	 Timestep : 3704000 	 Average Reward : 120.6 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 4639 	 Timestep : 3712000 	 Average Reward : 244.9 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4649 	 Timestep : 3720000 	 Average Reward : 386.7 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 4659 	 Timestep : 3728000 	 Average Reward : 154.2 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 4669 	 Timestep : 3736000 	 Average Reward : 257.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4679 	 Timestep : 3744000 	 Average Reward : 165.3 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+--------------------------------------------------------------------------------------------
+setting actor output action_std to min_action_std :  0.1
+--------------------------------------------------------------------------------------------
+Episode : 4689 	 Timestep : 3752000 	 Average Reward : 259.3 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4699 	 Timestep : 3760000 	 Average Reward : 315.4 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4709 	 Timestep : 3768000 	 Average Reward : 226.5 	 Success (at goal at end) : 0.3 	 Reached goal : 0.4
+Episode : 4719 	 Timestep : 3776000 	 Average Reward : 285.2 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4729 	 Timestep : 3784000 	 Average Reward : 135.3 	 Success (at goal at end) : 0.2 	 Reached goal : 0.3
+Episode : 4739 	 Timestep : 3792000 	 Average Reward : 291.8 	 Success (at goal at end) : 0.5 	 Reached goal : 0.6
+Episode : 4749 	 Timestep : 3800000 	 Average Reward : 118.9 	 Success (at goal at end) : 0.2 	 Reached goal : 0.3
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  7:08:36
+--------------------------------------------------------------------------------------------
+Episode : 4759 	 Timestep : 3808000 	 Average Reward : 182.7 	 Success (at goal at end) : 0.3 	 Reached goal : 0.5
+Episode : 4769 	 Timestep : 3816000 	 Average Reward : 148.9 	 Success (at goal at end) : 0.2 	 Reached goal : 0.3
+Episode : 4779 	 Timestep : 3824000 	 Average Reward : 165.6 	 Success (at goal at end) : 0.3 	 Reached goal : 0.4
+Episode : 4789 	 Timestep : 3832000 	 Average Reward : 35.6 	 Success (at goal at end) : 0.1 	 Reached goal : 0.1
+Episode : 4799 	 Timestep : 3840000 	 Average Reward : 329.2 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 4809 	 Timestep : 3848000 	 Average Reward : 193.9 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 4819 	 Timestep : 3856000 	 Average Reward : 259.9 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4829 	 Timestep : 3864000 	 Average Reward : 291.9 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4839 	 Timestep : 3872000 	 Average Reward : 415.1 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+Episode : 4849 	 Timestep : 3880000 	 Average Reward : 199.9 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 4859 	 Timestep : 3888000 	 Average Reward : 539.2 	 Success (at goal at end) : 1.0 	 Reached goal : 1.0
+Episode : 4869 	 Timestep : 3896000 	 Average Reward : 232.6 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  7:17:25
+--------------------------------------------------------------------------------------------
+Episode : 4879 	 Timestep : 3904000 	 Average Reward : 272.9 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 4889 	 Timestep : 3912000 	 Average Reward : 313.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 4899 	 Timestep : 3920000 	 Average Reward : 354.8 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 4909 	 Timestep : 3928000 	 Average Reward : 193.1 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 4919 	 Timestep : 3936000 	 Average Reward : 430.4 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+Episode : 4929 	 Timestep : 3944000 	 Average Reward : 378.5 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 4939 	 Timestep : 3952000 	 Average Reward : 306.9 	 Success (at goal at end) : 0.5 	 Reached goal : 0.6
+Episode : 4949 	 Timestep : 3960000 	 Average Reward : 232.3 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 4959 	 Timestep : 3968000 	 Average Reward : 302.5 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 4969 	 Timestep : 3976000 	 Average Reward : 150.8 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 4979 	 Timestep : 3984000 	 Average Reward : 328.4 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 4989 	 Timestep : 3992000 	 Average Reward : 319.8 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+--------------------------------------------------------------------------------------------
+setting actor output action_std to min_action_std :  0.1
+--------------------------------------------------------------------------------------------
+Episode : 4999 	 Timestep : 4000000 	 Average Reward : 186.4 	 Success (at goal at end) : 0.3 	 Reached goal : 0.4
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  7:26:11
+--------------------------------------------------------------------------------------------
+Episode : 5009 	 Timestep : 4008000 	 Average Reward : 297.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.6
+Episode : 5019 	 Timestep : 4016000 	 Average Reward : 367.3 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 5029 	 Timestep : 4024000 	 Average Reward : 244.2 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5039 	 Timestep : 4032000 	 Average Reward : 202.0 	 Success (at goal at end) : 0.3 	 Reached goal : 0.4
+Episode : 5049 	 Timestep : 4040000 	 Average Reward : 255.1 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5059 	 Timestep : 4048000 	 Average Reward : 264.2 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 5069 	 Timestep : 4056000 	 Average Reward : 218.7 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 5079 	 Timestep : 4064000 	 Average Reward : 245.0 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 5089 	 Timestep : 4072000 	 Average Reward : 109.1 	 Success (at goal at end) : 0.2 	 Reached goal : 0.3
+Episode : 5099 	 Timestep : 4080000 	 Average Reward : 60.7 	 Success (at goal at end) : 0.1 	 Reached goal : 0.1
+Episode : 5109 	 Timestep : 4088000 	 Average Reward : 186.0 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 5119 	 Timestep : 4096000 	 Average Reward : 62.1 	 Success (at goal at end) : 0.1 	 Reached goal : 0.3
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  7:34:59
+--------------------------------------------------------------------------------------------
+Episode : 5129 	 Timestep : 4104000 	 Average Reward : 236.3 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 5139 	 Timestep : 4112000 	 Average Reward : 234.5 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 5149 	 Timestep : 4120000 	 Average Reward : 330.8 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 5159 	 Timestep : 4128000 	 Average Reward : 405.2 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 5169 	 Timestep : 4136000 	 Average Reward : 365.5 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 5179 	 Timestep : 4144000 	 Average Reward : 378.7 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 5189 	 Timestep : 4152000 	 Average Reward : 142.3 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 5199 	 Timestep : 4160000 	 Average Reward : 223.9 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 5209 	 Timestep : 4168000 	 Average Reward : 67.9 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 5219 	 Timestep : 4176000 	 Average Reward : 268.4 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5229 	 Timestep : 4184000 	 Average Reward : 28.6 	 Success (at goal at end) : 0.1 	 Reached goal : 0.1
+Episode : 5239 	 Timestep : 4192000 	 Average Reward : 278.5 	 Success (at goal at end) : 0.5 	 Reached goal : 0.7
+Episode : 5249 	 Timestep : 4200000 	 Average Reward : 220.6 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  7:43:53
+--------------------------------------------------------------------------------------------
+Episode : 5259 	 Timestep : 4208000 	 Average Reward : 168.0 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 5269 	 Timestep : 4216000 	 Average Reward : 308.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5279 	 Timestep : 4224000 	 Average Reward : 216.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 5289 	 Timestep : 4232000 	 Average Reward : 371.0 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 5299 	 Timestep : 4240000 	 Average Reward : 182.2 	 Success (at goal at end) : 0.3 	 Reached goal : 0.5
+Episode : 5309 	 Timestep : 4248000 	 Average Reward : 337.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.6
+--------------------------------------------------------------------------------------------
+setting actor output action_std to min_action_std :  0.1
+--------------------------------------------------------------------------------------------
+Episode : 5319 	 Timestep : 4256000 	 Average Reward : 239.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5329 	 Timestep : 4264000 	 Average Reward : 228.0 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 5339 	 Timestep : 4272000 	 Average Reward : 269.9 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 5349 	 Timestep : 4280000 	 Average Reward : 336.1 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 5359 	 Timestep : 4288000 	 Average Reward : 213.5 	 Success (at goal at end) : 0.3 	 Reached goal : 0.4
+Episode : 5369 	 Timestep : 4296000 	 Average Reward : 310.9 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  7:52:31
+--------------------------------------------------------------------------------------------
+Episode : 5379 	 Timestep : 4304000 	 Average Reward : 203.2 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 5389 	 Timestep : 4312000 	 Average Reward : 267.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 5399 	 Timestep : 4320000 	 Average Reward : 459.9 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+Episode : 5409 	 Timestep : 4328000 	 Average Reward : 316.9 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5419 	 Timestep : 4336000 	 Average Reward : 205.3 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 5429 	 Timestep : 4344000 	 Average Reward : 321.6 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 5439 	 Timestep : 4352000 	 Average Reward : 228.3 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5449 	 Timestep : 4360000 	 Average Reward : 341.2 	 Success (at goal at end) : 0.6 	 Reached goal : 0.7
+Episode : 5459 	 Timestep : 4368000 	 Average Reward : 157.3 	 Success (at goal at end) : 0.2 	 Reached goal : 0.3
+Episode : 5469 	 Timestep : 4376000 	 Average Reward : 255.6 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5479 	 Timestep : 4384000 	 Average Reward : 248.9 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5489 	 Timestep : 4392000 	 Average Reward : 246.5 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5499 	 Timestep : 4400000 	 Average Reward : 252.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  8:01:38
+--------------------------------------------------------------------------------------------
+Episode : 5509 	 Timestep : 4408000 	 Average Reward : 288.8 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 5519 	 Timestep : 4416000 	 Average Reward : 317.5 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5529 	 Timestep : 4424000 	 Average Reward : 224.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 5539 	 Timestep : 4432000 	 Average Reward : 248.3 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 5549 	 Timestep : 4440000 	 Average Reward : 464.9 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+Episode : 5559 	 Timestep : 4448000 	 Average Reward : 230.7 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 5569 	 Timestep : 4456000 	 Average Reward : 303.4 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 5579 	 Timestep : 4464000 	 Average Reward : 88.7 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 5589 	 Timestep : 4472000 	 Average Reward : 187.3 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 5599 	 Timestep : 4480000 	 Average Reward : 451.2 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 5609 	 Timestep : 4488000 	 Average Reward : 166.3 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 5619 	 Timestep : 4496000 	 Average Reward : 146.2 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+--------------------------------------------------------------------------------------------
+setting actor output action_std to min_action_std :  0.1
+--------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  8:10:33
+--------------------------------------------------------------------------------------------
+Episode : 5629 	 Timestep : 4504000 	 Average Reward : 279.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5639 	 Timestep : 4512000 	 Average Reward : 336.8 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 5649 	 Timestep : 4520000 	 Average Reward : 253.4 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5659 	 Timestep : 4528000 	 Average Reward : 73.2 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 5669 	 Timestep : 4536000 	 Average Reward : 411.6 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 5679 	 Timestep : 4544000 	 Average Reward : 216.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 5689 	 Timestep : 4552000 	 Average Reward : 253.6 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5699 	 Timestep : 4560000 	 Average Reward : 287.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5709 	 Timestep : 4568000 	 Average Reward : 224.3 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 5719 	 Timestep : 4576000 	 Average Reward : 375.3 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 5729 	 Timestep : 4584000 	 Average Reward : 265.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5739 	 Timestep : 4592000 	 Average Reward : 228.8 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5749 	 Timestep : 4600000 	 Average Reward : 206.3 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  8:19:23
+--------------------------------------------------------------------------------------------
+Episode : 5759 	 Timestep : 4608000 	 Average Reward : 411.7 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 5769 	 Timestep : 4616000 	 Average Reward : 292.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5779 	 Timestep : 4624000 	 Average Reward : 306.9 	 Success (at goal at end) : 0.5 	 Reached goal : 0.6
+Episode : 5789 	 Timestep : 4632000 	 Average Reward : 396.6 	 Success (at goal at end) : 0.6 	 Reached goal : 0.7
+Episode : 5799 	 Timestep : 4640000 	 Average Reward : 290.5 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5809 	 Timestep : 4648000 	 Average Reward : 370.1 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 5819 	 Timestep : 4656000 	 Average Reward : 234.0 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 5829 	 Timestep : 4664000 	 Average Reward : 268.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 5839 	 Timestep : 4672000 	 Average Reward : 357.2 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 5849 	 Timestep : 4680000 	 Average Reward : 213.1 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 5859 	 Timestep : 4688000 	 Average Reward : 218.8 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 5869 	 Timestep : 4696000 	 Average Reward : 240.8 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  8:28:06
+--------------------------------------------------------------------------------------------
+Episode : 5879 	 Timestep : 4704000 	 Average Reward : 302.8 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 5889 	 Timestep : 4712000 	 Average Reward : 419.2 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 5899 	 Timestep : 4720000 	 Average Reward : 229.9 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 5909 	 Timestep : 4728000 	 Average Reward : 126.0 	 Success (at goal at end) : 0.3 	 Reached goal : 0.4
+Episode : 5919 	 Timestep : 4736000 	 Average Reward : 271.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.6
+Episode : 5929 	 Timestep : 4744000 	 Average Reward : 271.7 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+--------------------------------------------------------------------------------------------
+setting actor output action_std to min_action_std :  0.1
+--------------------------------------------------------------------------------------------
+Episode : 5939 	 Timestep : 4752000 	 Average Reward : 282.9 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 5949 	 Timestep : 4760000 	 Average Reward : 172.9 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 5959 	 Timestep : 4768000 	 Average Reward : 205.5 	 Success (at goal at end) : 0.3 	 Reached goal : 0.4
+Episode : 5969 	 Timestep : 4776000 	 Average Reward : 383.0 	 Success (at goal at end) : 0.7 	 Reached goal : 0.8
+Episode : 5979 	 Timestep : 4784000 	 Average Reward : 303.8 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 5989 	 Timestep : 4792000 	 Average Reward : 159.9 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 5999 	 Timestep : 4800000 	 Average Reward : 271.8 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  8:36:56
+--------------------------------------------------------------------------------------------
+Episode : 6009 	 Timestep : 4808000 	 Average Reward : 366.7 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+Episode : 6019 	 Timestep : 4816000 	 Average Reward : 359.5 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 6029 	 Timestep : 4824000 	 Average Reward : 293.1 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 6039 	 Timestep : 4832000 	 Average Reward : 199.4 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 6049 	 Timestep : 4840000 	 Average Reward : 456.4 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+Episode : 6059 	 Timestep : 4848000 	 Average Reward : 148.8 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 6069 	 Timestep : 4856000 	 Average Reward : 450.8 	 Success (at goal at end) : 1.0 	 Reached goal : 1.0
+Episode : 6079 	 Timestep : 4864000 	 Average Reward : 284.0 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 6089 	 Timestep : 4872000 	 Average Reward : 145.4 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 6099 	 Timestep : 4880000 	 Average Reward : 301.8 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 6109 	 Timestep : 4888000 	 Average Reward : 166.7 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 6119 	 Timestep : 4896000 	 Average Reward : 298.9 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  8:45:55
+--------------------------------------------------------------------------------------------
+Episode : 6129 	 Timestep : 4904000 	 Average Reward : 384.9 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 6139 	 Timestep : 4912000 	 Average Reward : 162.2 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+Episode : 6149 	 Timestep : 4920000 	 Average Reward : 349.3 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 6159 	 Timestep : 4928000 	 Average Reward : 310.1 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 6169 	 Timestep : 4936000 	 Average Reward : 97.2 	 Success (at goal at end) : 0.2 	 Reached goal : 0.2
+Episode : 6179 	 Timestep : 4944000 	 Average Reward : 220.2 	 Success (at goal at end) : 0.4 	 Reached goal : 0.5
+Episode : 6189 	 Timestep : 4952000 	 Average Reward : 242.3 	 Success (at goal at end) : 0.4 	 Reached goal : 0.4
+Episode : 6199 	 Timestep : 4960000 	 Average Reward : 371.3 	 Success (at goal at end) : 0.7 	 Reached goal : 0.7
+Episode : 6209 	 Timestep : 4968000 	 Average Reward : 416.5 	 Success (at goal at end) : 0.8 	 Reached goal : 0.8
+Episode : 6219 	 Timestep : 4976000 	 Average Reward : 258.1 	 Success (at goal at end) : 0.5 	 Reached goal : 0.5
+Episode : 6229 	 Timestep : 4984000 	 Average Reward : 340.3 	 Success (at goal at end) : 0.6 	 Reached goal : 0.6
+Episode : 6239 	 Timestep : 4992000 	 Average Reward : 173.5 	 Success (at goal at end) : 0.3 	 Reached goal : 0.3
+--------------------------------------------------------------------------------------------
+setting actor output action_std to min_action_std :  0.1
+--------------------------------------------------------------------------------------------
+Episode : 6249 	 Timestep : 5000000 	 Average Reward : 129.2 	 Success (at goal at end) : 0.3 	 Reached goal : 0.4
+--------------------------------------------------------------------------------------------
+saving model at : /home/godin/MTI881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_goals_1_0.pth
+model saved
+Elapsed Time  :  8:54:42
+--------------------------------------------------------------------------------------------
+============================================================================================
+Started training at (GMT) :  2026-11-04 15:41:12
+Finished training at (GMT) :  2026-11-05 00:35:57
+Total training time  :  8:54:45
+============================================================================================
