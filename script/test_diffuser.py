@@ -19,6 +19,7 @@ from diffuser.datasets.d4rl import suppress_output
 from diffuser.guides.policies import Policy
 
 from random_goal_env import make_env, GOAL_SETS
+import trajectory
 
 
 def plan_params(env_name):
@@ -90,6 +91,7 @@ def test(env_name="maze2d-umaze-v1", total_test_episodes=10, logbase=None, epoch
             _, samples = policy(cond, batch_size=params['batch_size'])
         plan_time = time.time() - plan_start
         sequence = samples.observations[0]
+        path = trajectory.TrajectoryLength(start)
 
         for t in range(1, max_ep_len+1):
             action = controller_action(sequence, t-1, obs)
@@ -97,6 +99,7 @@ def test(env_name="maze2d-umaze-v1", total_test_episodes=10, logbase=None, epoch
             obs, reward, done, _ = env.step(action)
             ep_reward += reward
             ep_reached = ep_reached or reward > 0
+            path.step(t, obs, reward)
 
             if done:
                 break
@@ -109,9 +112,9 @@ def test(env_name="maze2d-umaze-v1", total_test_episodes=10, logbase=None, epoch
         test_successes += int(ep_success)
         test_reached += int(ep_reached)
         test_running_score += ep_score
-        print('Episode: {} \t Reward: {} \t Score: {} \t Success (at goal at end): {} \t Reached goal: {}'.format(
-            ep, round(ep_reward, 2), round(ep_score, 1), ep_success, ep_reached))
-        row = [ep, start[0], start[1], ep_reward, ep_score, int(ep_success), int(ep_reached), plan_time]
+        print('Episode: {} \t Reward: {} \t Score: {} \t Success (at goal at end): {} \t Reached goal: {} \t Steps to goal: {}'.format(
+            ep, round(ep_reward, 2), round(ep_score, 1), ep_success, ep_reached, path.steps_to_goal))
+        row = [ep, start[0], start[1], ep_reward, ep_score, int(ep_success), int(ep_reached), plan_time] + path.columns()
         if goals is not None:
             row = [ep, goals, *env.goal_cell, *env.start_cell] + row[1:]
         rows.append(row)
@@ -123,7 +126,7 @@ def test(env_name="maze2d-umaze-v1", total_test_episodes=10, logbase=None, epoch
     else:
         out = out or os.path.join(ROOT, "Diffuser_logs", env_name, "generalization",
                                   "eval_step{}_{}_seed{}.csv".format(train_step, goals, seed))
-    header = ["episode", "start_x", "start_y", "reward", "score", "success", "reached", "plan_seconds"]
+    header = ["episode", "start_x", "start_y", "reward", "score", "success", "reached", "plan_seconds"] + trajectory.COLUMNS
     if goals is not None:
         header = ["episode", "goal_set", "goal_cell_x", "goal_cell_y", "start_cell_x", "start_cell_y"] + header[1:]
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)

@@ -15,7 +15,9 @@ import argparse
 import statistics
 import subprocess
 
-from eval_multiseed import ROOT, MAZES, DIFFUSER_EPOCHS, env_name, diffuser_step, read_csv, mean_std
+from eval_multiseed import (ROOT, MAZES, DIFFUSER_EPOCHS, DIFFUSER_LOGBASE, TRAJECTORY_HEADER, env_name, diffuser_step,
+                            parse_per_maze, read_csv, mean_std, trajectory_stats, format_trajectory,
+                            compare_with_committed)
 from random_goal_env import GOAL_SETS, SPLIT_PATH, load_split
 
 SCRIPT = os.path.join(ROOT, "script")
@@ -37,9 +39,9 @@ def csv_path(out_root, method, maze, goal_set, seed, step=None):
                         "eval_{}_{}_seed{}.csv".format(PPO_WEIGHTS[method], goal_set, seed))
 
 
-def run_one(method, maze, goal_set, seed, episodes, epoch, out):
+def run_one(method, maze, goal_set, seed, episodes, epoch, out, logbase=DIFFUSER_LOGBASE):
     if method == "diffuser":
-        cmd = [sys.executable, os.path.join(SCRIPT, "test_diffuser.py"), "--epoch", epoch]
+        cmd = [sys.executable, os.path.join(SCRIPT, "test_diffuser.py"), "--epoch", epoch, "--logbase", logbase]
     else:
         cmd = [sys.executable, os.path.join(SCRIPT, "test.py"), "--no_render"]
         if method == "ppo_goals":
@@ -65,7 +67,7 @@ def seed_stats(rows):
 def summarize(results, summary_path):
     # results: {(method, maze, goal_set): [(seed, rows), ...]}
     header = ["method", "env", "goal_set", "goal_cells", "seeds", "episodes_per_seed",
-              "success_mean", "success_std", "reached_mean", "reached_std", "score_mean", "score_std"]
+              "success_mean", "success_std", "reached_mean", "reached_std", "score_mean", "score_std"] + TRAJECTORY_HEADER
     lines = []
     for (method, maze, goal_set), runs in results.items():
         stats = [seed_stats(rows) for _, rows in runs]
@@ -75,7 +77,7 @@ def summarize(results, summary_path):
         cells = {(row["goal_cell_x"], row["goal_cell_y"]) for _, rows in runs for row in rows}
         lines.append([method, env_name(maze), goal_set, len(cells), " ".join(str(seed) for seed, _ in runs),
                       " ".join(sorted({str(len(rows)) for _, rows in runs})),
-                      success[0], success[1], reached[0], reached[1], score[0], score[1]])
+                      success[0], success[1], reached[0], reached[1], score[0], score[1]] + trajectory_stats(runs))
 
     os.makedirs(os.path.dirname(os.path.abspath(summary_path)), exist_ok=True)
     with open(summary_path, "w", newline="") as f:
@@ -84,15 +86,17 @@ def summarize(results, summary_path):
         writer.writerows(lines)
 
     print("============================================================================================")
-    print("mean ± std across seeds; goal set test = held-out goals; goals = distinct goal cells drawn")
-    print("{:<10} {:<18} {:<6} {:>5} {:>5} {:>8} {:>16} {:>16} {:>18}".format(
-        "method", "env", "goals", "cells", "seeds", "episodes", "success (%)", "reached (%)", "normalized score"))
+    print("mean ± std across seeds; goal set test = held-out goals; goals = distinct goal cells drawn; "
+          "trajectory = steps | distance from the start to the goal, successful episodes only")
+    print("{:<10} {:<18} {:<6} {:>5} {:>5} {:>8} {:>16} {:>16} {:>18}   {}".format(
+        "method", "env", "goals", "cells", "seeds", "episodes", "success (%)", "reached (%)", "normalized score",
+        "trajectory"))
     for line in lines:
-        print("{:<10} {:<18} {:<6} {:>5} {:>5} {:>8} {:>16} {:>16} {:>18}".format(
+        print("{:<10} {:<18} {:<6} {:>5} {:>5} {:>8} {:>16} {:>16} {:>18}   {}".format(
             line[0], line[1], line[2], line[3], len(line[4].split()), line[5],
             "{:.1f} ± {:.1f}".format(100 * line[6], 100 * line[7]),
             "{:.1f} ± {:.1f}".format(100 * line[8], 100 * line[9]),
-            "{:.1f} ± {:.1f}".format(line[10], line[11])))
+            "{:.1f} ± {:.1f}".format(line[10], line[11]), format_trajectory(line[12:], 1)))
     print("summary saved in : " + summary_path)
     print("============================================================================================")
 
@@ -109,6 +113,9 @@ def main():
     parser.add_argument("--diffuser-epoch", nargs="+", default=[], metavar="MAZE=N",
                         help="Diffuser checkpoint label per maze, the N of state_N.pt (default: {})".format(
                             " ".join("{}={}".format(m, e) for m, e in DIFFUSER_EPOCHS.items())))
+    parser.add_argument("--diffuser-logbase", nargs="+", default=[], metavar="MAZE=FOLDER",
+                        help="Diffuser checkpoint folder per maze, laid out as FOLDER/<env>/diffusion/H*_T*/, e.g. "
+                             "medium=cluster_runs/medium_steps2000000_seed1 (default: Diffuser_preTrained)")
     parser.add_argument("--out-root", default=ROOT,
                         help="folder that receives Diffuser_logs/<env>/generalization/ and "
                              "PPO_logs/<env>/generalization/ (default: the repo)")
@@ -116,17 +123,15 @@ def main():
                         help="summary csv (default: <out-root>/Diffuser_logs/generalization_summary.csv)")
     args = parser.parse_args()
 
-    epochs = dict(DIFFUSER_EPOCHS)
-    for item in args.diffuser_epoch:
-        maze, _, epoch = item.partition("=")
-        if maze not in MAZES or not epoch:
-            parser.error("--diffuser-epoch expects MAZE=N with MAZE in {}, got {}".format("/".join(MAZES), item))
-        epochs[maze] = epoch
+    epochs = parse_per_maze(parser, args.diffuser_epoch, "--diffuser-epoch", DIFFUSER_EPOCHS)
+    logbases = parse_per_maze(parser, args.diffuser_logbase, "--diffuser-logbase",
+                              {maze: DIFFUSER_LOGBASE for maze in MAZES}, os.path.abspath)
 
     split = load_split()
     print("goal split : {} (version {}, seed {})".format(SPLIT_PATH, split["version"], split["seed"]))
 
     results = {}
+    csvs = []
     for method in args.methods:
         for maze in args.mazes:
             if method != "diffuser" and not os.path.exists(ppo_weights_path(method, maze)):
@@ -134,7 +139,7 @@ def main():
                     method, env_name(maze), ppo_weights_path(method, maze),
                     " --random_goals" if method == "ppo_goals" else ""))
                 continue
-            step = diffuser_step(maze, epochs[maze]) if method == "diffuser" else None
+            step = diffuser_step(maze, epochs[maze], logbases[maze]) if method == "diffuser" else None
             for goal_set in args.goal_sets:
                 runs = []
                 for seed in args.seeds:
@@ -143,7 +148,8 @@ def main():
                         print("skipping {} {} {} seed {} : {} exists".format(method, env_name(maze), goal_set, seed, out))
                     else:
                         os.makedirs(os.path.dirname(out), exist_ok=True)
-                        run_one(method, maze, goal_set, seed, args.episodes, epochs[maze], out)
+                        run_one(method, maze, goal_set, seed, args.episodes, epochs[maze], out, logbases[maze])
+                    csvs.append(out)
                     rows = read_csv(out)
                     if len(rows) != args.episodes:
                         sys.exit("{} has {} episodes, not {}: delete it or choose another --out-root".format(
@@ -154,6 +160,7 @@ def main():
     if not results:
         sys.exit("nothing evaluated")
     summarize(results, args.summary or os.path.join(args.out_root, "Diffuser_logs", "generalization_summary.csv"))
+    compare_with_committed(csvs, args.out_root)
 
 
 if __name__ == '__main__':

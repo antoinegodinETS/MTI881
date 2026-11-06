@@ -13,6 +13,7 @@ import d4rl  # registers the maze2d-* environments
 from ppo import PPO
 from train import flatten_obs, top_down_camera, ROOT
 from random_goal_env import make_env, GOAL_SETS
+import trajectory
 
 
 #################################### Testing ###################################
@@ -90,6 +91,7 @@ def test(env_name="maze2d-umaze-v1", total_test_episodes=10, render=True, seed=N
         obs = env.reset()
         state = flatten_obs(obs, env)
         start = obs[:2].copy()
+        path = trajectory.TrajectoryLength(start)
 
         for t in range(1, max_ep_len+1):
             action = ppo_agent.select_greedy_action(state)
@@ -98,6 +100,7 @@ def test(env_name="maze2d-umaze-v1", total_test_episodes=10, render=True, seed=N
             state = flatten_obs(obs, env)
             ep_reward += reward
             ep_reached = ep_reached or reward > 0
+            path.step(t, obs, reward)
 
             if render:
                 env.render()
@@ -120,9 +123,9 @@ def test(env_name="maze2d-umaze-v1", total_test_episodes=10, render=True, seed=N
         test_successes += int(ep_success)
         test_reached += int(ep_reached)
         test_running_score += ep_score
-        print('Episode: {} \t Reward: {} \t Score: {} \t Success (at goal at end): {} \t Reached goal: {}'.format(
-            ep, round(ep_reward, 2), round(ep_score, 1), ep_success, ep_reached))
-        row = [ep, start[0], start[1], ep_reward, ep_score, int(ep_success), int(ep_reached)]
+        print('Episode: {} \t Reward: {} \t Score: {} \t Success (at goal at end): {} \t Reached goal: {} \t Steps to goal: {}'.format(
+            ep, round(ep_reward, 2), round(ep_score, 1), ep_success, ep_reached, path.steps_to_goal))
+        row = [ep, start[0], start[1], ep_reward, ep_score, int(ep_success), int(ep_reached)] + path.columns()
         if goals is not None:
             row = [ep, goals, *env.goal_cell, *env.start_cell] + row[1:]
         rows.append(row)
@@ -138,7 +141,7 @@ def test(env_name="maze2d-umaze-v1", total_test_episodes=10, render=True, seed=N
                 "_goals" if goal_weights else "", random_seed, run_num_pretrained, goals, seed))
     if out is not None:
         # same columns as the csv of test_diffuser.py, without plan_seconds
-        header = ["episode", "start_x", "start_y", "reward", "score", "success", "reached"]
+        header = ["episode", "start_x", "start_y", "reward", "score", "success", "reached"] + trajectory.COLUMNS
         if goals is not None:
             header = ["episode", "goal_set", "goal_cell_x", "goal_cell_y", "start_cell_x", "start_cell_y"] + header[1:]
         os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
