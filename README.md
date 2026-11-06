@@ -176,6 +176,10 @@ python script/eval_multiseed.py 2>&1 | tee Diffuser_logs/multiseed_eval.log
 - Options: `--methods diffuser ppo`, `--mazes umaze medium large`, `--seeds 1 2 3 4 5`, `--episodes 100`,
   `--diffuser-epoch umaze=1980000 medium=480000 large=480000` (label `N` of `state_N.pt`, by default the versioned
   weights), `--out-root` (output folder, by default the repository), `--summary`.
+- The 2 M-step medium and large Diffuser checkpoints (trained on Rorqual) are not versioned. The 2 M-step results
+  (`Diffuser_logs/multiseed_summary_2M.csv`) were produced by copying each run's `state_1980000.pt` into
+  `Diffuser_preTrained/<env>/diffusion/H*_T*/` (see the [cluster README](cluster/README.md#8-back-to-the-pc)), then
+  `python script/eval_multiseed.py --diffuser-epoch medium=1980000 large=1980000 --summary Diffuser_logs/multiseed_summary_2M.csv`.
 - Uses CUDA if available, otherwise the CPU. An evaluation already done (its CSV exists) is skipped: running the
   same command again resumes after an interruption. A CSV with another number of episodes stops the script.
 - Outputs:
@@ -222,8 +226,9 @@ python script/eval_generalization.py 2>&1 | tee Diffuser_logs/generalization_eva
   `PPO_preTrained/<env>/PPO_<env>_goals_1_0.pth`, logs `PPO_logs/<env>/random_goals/PPO_<env>_goals_log_<n>.csv`
   (same columns, success per interval). Running it again overwrites these weights.
 - Diffuser is not retrained: `test_diffuser.py --goals train|test` conditions each plan on the episode's goal (last
-  state of the plan), with the versioned checkpoints. `test.py --goals train|test [--goal_weights]` does the same for
-  PPO, with the fixed-goal or the goal-conditioned weights.
+  state of the plan). `test.py --goals train|test [--goal_weights]` does the same for PPO, with the fixed-goal or
+  the goal-conditioned weights. The reported results use the 2 M-step Diffuser checkpoints on all three mazes: copy
+  them in as for `eval_multiseed.py` above and pass `--diffuser-epoch medium=1980000 large=1980000`.
 - `eval_generalization.py` methods: `diffuser`, `ppo` (fixed-goal weights: the baseline never trained for other
   goals) and `ppo_goals` (goal-conditioned weights, skipped with a message until they exist). Options as in
   `eval_multiseed.py`, plus `--goal-sets train test`. A given seed gives the same goals and starts to every method.
