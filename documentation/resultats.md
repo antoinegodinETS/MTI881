@@ -16,8 +16,7 @@ Conventions used throughout:
   the label of the `state_<N>.pt` file (see [Known limits](#known-limits)).
 - **Evaluation seed**: it fixes the start positions (and the goals, with moving goals). Diffuser
   (`test_diffuser.py --seed N`) and PPO (`test.py --seed N`) get the same starts for a given maze and seed. Every
-  evaluation covers 100 episodes, except the 20-episode smoke test. The
-  main results use seeds 1 to 5; the detailed tables and the figures below use seed 1 only.
+  evaluation covers 100 episodes. The main results use seeds 1 to 5; the detailed tables and the figures below use seed 1 only.
 
 ## Main results (5 evaluation seeds)
 
@@ -40,8 +39,7 @@ Successes on large, seeds 1 to 5 (out of 100):
 
 | Seed | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| Diffuser 2 M | 86 | 90 | 82 | 80 | 80 |
-| Diffuser 500 k | 82 | 80 | 76 | 76 | 71 |
+| Diffuser | 86 | 90 | 82 | 80 | 80 |
 | PPO | 61 | 58 | 59 | 57 | 65 |
 
 - **Success on large**: Diffuser beats PPO on every seed, 83.6% versus 60.0% on average.
@@ -54,27 +52,6 @@ Successes on large, seeds 1 to 5 (out of 100):
 
 Files: [summary](../Diffuser_logs/multiseed_summary_2M.csv), [log](../Diffuser_logs/multiseed_eval_2M.log), per-episode
 CSVs `Diffuser_logs/<env>/eval_step1999000_seed<N>.csv` and `PPO_logs/<env>/eval_PPO_1_0_seed<N>.csv`.
-
-### Diffuser 500 k versus 2 M steps
-
-Same seeds, episodes and starts; the 500 k-step medium and large checkpoints (actual step 499,000) are the
-versioned `state_480000.pt`. umaze has only the 2 M-step model, so it is the same evaluation in both columns:
-
-| Maze | Success 500 k | Success 2 M | Score 500 k | Score 2 M |
-|---|---|---|---|---|
-| umaze | — | 99.6% ± 0.5 | — | 111.5 ± 2.2 |
-| medium | 97.6% ± 0.9 | 98.2% ± 1.3 | 128.4 ± 1.1 | 127.0 ± 1.8 |
-| large | 77.0% ± 4.2 | **83.6% ± 4.3** | 114.4 ± 8.8 | **123.4 ± 8.4** |
-
-- **large**: the longer training helps, +6.6 points of success, higher on every seed (above), and +9.0 points
-  of score.
-- **medium**: no clear change (+0.6 point of success, −1.4 of score, both within one std across seeds); it was
-  already near its ceiling at 500 k steps.
-- One training run per maze and step count: the gain on large is a single pair of runs, not an average over
-  training seeds.
-
-500 k-step files: [summary](../Diffuser_logs/multiseed_summary.csv), [log](../Diffuser_logs/multiseed_eval.log),
-`Diffuser_logs/<env>/eval_step499000_seed<N>.csv`.
 
 ## PPO
 
@@ -90,7 +67,7 @@ Provided models (`PPO_preTrained/<env>/PPO_<env>_1_0.pth`), 1 M steps each, seed
 - **umaze, medium**: the agent reaches the goal and stays there from every start cell.
 - **large**: succeeds from every start 4 cells or fewer from the goal, 46 times out of 77 between 5 and 14
   cells, and never at 15 cells or more (seed-1 table by distance in
-  [Diffuser on medium and large](#diffuser-on-medium-and-large-499000-steps)).
+  [Success by distance](#success-by-distance-seed-1)).
 - **During large training**, the mean success in the log plateaus around 60% from 200 k steps on
   (0.55, 0.60, 0.63 then 0.56 per 200 k-step block, versus 0.14 over the first 200 k;
   [log](../PPO_logs/maze2d-large-v1/PPO_maze2d-large-v1_log_0.csv)). This is the sparse-reward exploration
@@ -127,49 +104,14 @@ Paper reference: 113.9 ± 3.1.
   the goal cell, (1, 1), at 15 out of 15, and its neighbor (1, 2), at 11 out of 18, succeed.
 - **Trained**: the only failure starts from (3, 1), the farthest cell, at 13 out of 14; the agent stays at the goal there for only 40 steps on average.
 
-## Diffuser on medium and large (499,000 steps)
-
-Training runs on the same card, 500,000 steps each (a quarter of the paper's 2 M), seed 1, one checkpoint every
-20,000 steps, original parameters (medium: horizon 256, large: horizon 384; 256 diffusion steps).
-Last versioned checkpoint: `state_480000.pt`, written at actual step 499,000.
-
-| Maze | Success | D4RL normalized score (± standard error) | Goal cell | Details |
-|---|---|---|---|---|
-| `maze2d-medium-v1` | **98%** | **128.6 ± 2.4** | (6, 6) | [CSV](../Diffuser_logs/maze2d-medium-v1/eval_step499000_seed1.csv) |
-| `maze2d-large-v1` | **82%** | **123.4 ± 6.3** | (7, 9) | [CSV](../Diffuser_logs/maze2d-large-v1/eval_step499000_seed1.csv) |
-
-Seed 1 only; 5-seed results of these checkpoints in [Diffuser 500 k versus 2 M steps](#diffuser-500-k-versus-2-m-steps).
-
-Success by distance from start to goal, seed 1 (the same 100 starts for Diffuser and PPO):
-
-| Distance (cells) | Diffuser medium | PPO medium | Diffuser large | PPO large |
-|---|---|---|---|---|
-| 0–4 | 21/21 | 21/21 | 12/15 | 15/15 |
-| 5–9 | 70/70 | 70/70 | 36/39 | 22/39 |
-| 10–14 | 7/9 | 9/9 | 33/38 | 24/38 |
-| 15–19 | — | — | 1/8 | 0/8 |
-
-**Method**: the start cell is the start position from the CSV (`start_x`, `start_y`) rounded to the nearest
-integer (D4RL draws the start at the center of a free cell, within ±0.1). The distance is the length of the shortest
-path in cells, from that cell to the goal cell, passing only through adjacent free cells
-(up, down, left, right) of the D4RL maze layout (`MEDIUM_MAZE`, `LARGE_MAZE` in
-`d4rl/pointmaze/maze_model.py`). Distances are grouped in bins of 5 cells.
-
-- **medium**: the 2 failures both start from (5, 1), 10 cells from the goal.
-- **large**: success decreases with distance, and drops to 1 out of 8 at 15 cells or more (7 failures from
-  (6, 2), (7, 1) and (5, 2)). Yet 3 failures start 4 cells or fewer from the goal: (6, 8) at 2 cells, (5, 8) at
-  3 cells and (5, 9) at 4 cells. They are noted but have not been studied.
-- In both mazes, no failed episode touched the goal (`reached` = 0): the agent does not arrive,
-  rather than arriving and then leaving. The same holds for PPO's seed-1 failures on large.
-
 ## Diffuser 2,000,000 steps on medium and large (Rorqual)
 
 The medium and large runs were redone to the paper's 2,000,000 steps on the Alliance cluster Rorqual
-(`cluster/train_diffuser.sh`, [cluster README](../cluster/README.md)): seed 1, the same original parameters as the
-500 k runs (medium: horizon 256, large: horizon 384; 256 diffusion steps), one checkpoint label every 20,000 steps
-(`--saves 100`). Last checkpoint used: `state_1980000.pt`, written at actual step 1,999,000. These 2 M-step
-checkpoints are not versioned in the repository (the versioned medium and large weights stay the 500 k ones);
-how to evaluate them is in the [cluster README](../cluster/README.md#8-back-to-the-pc).
+(`cluster/train_diffuser.sh`, [cluster README](../cluster/README.md)): seed 1, original parameters
+(medium: horizon 256, large: horizon 384; 256 diffusion steps), one checkpoint label every 20,000 steps
+(`--saves 100`). Last checkpoint used: `state_1980000.pt`, written at actual step 1,999,000. These checkpoints are
+not versioned in the repository (the medium and large weights in `Diffuser_preTrained/` are from an earlier, shorter
+run that these results do not use); how to evaluate them is in the [cluster README](../cluster/README.md#8-back-to-the-pc).
 
 - **GPU**: one H100 1g.10gb MIG slice per run, the slice chosen by the benchmark (see
   [Training details](#training-details)), submitted as a chain of 24 h chunks (`--array=1-2%1 --time=24:00:00`).
@@ -182,10 +124,35 @@ how to evaluate them is in the [cluster README](../cluster/README.md#8-back-to-t
 
 Evaluation with seed 1, 100 episodes (5-seed results in [Main results](#main-results-5-evaluation-seeds)):
 
-| Maze | Success | D4RL normalized score (± standard error) | Details |
-|---|---|---|---|
-| `maze2d-medium-v1` | **99%** | **124.7 ± 2.6** | [CSV](../Diffuser_logs/maze2d-medium-v1/eval_step1999000_seed1.csv) |
-| `maze2d-large-v1` | **86%** | **127.9 ± 5.7** | [CSV](../Diffuser_logs/maze2d-large-v1/eval_step1999000_seed1.csv) |
+| Maze | Success | D4RL normalized score (± standard error) | Goal cell | Details |
+|---|---|---|---|---|
+| `maze2d-medium-v1` | **99%** | **124.7 ± 2.6** | (6, 6) | [CSV](../Diffuser_logs/maze2d-medium-v1/eval_step1999000_seed1.csv) |
+| `maze2d-large-v1` | **86%** | **127.9 ± 5.7** | (7, 9) | [CSV](../Diffuser_logs/maze2d-large-v1/eval_step1999000_seed1.csv) |
+
+### Success by distance (seed 1)
+
+Success by distance from start to goal, seed 1 (the same 100 starts for Diffuser and PPO):
+
+| Distance (cells) | Diffuser medium | PPO medium | Diffuser large | PPO large |
+|---|---|---|---|---|
+| 0–4 | 21/21 | 21/21 | 14/15 | 15/15 |
+| 5–9 | 69/70 | 70/70 | 34/39 | 22/39 |
+| 10–14 | 9/9 | 9/9 | 36/38 | 24/38 |
+| 15–19 | — | — | 2/8 | 0/8 |
+
+**Method**: the start cell is the start position from the CSV (`start_x`, `start_y`) rounded to the nearest
+integer (D4RL draws the start at the center of a free cell, within ±0.1). The distance is the length of the shortest
+path in cells, from that cell to the goal cell, passing only through adjacent free cells
+(up, down, left, right) of the D4RL maze layout (`MEDIUM_MAZE`, `LARGE_MAZE` in
+`d4rl/pointmaze/maze_model.py`). Distances are grouped in bins of 5 cells.
+
+- **medium**: the only failure starts from (6, 1), 9 cells from the goal.
+- **large**: success is lowest at 15 cells or more, 2 out of 8: the 6 failures there all start from the two farthest
+  cells, (6, 2) at 16 cells and (7, 1) at 18 cells (3 out of 3 each), while both starts from (5, 2), at 15 cells,
+  succeed. Of the other 8 failures, 7 are spread over 6 start cells between 7 and 11 cells from the goal ((1, 10)
+  twice), and one starts near the goal, from (7, 10), 1 cell away. That one is noted but has not been studied.
+- In both mazes, no failed episode touched the goal (`reached` = 0): the agent does not arrive,
+  rather than arriving and then leaving. The same holds for PPO's seed-1 failures on large.
 
 ## Comparison with PPO and the paper
 
@@ -201,12 +168,11 @@ maze, like the paper:
 Each cell gives the success rate then the normalized score; the paper reports only the score.
 
 - **With the paper**: umaze stays within the paper's standard error, medium exceeds the paper's score by 5.5
-  points, and large matches it (123.4 versus 123.0). At 500 k steps, large was 8.6 points below
-  (114.4 ± 8.8, see [Diffuser 500 k versus 2 M steps](#diffuser-500-k-versus-2-m-steps)).
-- **With PPO, on large**: Diffuser succeeds more on every seed (83.6% versus 60.0%). The seed-1 analysis by distance
-  below is at 500 k steps (82% versus 61%): Diffuser does better mostly between 5 and 14 cells from the goal, 69
-  out of 77 versus 46 out of 77. Near the goal, PPO always succeeds, whereas Diffuser fails 3 times out of 15; at
-  15 cells or more, both almost always fail.
+  points, and large matches it (123.4 versus 123.0).
+- **With PPO, on large**: Diffuser succeeds more on every seed (83.6% versus 60.0%). On seed 1 (86% versus 61%,
+  [Success by distance](#success-by-distance-seed-1)), Diffuser does better mostly between 5 and 14 cells from the
+  goal, 70 out of 77 versus 46 out of 77. Near the goal (4 cells or fewer), PPO always succeeds and Diffuser fails
+  once out of 15; at 15 cells or more, Diffuser succeeds 2 times out of 8 and PPO never.
 - **With PPO, on umaze and medium**: PPO succeeds in every episode, Diffuser almost always; PPO gets a much higher
   score.
 - Limits: one trained model per method and maze (the seeds vary only the evaluation starts).
@@ -250,27 +216,31 @@ umaze has only one path to the goal: plans that all look alike are expected ther
 experiment would be needed, on a maze with several paths (medium or large, with a start and a goal chosen
 for that): the medium and large figures below are a first look, not that experiment.
 
-The same three figures for medium and large, with the versioned checkpoints `state_480000.pt` (actual step
-499,000, seed 1). Each `plan_samples` start has two routes of the same length to the goal around a wall block:
+The same three figures for medium and large, with the 2 M-step Rorqual checkpoints `state_1980000.pt` (actual step
+1,999,000, seed 1). The start cells are fixed in the script. Each `plan_samples` start has two routes of the same
+length to the goal around a wall block:
 
-- medium: [`plan_vs_executed`](../figures/maze2d-medium-v1_plan_vs_executed_step499000_seed1.png) from
-  (1, 1), (5, 1), (1, 6) and (6, 3): all four reach the goal, with no plan state in a wall.
-  [`plan_samples`](../figures/maze2d-medium-v1_plan_samples_start5-1_step499000_seed1.png) from (5, 1), the start
-  of both evaluation failures: 6 of the 12 plans go around the central block by the top (row 3), 3 by the bottom
-  (row 6) and 3 cut diagonally through the corner of wall cell (5, 2); 8 plans touch a wall, 5 of them only at the
-  corner of (3, 1). [`denoising`](../figures/maze2d-medium-v1_denoising_start1-1_step499000_seed1.png) from (1, 1),
-  t = 256 to 0.
-- large: [`plan_vs_executed`](../figures/maze2d-large-v1_plan_vs_executed_step499000_seed1.png) from (7, 1),
-  (1, 1), (1, 8) and (5, 4): (7, 1), the farthest cell (18 cells, 3 failures in the evaluation), fails again: its
-  plan has 14 states in a wall and the executed path never reaches the goal; the other three succeed.
-  [`plan_samples`](../figures/maze2d-large-v1_plan_samples_start1-8_step499000_seed1.png) from (1, 8): 9 of the
-  12 plans take the left route (column 6), 3 the right route (column 10). 4 plans touch a wall, and 2 of them
-  go through walls (37 and 49 plan states in a wall). [`denoising`](../figures/maze2d-large-v1_denoising_start7-1_step499000_seed1.png)
-  from (7, 1), t = 256 to 0.
+- medium: [`plan_vs_executed`](../figures/maze2d-medium-v1_plan_vs_executed_step1999000_seed1.png) from
+  (1, 1), (5, 1), (1, 6) and (6, 3), with no plan state in a wall: (1, 1), (1, 6) and (6, 3) reach the goal;
+  (5, 1) fails: its plan goes around the central block by the top (row 3), but the executed path stops after
+  its first turn, next to the central block, and never reaches the goal.
+  [`plan_samples`](../figures/maze2d-medium-v1_plan_samples_start5-1_step1999000_seed1.png) from (5, 1): most
+  of the 12 plans go around the central block by the top (row 3), some by the bottom (row 6, through (6, 1)), and
+  at least one cuts diagonally from (4, 2) to (5, 3); they form 4 distinct cell sequences, and none touches a wall.
+  [`denoising`](../figures/maze2d-medium-v1_denoising_start1-1_step1999000_seed1.png) from (1, 1), t = 256 to 0.
+- large: [`plan_vs_executed`](../figures/maze2d-large-v1_plan_vs_executed_step1999000_seed1.png) from (7, 1),
+  (1, 1), (1, 8) and (5, 4): (7, 1), the farthest cell (18 cells, 3 failures of 3 in the seed-1 evaluation), fails
+  again: its plan has 48 states in a wall and the executed path never reaches the goal; the other three succeed,
+  (1, 8) with 15 plan states in a wall.
+  [`plan_samples`](../figures/maze2d-large-v1_plan_samples_start1-8_step1999000_seed1.png) from (1, 8): most of
+  the 12 plans take the left route (column 6); one takes the right route (column 10), one heads left, turns back
+  and goes down column 9, and one detours toward column 4 before rejoining the left route. They
+  form 4 distinct cell sequences; 3 plans touch a wall.
+  [`denoising`](../figures/maze2d-large-v1_denoising_start7-1_step1999000_seed1.png) from (7, 1), t = 256 to 0.
 
 So on medium and large, the 12 plans from one start do not all take the same route: the samples cover both
-routes to the goal. This is one start per maze and one seed, without a count of how often each route is
-executed successfully.
+routes to the goal, the left route of large much more often than the right one. This is one start per maze and one
+seed, without a count of how often each route is executed successfully.
 
 ## Generalization to new goals (5 evaluation seeds)
 
@@ -309,7 +279,7 @@ Goal cells per set (train / held-out): umaze 5 / 2, medium 19 / 7, large 34 / 12
   (held-out) versus 83.6% for the D4RL goal (same checkpoint, same seeds;
   [Main results](#main-results-5-evaluation-seeds)). **Hypothesis, not verified**: the D4RL goal (7, 9) is among
   the farthest cells. Measured facts that bear on it, with the shortest-path distance of the table in
-  [Diffuser on medium and large](#diffuser-on-medium-and-large-499000-steps): (7, 9) ranks 8th of the 46 open cells by mean distance to the open cells (8.9 cells versus 7.8 on
+  [Success by distance](#success-by-distance-seed-1): (7, 9) ranks 8th of the 46 open cells by mean distance to the open cells (8.9 cells versus 7.8 on
   average), and the fixed-goal episodes start 8.9 cells from the goal on average, versus 7.5 (train) and 7.6
   (held-out) with random goals. But at equal distance the fixed goal still does worse: 65/74 (0–4 cells) and
   167/202 (5–9 cells) for the D4RL goal, versus 259/266 and 410/421 for the random goals of both sets. So distance
@@ -349,53 +319,27 @@ noise included), per 500 k-step block:
 - A retrain of umaze stopped at about 1.5 M steps would give weights from the 100% plateau (optional to-do in
   [progress](progress.md)).
 
-## Generalization to new goals: earlier smoke test (20 episodes, 1 seed)
-
-**Earlier check, superseded by the 5-seed results above**: an end-to-end check of the moving-goal evaluation
-(`script/eval_generalization.py --seeds 1 --episodes 20`), 20 episodes per maze and goal set, evaluation seed 1.
-Each episode draws its goal from the train or held-out goals of `script/goal_split.json` (method in the
-[README](../README.md#generalization-to-new-goals)). Diffuser is not retrained (versioned checkpoints, conditioned
-on the episode's goal); PPO is the fixed-goal model, never trained for other goals. Goal-conditioned PPO was not
-trained yet. Both methods got the same goals and starts. Successes out of 20:
-
-| Maze | Diffuser train goals | Diffuser held-out goals | Fixed-goal PPO train goals | Fixed-goal PPO held-out goals |
-|---|---|---|---|---|
-| umaze | 20/20 | 20/20 | 5/20 | 0/20 |
-| medium | 19/20 | 20/20 | 1/20 | 0/20 |
-| large | 18/20 | 20/20 | 1/20 | 1/20 |
-
-- Diffuser succeeds in 117 of 120 episodes; all 60 held-out-goal episodes succeed.
-- Fixed-goal PPO mostly fails: its 5 umaze successes are the 5 episodes whose goal was its D4RL training goal.
-- Too few episodes and a single seed to compare the goal sets. Diffuser medium and large used the 500 k-step
-  checkpoints here, the 2 M-step ones in the 5-seed results.
-
-Files: [summary](../Diffuser_logs/generalization_smoke_20ep/generalization_summary.csv),
-[README of the run](../Diffuser_logs/generalization_smoke_20ep/README.md), per-episode CSVs under
-`Diffuser_logs/generalization_smoke_20ep/`.
-
 ## Training details
 
-The Diffuser training runs of this table ran on a 6 GB RTX 2060 (6.44 GB according to PyTorch), in WSL, with
-8 GB of RAM; the 2 M-step medium and large runs ran on Rorqual (below). Numbers taken from the logs; throughput is the median of the durations per 100 steps (`t:` column), excluding stalls
+The umaze Diffuser training run ran on a 6 GB RTX 2060 (6.44 GB according to PyTorch), in WSL, with
+8 GB of RAM; the medium and large runs ran on Rorqual (below). Numbers taken from the log; throughput is the median of the durations per 100 steps (`t:` column), excluding stalls
 and excluding the first line of each epoch.
 
 | Training run | Steps | Horizon | Median throughput | Compute excluding stalls | Peak video memory |
 |---|---|---|---|---|---|
 | umaze | 2,000,000 | 128 | 20.9 steps/s | 26.2 h | 1.02 GB |
-| medium | 500,000 | 256 | 17.0 steps/s | 7.9 h | 1.08 GB |
-| large | 500,000 | 384 | 13.2 steps/s | 10.3 h | 1.14 GB |
 
 - **Cluster benchmark** (Rorqual, H100 MIG slices, `cluster/bench_diffuser.sh`, 3000 steps per maze), steps/s
   for umaze / medium / large: 1g.10gb 34.9 / 32.6 / 29.2, 2g.20gb 39.2 / 38.7 / 36.6, 3g.40gb 38.0 / 38.3 / 37.8;
   peak video memory 0.26 / 0.35 / 0.44 GB. On the 1g.10gb slice a 2,000,000-step run takes 15.9 / 17.0 / 19.0 h.
   The 2M-step medium and large runs use that slice: medium took 17 h 18 min, large finished about 2 h later (see
   [Diffuser 2,000,000 steps on medium and large](#diffuser-2000000-steps-on-medium-and-large-rorqual)).
-- **Video memory**: peak reserved by PyTorch (last line of each GPU log). It is not a
-  constraint: less than 1.2 GB out of 6.4 GB.
+- **Video memory**: peak reserved by PyTorch (last line of the GPU log). It is not a
+  constraint: 1.02 GB out of 6.4 GB.
 - **Stalls**: 100-step intervals more than 10 times longer than the median, where the run froze and then
   resumed on its own, with no visible effect on the loss.
 - **Dataset memory**: the original code allocates `max_n_episodes × max_path_length` rows per field
-  (10,000 × 40,000 by default), which exceeds 8 GB of RAM for medium and large. The reduced values lose
+  (10,000 × 40,000 by default), which exceeds 8 GB of RAM for medium and large. The reduced values (also used by the Rorqual runs) lose
   no data, because they stay above what each dataset contains:
 
   | Maze | Longest segment | `--max_path_length` | Buffer episodes | `--max_n_episodes` |
@@ -403,13 +347,13 @@ and excluding the first line of each epoch.
   | medium | 13,024 steps | 13,056 | 1,317 | 10,000 (default) |
   | large | 30,470 steps | 30,496 | 1,062 | 1,100 |
 
-  Segments and episodes: `Segmented` and `Finalized replay buffer` lines of the logs.
-- **Planning time** (`plan_seconds` column of the CSVs, one plan per episode): on average 0.7 s on umaze,
-  3.8 s on medium and 4.5 s on large in the seed-1 evaluations; about 0.5 s, 1.9 s and 1.9 s in the seed 2 to 5
-  evaluations of `eval_multiseed.py`; about 1.9 s on medium and large with the 2 M-step checkpoints (seed 1).
+  Segments and episodes: `Segmented` and `Finalized replay buffer` lines printed when the dataset is loaded.
+- **Planning time** (`plan_seconds` column of the CSVs, one plan per episode): about 1.9 s on medium and large
+  in every seed-1 to seed-5 evaluation, and 0.7 s on umaze for seed 1, about 0.5 s for seeds 2 to 5. One large
+  seed-2 episode is excluded: its plan took 1,612 s, a stall.
 
-Logs: [umaze](../Diffuser_logs/maze2d-umaze-v1/train_gpu.log),
-[medium](../Diffuser_logs/maze2d-medium-v1/train_gpu.log), [large](../Diffuser_logs/maze2d-large-v1/train_gpu.log).
+Log: [umaze](../Diffuser_logs/maze2d-umaze-v1/train_gpu.log); the Rorqual training logs of medium and large are not in
+the repository.
 
 ## TensorBoard graphs: meaning of the tags
 
@@ -433,17 +377,14 @@ Logs: [umaze](../Diffuser_logs/maze2d-umaze-v1/train_gpu.log),
 
 - **A single training seed** (1) for each training run, of PPO as of Diffuser: the 5 evaluation seeds vary only
   the start positions (and the goals, for generalization), not the trained model.
-- **Seed-1 detail**: the tables by distance, the failure analysis and the figures use evaluation seed 1 only, and
-  the 500 k-step medium and large checkpoints.
-- **umaze has not been evaluated at 499,000 steps**: the comparison at the same number of steps as medium and large remains
-  to be done (`test_diffuser.py --epoch 480000`, on the second machine that has the intermediate checkpoints).
+- **Seed-1 detail**: the tables by distance, the failure analysis and the figures use evaluation seed 1 only.
 - **Large, 15 cells or more**: only 8 episodes in the seed-1 table, too few to quantify success at this distance.
-- **Large, 3 failures 4 cells or fewer from the goal**: noted, not studied.
+- **Large, failure 1 cell from the goal** (from (7, 10), seed 1): noted, not studied.
 - **Labels lagging behind actual steps**: `state_<N>.pt` is rewritten every 1000 steps until the next
-  label. `state_480000.pt` (medium, large, 500 k runs) therefore dates from actual step 499,000, `state_1980000.pt`
-  (all three 2 M runs) from step 1,999,000. Evaluations are always named and placed at the actual step.
-- **2 M-step medium and large checkpoints not versioned**: only the 500 k ones are in `Diffuser_preTrained/`;
-  the Rorqual training logs are not in the repository either.
+  label. `state_1980000.pt` (all three runs) therefore dates from actual step 1,999,000. Evaluations are always named and placed at the actual step.
+- **2 M-step medium and large checkpoints not versioned**: the medium and large weights in `Diffuser_preTrained/`
+  are from an earlier, shorter run that these results do not use; the Rorqual training logs are not in the
+  repository either.
 - **PPO sweep** not saved to files (see [PPO](#ppo)).
 - **Goal-conditioned PPO on umaze**: the evaluated weights are the final ones of a run whose training success
   collapsed after 2.2 M steps (see [Goal-conditioned PPO training](#goal-conditioned-ppo-training)).

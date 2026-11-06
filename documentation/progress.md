@@ -7,24 +7,23 @@ Where the project stands, as of November 6, 2026. Details and numbers: [results]
 - **PPO baseline**: trained 1 M steps on umaze, medium and large. Parameters chosen by a sweep on umaze
   (5 seeds × 300 k steps).
 - **Diffuser**: original code reused in `third_party/diffuser/`, runs on CPU and GPU.
-- **Diffuser training** on an RTX 2060: umaze 2 M steps, medium and large 500 k steps each.
+- **Diffuser training** on an RTX 2060: umaze 2 M steps.
 - **Diffuser 2,000,000 steps on medium and large** on Rorqual, one H100 1g.10gb slice per run: medium in
   17 h 18 min, large about 2 h later. The first submission failed after 4 s per chunk (virtualenv built before the
   setup marker existed); rerunning `cluster/setup.sh` fixed it.
 - **5-seed evaluation** of Diffuser and PPO (`script/eval_multiseed.py`, run on the RTX 2060 PC): seeds 1 to 5,
-  100 episodes each, same start positions for both methods, Diffuser 500 k and 2 M steps on medium and large.
+  100 episodes each, same start positions for both methods, Diffuser at 2 M steps on all three mazes.
   Success = at the goal at the last step, mean ± std across seeds:
 
-  | Maze | Diffuser 500 k | Diffuser 2 M | PPO |
-  |---|---|---|---|
-  | umaze | — | 99.6% ± 0.5 | 100.0% ± 0.0 |
-  | medium | 97.6% ± 0.9 | 98.2% ± 1.3 | 100.0% ± 0.0 |
-  | large | 77.0% ± 4.2 | **83.6% ± 4.3** | 60.0% ± 3.2 |
+  | Maze | Diffuser 2 M | PPO |
+  |---|---|---|
+  | umaze | 99.6% ± 0.5 | 100.0% ± 0.0 |
+  | medium | 98.2% ± 1.3 | 100.0% ± 0.0 |
+  | large | **83.6% ± 4.3** | 60.0% ± 3.2 |
 
-  2 M steps helped Diffuser only on large; PPO matches or beats it on umaze and medium, Diffuser wins on large on
-  every seed. PPO has the higher normalized score on all three mazes. One trained model per method and maze.
+  PPO matches or beats Diffuser on umaze and medium, Diffuser wins on large on every seed. PPO has the higher normalized score on all three mazes. One trained model per method and maze.
 
-- **Plan figures** for all three mazes (`figures/`). On medium and large, the 12 plans from one start
+- **Plan figures** for all three mazes (`figures/`), with the 2 M-step checkpoints. On medium and large, the 12 plans from one start
   cover both routes to the goal: a first sign of multimodality.
 - **TensorBoard graphs** built from the saved logs.
 - **Results document** in English ([resultats.md](resultats.md)).
@@ -33,8 +32,6 @@ Where the project stands, as of November 6, 2026. Details and numbers: [results]
   held out). Goal-conditioned PPO training (`train.py --random_goals`, 5 M steps by default, saved apart from
   the fixed-goal model) and `script/eval_generalization.py` (Diffuser, fixed-goal PPO, goal-conditioned PPO;
   train vs held-out goals) are implemented. Commands in the README.
-- **Moving-goal smoke test** (20 episodes, seed 1, `Diffuser_logs/generalization_smoke_20ep/`): Diffuser 18 to
-  20/20 on train and held-out goals, fixed-goal PPO 0 to 5/20. Superseded by the 5-seed evaluation.
 - **Goal-conditioned PPO training**: 5 M steps per maze, seed 1, on the RTX PC (about 9 h each, run in parallel).
   On umaze the training success was 100% from 0.5 M to 2.2 M steps, then fell to about 50%; only the final
   weights are saved, so the evaluated umaze model is the collapsed one.

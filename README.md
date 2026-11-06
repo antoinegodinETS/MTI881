@@ -149,12 +149,23 @@ python script/test_diffuser.py --env maze2d-large-v1 --episodes 100
 
 ```bash
 python script/plot_diffuser_plans.py [--seed 1] [--out figures]   # umaze, ~20 s on CPU, with the last checkpoint
-python script/plot_diffuser_plans.py --env maze2d-medium-v1      # ~1 min 15 s on CPU
-python script/plot_diffuser_plans.py --env maze2d-large-v1       # ~2 min on CPU
+python script/plot_diffuser_plans.py --env maze2d-medium-v1      # ~1 min 15 s on CPU, versioned weights
+python script/plot_diffuser_plans.py --env maze2d-large-v1       # ~2 min on CPU, versioned weights
+```
+
+The versioned medium and large figures use the 2 M-step Rorqual checkpoints, which are not versioned: with each
+run's configs and `state_1980000.pt` copied to `cluster_runs/<maze>_steps2000000_seed1/maze2d-<maze>-v1/diffusion/H*_T*/`
+(gitignored), on CPU:
+
+```bash
+CUDA_VISIBLE_DEVICES= python script/plot_diffuser_plans.py --env maze2d-medium-v1 \
+    --logbase cluster_runs/medium_steps2000000_seed1 --epoch 1980000 --seed 1
+CUDA_VISIBLE_DEVICES= python script/plot_diffuser_plans.py --env maze2d-large-v1 \
+    --logbase cluster_runs/large_steps2000000_seed1 --epoch 1980000 --seed 1
 ```
 
 Writes PNGs on the maze map, with the actual step and the seed in the title and the file name (and the maze
-name for medium and large); three per maze are versioned in `figures/`:
+name for medium and large); three per maze are versioned in `figures/`, all at actual step 1,999,000:
 
 - `plan_vs_executed_*`: plan and path actually executed from four cells, including the farthest from the goal;
 - `plan_samples_start*`: 12 plans sampled with the same start and the same goal, without selection; the title
