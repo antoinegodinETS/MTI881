@@ -1,0 +1,2162 @@
+skipping diffuser maze2d-umaze-v1 seed 1 : /home/godin/MTI881/Diffuser_logs/maze2d-umaze-v1/eval_step1999000_seed1.csv exists
+skipping diffuser maze2d-umaze-v1 seed 2 : /home/godin/MTI881/Diffuser_logs/maze2d-umaze-v1/eval_step1999000_seed2.csv exists
+skipping diffuser maze2d-umaze-v1 seed 3 : /home/godin/MTI881/Diffuser_logs/maze2d-umaze-v1/eval_step1999000_seed3.csv exists
+skipping diffuser maze2d-umaze-v1 seed 4 : /home/godin/MTI881/Diffuser_logs/maze2d-umaze-v1/eval_step1999000_seed4.csv exists
+skipping diffuser maze2d-umaze-v1 seed 5 : /home/godin/MTI881/Diffuser_logs/maze2d-umaze-v1/eval_step1999000_seed5.csv exists
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test_diffuser.py --epoch 1980000 --env maze2d-medium-v1 --episodes 100 --seed 1 --out /home/godin/MTI881/Diffuser_logs/maze2d-medium-v1/eval_step1999000_seed1.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+/home/godin/MTI881/third_party/diffuser/diffuser/datasets/buffer.py:12: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  'path_lengths': np.zeros(max_n_episodes, dtype=np.int),
+[ utils/colab ] Warning: not importing colab dependencies
+============================================================================================
+loading diffusion model from : /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/dataset_config.pkl
+
+[utils/config ] Config: <class 'diffuser.datasets.sequence.GoalDataset'>
+    env: maze2d-medium-v1
+    horizon: 256
+    max_path_length: 13056
+    normalizer: LimitsNormalizer
+    preprocess_fns: ['maze2d_set_terminals']
+    use_padding: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/render_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.rendering.Maze2dRenderer'>
+    env: maze2d-medium-v1
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/model_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.temporal.TemporalUnet'>
+    cond_dim: 4
+    dim_mults: (1, 4, 8)
+    horizon: 256
+    transition_dim: 6
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/diffusion_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.diffusion.GaussianDiffusion'>
+    action_dim: 2
+    action_weight: 1
+    clip_denoised: True
+    horizon: 256
+    loss_discount: 1
+    loss_type: l2
+    loss_weights: None
+    n_timesteps: 256
+    observation_dim: 4
+    predict_epsilon: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/trainer_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.training.Trainer'>
+    bucket: None
+    ema_decay: 0.995
+    gradient_accumulate_every: 2
+    label_freq: 20000
+    n_reference: 50
+    n_samples: 10
+    results_folder: /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256
+    sample_freq: 0
+    save_freq: 1000
+    save_parallel: False
+    train_batch_size: 32
+    train_lr: 0.0002
+
+load datafile:   0%|          | 0/8 [00:00<?, ?it/s]load datafile:  12%|█▎        | 1/8 [00:00<00:00,  8.72it/s]load datafile:  38%|███▊      | 3/8 [00:00<00:00, 12.18it/s]load datafile:  62%|██████▎   | 5/8 [00:00<00:00,  5.96it/s]load datafile: 100%|██████████| 8/8 [00:00<00:00,  9.62it/s]
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+[ utils/preprocessing ] Segmented maze2d-medium-v1 | 1316 paths | min length: 70 | max length: 13024
+[ datasets/buffer ] Finalized replay buffer | 1317 episodes
+[ datasets/buffer ] Fields:
+    actions: (1317, 13056, 2)
+    infos/goal: (1317, 13056, 2)
+    infos/qpos: (1317, 13056, 2)
+    infos/qvel: (1317, 13056, 2)
+    observations: (1317, 13056, 4)
+    rewards: (1317, 13056, 1)
+    terminals: (1317, 13056, 1)
+    timeouts: (1317, 13056, 1)
+    next_observations: (1317, 13056, 4)
+    normed_observations: (1317, 13056, 4)
+    normed_actions: (1317, 13056, 2)
+[ models/temporal ] Channel dimensions: [(6, 32), (32, 128), (128, 256)]
+[(6, 32), (32, 128), (128, 256)]
+
+[ utils/serialization ] Loading model epoch: 1980000
+
+checkpoint : state_1980000.pt, saved at training step 1999000
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 2 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 3 	 Reward: 167.0 	 Score: 58.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 4 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 5 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 6 	 Reward: 373.0 	 Score: 136.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 7 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 8 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 9 	 Reward: 355.0 	 Score: 129.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 10 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 11 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 12 	 Reward: 371.0 	 Score: 135.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 13 	 Reward: 348.0 	 Score: 126.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 14 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 15 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 16 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 17 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 18 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 19 	 Reward: 357.0 	 Score: 130.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 20 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 21 	 Reward: 211.0 	 Score: 74.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 22 	 Reward: 172.0 	 Score: 60.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 23 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 24 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 25 	 Reward: 391.0 	 Score: 143.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 26 	 Reward: 353.0 	 Score: 128.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 27 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 28 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 29 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 30 	 Reward: 363.0 	 Score: 132.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 31 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 32 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 33 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 34 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 35 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 36 	 Reward: 173.0 	 Score: 60.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 37 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 38 	 Reward: 193.0 	 Score: 68.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 39 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 40 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 41 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 42 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 43 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 44 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 45 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 46 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 47 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 48 	 Reward: 371.0 	 Score: 135.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 49 	 Reward: 191.0 	 Score: 67.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 50 	 Reward: 351.0 	 Score: 127.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 51 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 52 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 53 	 Reward: 395.0 	 Score: 144.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 54 	 Reward: 371.0 	 Score: 135.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 55 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 56 	 Reward: 172.0 	 Score: 60.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 57 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 58 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 59 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 60 	 Reward: 391.0 	 Score: 143.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 61 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 62 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 63 	 Reward: 363.0 	 Score: 132.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 64 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 65 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 66 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 67 	 Reward: 362.0 	 Score: 132.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 68 	 Reward: 376.0 	 Score: 137.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 69 	 Reward: 246.0 	 Score: 88.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 70 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 71 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 72 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 73 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 74 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 75 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 76 	 Reward: 349.0 	 Score: 127.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 77 	 Reward: 351.0 	 Score: 127.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 78 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 79 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 80 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 81 	 Reward: 179.0 	 Score: 62.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 82 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 83 	 Reward: 194.0 	 Score: 68.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 84 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 85 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 86 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 87 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 88 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 89 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 90 	 Reward: 388.0 	 Score: 141.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 91 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 92 	 Reward: 253.0 	 Score: 90.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 93 	 Reward: 390.0 	 Score: 142.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 94 	 Reward: 349.0 	 Score: 127.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 95 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 96 	 Reward: 167.0 	 Score: 58.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 97 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 98 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 99 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 100 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+============================================================================================
+episodes : 100 (training step 1999000, seed 1)
+average test reward : 342.7
+average normalized score : 124.7
+success rate (at goal at end) : 0.99
+reached goal rate : 0.99
+results saved in : /home/godin/MTI881/Diffuser_logs/maze2d-medium-v1/eval_step1999000_seed1.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test_diffuser.py --epoch 1980000 --env maze2d-medium-v1 --episodes 100 --seed 2 --out /home/godin/MTI881/Diffuser_logs/maze2d-medium-v1/eval_step1999000_seed2.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+/home/godin/MTI881/third_party/diffuser/diffuser/datasets/buffer.py:12: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  'path_lengths': np.zeros(max_n_episodes, dtype=np.int),
+[ utils/colab ] Warning: not importing colab dependencies
+============================================================================================
+loading diffusion model from : /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/dataset_config.pkl
+
+[utils/config ] Config: <class 'diffuser.datasets.sequence.GoalDataset'>
+    env: maze2d-medium-v1
+    horizon: 256
+    max_path_length: 13056
+    normalizer: LimitsNormalizer
+    preprocess_fns: ['maze2d_set_terminals']
+    use_padding: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/render_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.rendering.Maze2dRenderer'>
+    env: maze2d-medium-v1
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/model_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.temporal.TemporalUnet'>
+    cond_dim: 4
+    dim_mults: (1, 4, 8)
+    horizon: 256
+    transition_dim: 6
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/diffusion_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.diffusion.GaussianDiffusion'>
+    action_dim: 2
+    action_weight: 1
+    clip_denoised: True
+    horizon: 256
+    loss_discount: 1
+    loss_type: l2
+    loss_weights: None
+    n_timesteps: 256
+    observation_dim: 4
+    predict_epsilon: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/trainer_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.training.Trainer'>
+    bucket: None
+    ema_decay: 0.995
+    gradient_accumulate_every: 2
+    label_freq: 20000
+    n_reference: 50
+    n_samples: 10
+    results_folder: /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256
+    sample_freq: 0
+    save_freq: 1000
+    save_parallel: False
+    train_batch_size: 32
+    train_lr: 0.0002
+
+load datafile:   0%|          | 0/8 [00:00<?, ?it/s]load datafile:  25%|██▌       | 2/8 [00:00<00:00, 16.39it/s]load datafile:  50%|█████     | 4/8 [00:00<00:00, 13.47it/s]load datafile:  75%|███████▌  | 6/8 [00:00<00:00, 12.78it/s]load datafile: 100%|██████████| 8/8 [00:00<00:00, 17.31it/s]
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+[ utils/preprocessing ] Segmented maze2d-medium-v1 | 1316 paths | min length: 70 | max length: 13024
+[ datasets/buffer ] Finalized replay buffer | 1317 episodes
+[ datasets/buffer ] Fields:
+    actions: (1317, 13056, 2)
+    infos/goal: (1317, 13056, 2)
+    infos/qpos: (1317, 13056, 2)
+    infos/qvel: (1317, 13056, 2)
+    observations: (1317, 13056, 4)
+    rewards: (1317, 13056, 1)
+    terminals: (1317, 13056, 1)
+    timeouts: (1317, 13056, 1)
+    next_observations: (1317, 13056, 4)
+    normed_observations: (1317, 13056, 4)
+    normed_actions: (1317, 13056, 2)
+[ models/temporal ] Channel dimensions: [(6, 32), (32, 128), (128, 256)]
+[(6, 32), (32, 128), (128, 256)]
+
+[ utils/serialization ] Loading model epoch: 1980000
+
+checkpoint : state_1980000.pt, saved at training step 1999000
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 2 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 3 	 Reward: 186.0 	 Score: 65.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 4 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 5 	 Reward: 357.0 	 Score: 130.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 6 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 7 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 8 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 9 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 10 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 11 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 12 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 13 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 14 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 15 	 Reward: 172.0 	 Score: 60.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 16 	 Reward: 362.0 	 Score: 132.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 17 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 18 	 Reward: 362.0 	 Score: 132.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 19 	 Reward: 393.0 	 Score: 143.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 20 	 Reward: 373.0 	 Score: 136.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 21 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 22 	 Reward: 373.0 	 Score: 136.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 23 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 24 	 Reward: 389.0 	 Score: 142.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 25 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 26 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 27 	 Reward: 392.0 	 Score: 143.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 28 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 29 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 30 	 Reward: 349.0 	 Score: 127.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 31 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 32 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 33 	 Reward: 363.0 	 Score: 132.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 34 	 Reward: 358.0 	 Score: 130.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 35 	 Reward: 348.0 	 Score: 126.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 36 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 37 	 Reward: 389.0 	 Score: 142.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 38 	 Reward: 353.0 	 Score: 128.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 39 	 Reward: 396.0 	 Score: 144.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 40 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 41 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 42 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 43 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 44 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 45 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 46 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 47 	 Reward: 390.0 	 Score: 142.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 48 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 49 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 50 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 51 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 52 	 Reward: 176.0 	 Score: 61.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 53 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 54 	 Reward: 206.0 	 Score: 73.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 55 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 56 	 Reward: 362.0 	 Score: 132.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 57 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 58 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 59 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 60 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 61 	 Reward: 197.0 	 Score: 69.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 62 	 Reward: 162.0 	 Score: 56.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 63 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 64 	 Reward: 391.0 	 Score: 143.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 65 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 66 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 67 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 68 	 Reward: 172.0 	 Score: 60.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 69 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 70 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 71 	 Reward: 357.0 	 Score: 130.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 72 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 73 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 74 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 75 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 76 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 77 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 78 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 79 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 80 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 81 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 82 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 83 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 84 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 85 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 86 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 87 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 88 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 89 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 90 	 Reward: 349.0 	 Score: 127.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 91 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 92 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 93 	 Reward: 355.0 	 Score: 129.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 94 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 95 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 96 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 97 	 Reward: 183.0 	 Score: 64.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 98 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 99 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 100 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+============================================================================================
+episodes : 100 (training step 1999000, seed 2)
+average test reward : 352.73
+average normalized score : 128.5
+success rate (at goal at end) : 1.0
+reached goal rate : 1.0
+results saved in : /home/godin/MTI881/Diffuser_logs/maze2d-medium-v1/eval_step1999000_seed2.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test_diffuser.py --epoch 1980000 --env maze2d-medium-v1 --episodes 100 --seed 3 --out /home/godin/MTI881/Diffuser_logs/maze2d-medium-v1/eval_step1999000_seed3.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+/home/godin/MTI881/third_party/diffuser/diffuser/datasets/buffer.py:12: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  'path_lengths': np.zeros(max_n_episodes, dtype=np.int),
+[ utils/colab ] Warning: not importing colab dependencies
+============================================================================================
+loading diffusion model from : /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/dataset_config.pkl
+
+[utils/config ] Config: <class 'diffuser.datasets.sequence.GoalDataset'>
+    env: maze2d-medium-v1
+    horizon: 256
+    max_path_length: 13056
+    normalizer: LimitsNormalizer
+    preprocess_fns: ['maze2d_set_terminals']
+    use_padding: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/render_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.rendering.Maze2dRenderer'>
+    env: maze2d-medium-v1
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/model_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.temporal.TemporalUnet'>
+    cond_dim: 4
+    dim_mults: (1, 4, 8)
+    horizon: 256
+    transition_dim: 6
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/diffusion_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.diffusion.GaussianDiffusion'>
+    action_dim: 2
+    action_weight: 1
+    clip_denoised: True
+    horizon: 256
+    loss_discount: 1
+    loss_type: l2
+    loss_weights: None
+    n_timesteps: 256
+    observation_dim: 4
+    predict_epsilon: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/trainer_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.training.Trainer'>
+    bucket: None
+    ema_decay: 0.995
+    gradient_accumulate_every: 2
+    label_freq: 20000
+    n_reference: 50
+    n_samples: 10
+    results_folder: /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256
+    sample_freq: 0
+    save_freq: 1000
+    save_parallel: False
+    train_batch_size: 32
+    train_lr: 0.0002
+
+load datafile:   0%|          | 0/8 [00:00<?, ?it/s]load datafile:  25%|██▌       | 2/8 [00:00<00:00, 16.79it/s]load datafile:  50%|█████     | 4/8 [00:00<00:00, 13.63it/s]load datafile:  75%|███████▌  | 6/8 [00:00<00:00, 12.64it/s]load datafile: 100%|██████████| 8/8 [00:00<00:00, 17.22it/s]
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+[ utils/preprocessing ] Segmented maze2d-medium-v1 | 1316 paths | min length: 70 | max length: 13024
+[ datasets/buffer ] Finalized replay buffer | 1317 episodes
+[ datasets/buffer ] Fields:
+    actions: (1317, 13056, 2)
+    infos/goal: (1317, 13056, 2)
+    infos/qpos: (1317, 13056, 2)
+    infos/qvel: (1317, 13056, 2)
+    observations: (1317, 13056, 4)
+    rewards: (1317, 13056, 1)
+    terminals: (1317, 13056, 1)
+    timeouts: (1317, 13056, 1)
+    next_observations: (1317, 13056, 4)
+    normed_observations: (1317, 13056, 4)
+    normed_actions: (1317, 13056, 2)
+[ models/temporal ] Channel dimensions: [(6, 32), (32, 128), (128, 256)]
+[(6, 32), (32, 128), (128, 256)]
+
+[ utils/serialization ] Loading model epoch: 1980000
+
+checkpoint : state_1980000.pt, saved at training step 1999000
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 2 	 Reward: 178.0 	 Score: 62.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 3 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 4 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 5 	 Reward: 363.0 	 Score: 132.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 6 	 Reward: 360.0 	 Score: 131.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 7 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 8 	 Reward: 356.0 	 Score: 129.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 9 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 10 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 11 	 Reward: 363.0 	 Score: 132.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 12 	 Reward: 359.0 	 Score: 130.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 13 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 14 	 Reward: 376.0 	 Score: 137.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 15 	 Reward: 371.0 	 Score: 135.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 16 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 17 	 Reward: 371.0 	 Score: 135.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 18 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 19 	 Reward: 354.0 	 Score: 129.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 20 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 21 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 22 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 23 	 Reward: 352.0 	 Score: 128.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 24 	 Reward: 397.0 	 Score: 145.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 25 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 26 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 27 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 28 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 29 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 30 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 31 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 32 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 33 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 34 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 35 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 36 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 37 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 38 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 39 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 40 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 41 	 Reward: 349.0 	 Score: 127.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 42 	 Reward: 348.0 	 Score: 126.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 43 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 44 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 45 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 46 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 47 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 48 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 49 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 50 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 51 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 52 	 Reward: 362.0 	 Score: 132.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 53 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 54 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 55 	 Reward: 192.0 	 Score: 67.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 56 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 57 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 58 	 Reward: 242.0 	 Score: 86.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 59 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 60 	 Reward: 363.0 	 Score: 132.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 61 	 Reward: 353.0 	 Score: 128.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 62 	 Reward: 361.0 	 Score: 131.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 63 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 64 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 65 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 66 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 67 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 68 	 Reward: 363.0 	 Score: 132.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 69 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 70 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 71 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 72 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 73 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 74 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 75 	 Reward: 377.0 	 Score: 137.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 76 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 77 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 78 	 Reward: 372.0 	 Score: 135.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 79 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 80 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 81 	 Reward: 359.0 	 Score: 130.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 82 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 83 	 Reward: 363.0 	 Score: 132.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 84 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 85 	 Reward: 356.0 	 Score: 129.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 86 	 Reward: 361.0 	 Score: 131.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 87 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 88 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 89 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 90 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 91 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 92 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 93 	 Reward: 227.0 	 Score: 80.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 94 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 95 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 96 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 97 	 Reward: 353.0 	 Score: 128.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 98 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 99 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 100 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+============================================================================================
+episodes : 100 (training step 1999000, seed 3)
+average test reward : 348.92
+average normalized score : 127.1
+success rate (at goal at end) : 0.97
+reached goal rate : 0.97
+results saved in : /home/godin/MTI881/Diffuser_logs/maze2d-medium-v1/eval_step1999000_seed3.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test_diffuser.py --epoch 1980000 --env maze2d-medium-v1 --episodes 100 --seed 4 --out /home/godin/MTI881/Diffuser_logs/maze2d-medium-v1/eval_step1999000_seed4.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+/home/godin/MTI881/third_party/diffuser/diffuser/datasets/buffer.py:12: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  'path_lengths': np.zeros(max_n_episodes, dtype=np.int),
+[ utils/colab ] Warning: not importing colab dependencies
+============================================================================================
+loading diffusion model from : /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/dataset_config.pkl
+
+[utils/config ] Config: <class 'diffuser.datasets.sequence.GoalDataset'>
+    env: maze2d-medium-v1
+    horizon: 256
+    max_path_length: 13056
+    normalizer: LimitsNormalizer
+    preprocess_fns: ['maze2d_set_terminals']
+    use_padding: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/render_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.rendering.Maze2dRenderer'>
+    env: maze2d-medium-v1
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/model_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.temporal.TemporalUnet'>
+    cond_dim: 4
+    dim_mults: (1, 4, 8)
+    horizon: 256
+    transition_dim: 6
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/diffusion_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.diffusion.GaussianDiffusion'>
+    action_dim: 2
+    action_weight: 1
+    clip_denoised: True
+    horizon: 256
+    loss_discount: 1
+    loss_type: l2
+    loss_weights: None
+    n_timesteps: 256
+    observation_dim: 4
+    predict_epsilon: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/trainer_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.training.Trainer'>
+    bucket: None
+    ema_decay: 0.995
+    gradient_accumulate_every: 2
+    label_freq: 20000
+    n_reference: 50
+    n_samples: 10
+    results_folder: /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256
+    sample_freq: 0
+    save_freq: 1000
+    save_parallel: False
+    train_batch_size: 32
+    train_lr: 0.0002
+
+load datafile:   0%|          | 0/8 [00:00<?, ?it/s]load datafile:  25%|██▌       | 2/8 [00:00<00:00, 16.48it/s]load datafile:  50%|█████     | 4/8 [00:00<00:00, 13.45it/s]load datafile:  75%|███████▌  | 6/8 [00:00<00:00, 12.46it/s]load datafile: 100%|██████████| 8/8 [00:00<00:00, 16.90it/s]
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+[ utils/preprocessing ] Segmented maze2d-medium-v1 | 1316 paths | min length: 70 | max length: 13024
+[ datasets/buffer ] Finalized replay buffer | 1317 episodes
+[ datasets/buffer ] Fields:
+    actions: (1317, 13056, 2)
+    infos/goal: (1317, 13056, 2)
+    infos/qpos: (1317, 13056, 2)
+    infos/qvel: (1317, 13056, 2)
+    observations: (1317, 13056, 4)
+    rewards: (1317, 13056, 1)
+    terminals: (1317, 13056, 1)
+    timeouts: (1317, 13056, 1)
+    next_observations: (1317, 13056, 4)
+    normed_observations: (1317, 13056, 4)
+    normed_actions: (1317, 13056, 2)
+[ models/temporal ] Channel dimensions: [(6, 32), (32, 128), (128, 256)]
+[(6, 32), (32, 128), (128, 256)]
+
+[ utils/serialization ] Loading model epoch: 1980000
+
+checkpoint : state_1980000.pt, saved at training step 1999000
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 376.0 	 Score: 137.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 2 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 3 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 4 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 5 	 Reward: 354.0 	 Score: 129.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 6 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 7 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 8 	 Reward: 168.0 	 Score: 58.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 9 	 Reward: 356.0 	 Score: 129.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 10 	 Reward: 371.0 	 Score: 135.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 11 	 Reward: 393.0 	 Score: 143.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 12 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 13 	 Reward: 371.0 	 Score: 135.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 14 	 Reward: 351.0 	 Score: 127.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 15 	 Reward: 356.0 	 Score: 129.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 16 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 17 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 18 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 19 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 20 	 Reward: 371.0 	 Score: 135.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 21 	 Reward: 323.0 	 Score: 117.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 22 	 Reward: 359.0 	 Score: 130.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 23 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 24 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 25 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 26 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 27 	 Reward: 371.0 	 Score: 135.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 28 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 29 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 30 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 31 	 Reward: 389.0 	 Score: 142.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 32 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 33 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 34 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 35 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 36 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 37 	 Reward: 372.0 	 Score: 135.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 38 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 39 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 40 	 Reward: 352.0 	 Score: 128.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 41 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 42 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 43 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 44 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 45 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 46 	 Reward: 351.0 	 Score: 127.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 47 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 48 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 49 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 50 	 Reward: 163.0 	 Score: 56.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 51 	 Reward: 395.0 	 Score: 144.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 52 	 Reward: 372.0 	 Score: 135.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 53 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 54 	 Reward: 361.0 	 Score: 131.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 55 	 Reward: 394.0 	 Score: 144.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 56 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 57 	 Reward: 363.0 	 Score: 132.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 58 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 59 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 60 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 61 	 Reward: 360.0 	 Score: 131.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 62 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 63 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 64 	 Reward: 168.0 	 Score: 58.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 65 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 66 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 67 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 68 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 69 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 70 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 71 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 72 	 Reward: 372.0 	 Score: 135.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 73 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 74 	 Reward: 187.0 	 Score: 65.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 75 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 76 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 77 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 78 	 Reward: 372.0 	 Score: 135.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 79 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 80 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 81 	 Reward: 372.0 	 Score: 135.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 82 	 Reward: 371.0 	 Score: 135.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 83 	 Reward: 353.0 	 Score: 128.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 84 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 85 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 86 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 87 	 Reward: 176.0 	 Score: 61.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 88 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 89 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 90 	 Reward: 269.0 	 Score: 96.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 91 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 92 	 Reward: 350.0 	 Score: 127.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 93 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 94 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 95 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 96 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 97 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 98 	 Reward: 362.0 	 Score: 132.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 99 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 100 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+============================================================================================
+episodes : 100 (training step 1999000, seed 4)
+average test reward : 345.1
+average normalized score : 125.6
+success rate (at goal at end) : 0.97
+reached goal rate : 0.97
+results saved in : /home/godin/MTI881/Diffuser_logs/maze2d-medium-v1/eval_step1999000_seed4.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test_diffuser.py --epoch 1980000 --env maze2d-medium-v1 --episodes 100 --seed 5 --out /home/godin/MTI881/Diffuser_logs/maze2d-medium-v1/eval_step1999000_seed5.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+/home/godin/MTI881/third_party/diffuser/diffuser/datasets/buffer.py:12: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  'path_lengths': np.zeros(max_n_episodes, dtype=np.int),
+[ utils/colab ] Warning: not importing colab dependencies
+============================================================================================
+loading diffusion model from : /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/dataset_config.pkl
+
+[utils/config ] Config: <class 'diffuser.datasets.sequence.GoalDataset'>
+    env: maze2d-medium-v1
+    horizon: 256
+    max_path_length: 13056
+    normalizer: LimitsNormalizer
+    preprocess_fns: ['maze2d_set_terminals']
+    use_padding: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/render_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.rendering.Maze2dRenderer'>
+    env: maze2d-medium-v1
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/model_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.temporal.TemporalUnet'>
+    cond_dim: 4
+    dim_mults: (1, 4, 8)
+    horizon: 256
+    transition_dim: 6
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/diffusion_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.diffusion.GaussianDiffusion'>
+    action_dim: 2
+    action_weight: 1
+    clip_denoised: True
+    horizon: 256
+    loss_discount: 1
+    loss_type: l2
+    loss_weights: None
+    n_timesteps: 256
+    observation_dim: 4
+    predict_epsilon: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256/trainer_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.training.Trainer'>
+    bucket: None
+    ema_decay: 0.995
+    gradient_accumulate_every: 2
+    label_freq: 20000
+    n_reference: 50
+    n_samples: 10
+    results_folder: /home/godin/MTI881/Diffuser_preTrained/maze2d-medium-v1/diffusion/H256_T256
+    sample_freq: 0
+    save_freq: 1000
+    save_parallel: False
+    train_batch_size: 32
+    train_lr: 0.0002
+
+load datafile:   0%|          | 0/8 [00:00<?, ?it/s]load datafile:  25%|██▌       | 2/8 [00:00<00:00, 16.40it/s]load datafile:  50%|█████     | 4/8 [00:00<00:00, 13.23it/s]load datafile:  75%|███████▌  | 6/8 [00:00<00:00, 12.29it/s]load datafile: 100%|██████████| 8/8 [00:00<00:00, 16.74it/s]
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+[ utils/preprocessing ] Segmented maze2d-medium-v1 | 1316 paths | min length: 70 | max length: 13024
+[ datasets/buffer ] Finalized replay buffer | 1317 episodes
+[ datasets/buffer ] Fields:
+    actions: (1317, 13056, 2)
+    infos/goal: (1317, 13056, 2)
+    infos/qpos: (1317, 13056, 2)
+    infos/qvel: (1317, 13056, 2)
+    observations: (1317, 13056, 4)
+    rewards: (1317, 13056, 1)
+    terminals: (1317, 13056, 1)
+    timeouts: (1317, 13056, 1)
+    next_observations: (1317, 13056, 4)
+    normed_observations: (1317, 13056, 4)
+    normed_actions: (1317, 13056, 2)
+[ models/temporal ] Channel dimensions: [(6, 32), (32, 128), (128, 256)]
+[(6, 32), (32, 128), (128, 256)]
+
+[ utils/serialization ] Loading model epoch: 1980000
+
+checkpoint : state_1980000.pt, saved at training step 1999000
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 371.0 	 Score: 135.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 2 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 3 	 Reward: 390.0 	 Score: 142.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 4 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 5 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 6 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 7 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 8 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 9 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 10 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 11 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 12 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 13 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 14 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 15 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 16 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 17 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 18 	 Reward: 361.0 	 Score: 131.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 19 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 20 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 21 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 22 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 23 	 Reward: 359.0 	 Score: 130.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 24 	 Reward: 389.0 	 Score: 142.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 25 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 26 	 Reward: 359.0 	 Score: 130.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 27 	 Reward: 352.0 	 Score: 128.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 28 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 29 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 30 	 Reward: 389.0 	 Score: 142.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 31 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 32 	 Reward: 362.0 	 Score: 132.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 33 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 34 	 Reward: 372.0 	 Score: 135.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 35 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 36 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 37 	 Reward: 363.0 	 Score: 132.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 38 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 39 	 Reward: 0.0 	 Score: -5.0 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 40 	 Reward: 388.0 	 Score: 141.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 41 	 Reward: 178.0 	 Score: 62.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 42 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 43 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 44 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 45 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 46 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 47 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 48 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 49 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 50 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 51 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 52 	 Reward: 391.0 	 Score: 143.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 53 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 54 	 Reward: 356.0 	 Score: 129.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 55 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 56 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 57 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 58 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 59 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 60 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 61 	 Reward: 400.0 	 Score: 146.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 62 	 Reward: 371.0 	 Score: 135.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 63 	 Reward: 359.0 	 Score: 130.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 64 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 65 	 Reward: 371.0 	 Score: 135.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 66 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 67 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 68 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 69 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 70 	 Reward: 360.0 	 Score: 131.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 71 	 Reward: 365.0 	 Score: 133.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 72 	 Reward: 174.0 	 Score: 60.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 73 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 74 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 75 	 Reward: 373.0 	 Score: 136.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 76 	 Reward: 360.0 	 Score: 131.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 77 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 78 	 Reward: 262.0 	 Score: 94.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 79 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 80 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 81 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 82 	 Reward: 367.0 	 Score: 133.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 83 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 84 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 85 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 86 	 Reward: 363.0 	 Score: 132.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 87 	 Reward: 353.0 	 Score: 128.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 88 	 Reward: 363.0 	 Score: 132.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 89 	 Reward: 394.0 	 Score: 144.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 90 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 91 	 Reward: 168.0 	 Score: 58.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 92 	 Reward: 364.0 	 Score: 132.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 93 	 Reward: 366.0 	 Score: 133.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 94 	 Reward: 370.0 	 Score: 135.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 95 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 96 	 Reward: 371.0 	 Score: 135.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 97 	 Reward: 369.0 	 Score: 134.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 98 	 Reward: 389.0 	 Score: 142.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 99 	 Reward: 368.0 	 Score: 134.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 100 	 Reward: 372.0 	 Score: 135.8 	 Success (at goal at end): True 	 Reached goal: True
+============================================================================================
+episodes : 100 (training step 1999000, seed 5)
+average test reward : 354.09
+average normalized score : 129.0
+success rate (at goal at end) : 0.98
+reached goal rate : 0.98
+results saved in : /home/godin/MTI881/Diffuser_logs/maze2d-medium-v1/eval_step1999000_seed5.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test_diffuser.py --epoch 1980000 --env maze2d-large-v1 --episodes 100 --seed 1 --out /home/godin/MTI881/Diffuser_logs/maze2d-large-v1/eval_step1999000_seed1.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+/home/godin/MTI881/third_party/diffuser/diffuser/datasets/buffer.py:12: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  'path_lengths': np.zeros(max_n_episodes, dtype=np.int),
+[ utils/colab ] Warning: not importing colab dependencies
+============================================================================================
+loading diffusion model from : /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/dataset_config.pkl
+
+[utils/config ] Config: <class 'diffuser.datasets.sequence.GoalDataset'>
+    env: maze2d-large-v1
+    horizon: 384
+    max_path_length: 30496
+    normalizer: LimitsNormalizer
+    preprocess_fns: ['maze2d_set_terminals']
+    use_padding: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/render_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.rendering.Maze2dRenderer'>
+    env: maze2d-large-v1
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/model_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.temporal.TemporalUnet'>
+    cond_dim: 4
+    dim_mults: (1, 4, 8)
+    horizon: 384
+    transition_dim: 6
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/diffusion_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.diffusion.GaussianDiffusion'>
+    action_dim: 2
+    action_weight: 1
+    clip_denoised: True
+    horizon: 384
+    loss_discount: 1
+    loss_type: l2
+    loss_weights: None
+    n_timesteps: 256
+    observation_dim: 4
+    predict_epsilon: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/trainer_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.training.Trainer'>
+    bucket: None
+    ema_decay: 0.995
+    gradient_accumulate_every: 2
+    label_freq: 20000
+    n_reference: 50
+    n_samples: 10
+    results_folder: /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256
+    sample_freq: 0
+    save_freq: 1000
+    save_parallel: False
+    train_batch_size: 32
+    train_lr: 0.0002
+
+load datafile:   0%|          | 0/8 [00:00<?, ?it/s]load datafile:  12%|█▎        | 1/8 [00:00<00:01,  5.43it/s]load datafile:  38%|███▊      | 3/8 [00:00<00:00,  7.43it/s]load datafile:  50%|█████     | 4/8 [00:00<00:00,  7.05it/s]load datafile:  62%|██████▎   | 5/8 [00:00<00:00,  4.93it/s]load datafile: 100%|██████████| 8/8 [00:00<00:00,  8.47it/s]
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+[ utils/preprocessing ] Segmented maze2d-large-v1 | 1061 paths | min length: 67 | max length: 30470
+[ datasets/buffer ] Finalized replay buffer | 1062 episodes
+[ datasets/buffer ] Fields:
+    actions: (1062, 30496, 2)
+    infos/goal: (1062, 30496, 2)
+    infos/qpos: (1062, 30496, 2)
+    infos/qvel: (1062, 30496, 2)
+    observations: (1062, 30496, 4)
+    rewards: (1062, 30496, 1)
+    terminals: (1062, 30496, 1)
+    timeouts: (1062, 30496, 1)
+    next_observations: (1062, 30496, 4)
+    normed_observations: (1062, 30496, 4)
+    normed_actions: (1062, 30496, 2)
+[ models/temporal ] Channel dimensions: [(6, 32), (32, 128), (128, 256)]
+[(6, 32), (32, 128), (128, 256)]
+
+[ utils/serialization ] Loading model epoch: 1980000
+
+checkpoint : state_1980000.pt, saved at training step 1999000
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 2 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 3 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 4 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 5 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 6 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 7 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 8 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 9 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 10 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 11 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 12 	 Reward: 316.0 	 Score: 115.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 13 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 14 	 Reward: 271.0 	 Score: 98.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 15 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 16 	 Reward: 287.0 	 Score: 104.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 17 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 18 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 19 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 20 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 21 	 Reward: 443.0 	 Score: 163.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 22 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 23 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 24 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 25 	 Reward: 307.0 	 Score: 112.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 26 	 Reward: 443.0 	 Score: 163.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 27 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 28 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 29 	 Reward: 435.0 	 Score: 160.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 30 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 31 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 32 	 Reward: 432.0 	 Score: 159.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 33 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 34 	 Reward: 435.0 	 Score: 160.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 35 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 36 	 Reward: 432.0 	 Score: 159.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 37 	 Reward: 443.0 	 Score: 163.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 38 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 39 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 40 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 41 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 42 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 43 	 Reward: 264.0 	 Score: 96.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 44 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 45 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 46 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 47 	 Reward: 262.0 	 Score: 95.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 48 	 Reward: 278.0 	 Score: 101.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 49 	 Reward: 427.0 	 Score: 157.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 50 	 Reward: 277.0 	 Score: 101.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 51 	 Reward: 435.0 	 Score: 160.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 52 	 Reward: 432.0 	 Score: 159.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 53 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 54 	 Reward: 267.0 	 Score: 97.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 55 	 Reward: 266.0 	 Score: 97.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 56 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 57 	 Reward: 432.0 	 Score: 159.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 58 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 59 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 60 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 61 	 Reward: 274.0 	 Score: 100.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 62 	 Reward: 433.0 	 Score: 159.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 63 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 64 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 65 	 Reward: 432.0 	 Score: 159.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 66 	 Reward: 448.0 	 Score: 165.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 67 	 Reward: 446.0 	 Score: 164.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 68 	 Reward: 304.0 	 Score: 111.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 69 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 70 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 71 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 72 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 73 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 74 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 75 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 76 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 77 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 78 	 Reward: 281.0 	 Score: 102.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 79 	 Reward: 304.0 	 Score: 111.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 80 	 Reward: 330.0 	 Score: 121.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 81 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 82 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 83 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 84 	 Reward: 295.0 	 Score: 107.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 85 	 Reward: 443.0 	 Score: 163.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 86 	 Reward: 435.0 	 Score: 160.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 87 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 88 	 Reward: 414.0 	 Score: 152.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 89 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 90 	 Reward: 263.0 	 Score: 95.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 91 	 Reward: 435.0 	 Score: 160.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 92 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 93 	 Reward: 418.0 	 Score: 153.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 94 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 95 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 96 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 97 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 98 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 99 	 Reward: 265.0 	 Score: 96.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 100 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+============================================================================================
+episodes : 100 (training step 1999000, seed 1)
+average test reward : 348.49
+average normalized score : 127.9
+success rate (at goal at end) : 0.86
+reached goal rate : 0.86
+results saved in : /home/godin/MTI881/Diffuser_logs/maze2d-large-v1/eval_step1999000_seed1.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test_diffuser.py --epoch 1980000 --env maze2d-large-v1 --episodes 100 --seed 2 --out /home/godin/MTI881/Diffuser_logs/maze2d-large-v1/eval_step1999000_seed2.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+/home/godin/MTI881/third_party/diffuser/diffuser/datasets/buffer.py:12: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  'path_lengths': np.zeros(max_n_episodes, dtype=np.int),
+[ utils/colab ] Warning: not importing colab dependencies
+============================================================================================
+loading diffusion model from : /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/dataset_config.pkl
+
+[utils/config ] Config: <class 'diffuser.datasets.sequence.GoalDataset'>
+    env: maze2d-large-v1
+    horizon: 384
+    max_path_length: 30496
+    normalizer: LimitsNormalizer
+    preprocess_fns: ['maze2d_set_terminals']
+    use_padding: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/render_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.rendering.Maze2dRenderer'>
+    env: maze2d-large-v1
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/model_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.temporal.TemporalUnet'>
+    cond_dim: 4
+    dim_mults: (1, 4, 8)
+    horizon: 384
+    transition_dim: 6
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/diffusion_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.diffusion.GaussianDiffusion'>
+    action_dim: 2
+    action_weight: 1
+    clip_denoised: True
+    horizon: 384
+    loss_discount: 1
+    loss_type: l2
+    loss_weights: None
+    n_timesteps: 256
+    observation_dim: 4
+    predict_epsilon: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/trainer_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.training.Trainer'>
+    bucket: None
+    ema_decay: 0.995
+    gradient_accumulate_every: 2
+    label_freq: 20000
+    n_reference: 50
+    n_samples: 10
+    results_folder: /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256
+    sample_freq: 0
+    save_freq: 1000
+    save_parallel: False
+    train_batch_size: 32
+    train_lr: 0.0002
+
+load datafile:   0%|          | 0/8 [00:00<?, ?it/s]load datafile:  12%|█▎        | 1/8 [00:00<00:01,  6.33it/s]load datafile:  38%|███▊      | 3/8 [00:00<00:00,  8.06it/s]load datafile:  50%|█████     | 4/8 [00:00<00:00,  7.49it/s]load datafile:  62%|██████▎   | 5/8 [00:00<00:00,  5.21it/s]load datafile: 100%|██████████| 8/8 [00:00<00:00,  9.03it/s]
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+[ utils/preprocessing ] Segmented maze2d-large-v1 | 1061 paths | min length: 67 | max length: 30470
+[ datasets/buffer ] Finalized replay buffer | 1062 episodes
+[ datasets/buffer ] Fields:
+    actions: (1062, 30496, 2)
+    infos/goal: (1062, 30496, 2)
+    infos/qpos: (1062, 30496, 2)
+    infos/qvel: (1062, 30496, 2)
+    observations: (1062, 30496, 4)
+    rewards: (1062, 30496, 1)
+    terminals: (1062, 30496, 1)
+    timeouts: (1062, 30496, 1)
+    next_observations: (1062, 30496, 4)
+    normed_observations: (1062, 30496, 4)
+    normed_actions: (1062, 30496, 2)
+[ models/temporal ] Channel dimensions: [(6, 32), (32, 128), (128, 256)]
+[(6, 32), (32, 128), (128, 256)]
+
+[ utils/serialization ] Loading model epoch: 1980000
+
+checkpoint : state_1980000.pt, saved at training step 1999000
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 447.0 	 Score: 164.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 2 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 3 	 Reward: 435.0 	 Score: 160.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 4 	 Reward: 265.0 	 Score: 96.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 5 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 6 	 Reward: 302.0 	 Score: 110.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 7 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 8 	 Reward: 268.0 	 Score: 97.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 9 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 10 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 11 	 Reward: 435.0 	 Score: 160.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 12 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 13 	 Reward: 320.0 	 Score: 117.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 14 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 15 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 16 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 17 	 Reward: 291.0 	 Score: 106.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 18 	 Reward: 285.0 	 Score: 104.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 19 	 Reward: 381.0 	 Score: 140.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 20 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 21 	 Reward: 431.0 	 Score: 158.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 22 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 23 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 24 	 Reward: 401.0 	 Score: 147.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 25 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 26 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 27 	 Reward: 431.0 	 Score: 158.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 28 	 Reward: 181.0 	 Score: 65.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 29 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 30 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 31 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 32 	 Reward: 433.0 	 Score: 159.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 33 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 34 	 Reward: 264.0 	 Score: 96.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 35 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 36 	 Reward: 431.0 	 Score: 158.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 37 	 Reward: 295.0 	 Score: 107.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 38 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 39 	 Reward: 444.0 	 Score: 163.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 40 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 41 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 42 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 43 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 44 	 Reward: 435.0 	 Score: 160.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 45 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 46 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 47 	 Reward: 468.0 	 Score: 172.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 48 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 49 	 Reward: 266.0 	 Score: 97.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 50 	 Reward: 433.0 	 Score: 159.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 51 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 52 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 53 	 Reward: 282.0 	 Score: 103.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 54 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 55 	 Reward: 431.0 	 Score: 158.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 56 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 57 	 Reward: 445.0 	 Score: 164.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 58 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 59 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 60 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 61 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 62 	 Reward: 296.0 	 Score: 108.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 63 	 Reward: 293.0 	 Score: 107.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 64 	 Reward: 459.0 	 Score: 169.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 65 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 66 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 67 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 68 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 69 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 70 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 71 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 72 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 73 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 74 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 75 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 76 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 77 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 78 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 79 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 80 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 81 	 Reward: 299.0 	 Score: 109.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 82 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 83 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 84 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 85 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 86 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 87 	 Reward: 433.0 	 Score: 159.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 88 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 89 	 Reward: 443.0 	 Score: 163.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 90 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 91 	 Reward: 240.0 	 Score: 87.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 92 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 93 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 94 	 Reward: 433.0 	 Score: 159.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 95 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 96 	 Reward: 401.0 	 Score: 147.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 97 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 98 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 99 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 100 	 Reward: 444.0 	 Score: 163.6 	 Success (at goal at end): True 	 Reached goal: True
+============================================================================================
+episodes : 100 (training step 1999000, seed 2)
+average test reward : 369.27
+average normalized score : 135.6
+success rate (at goal at end) : 0.9
+reached goal rate : 0.9
+results saved in : /home/godin/MTI881/Diffuser_logs/maze2d-large-v1/eval_step1999000_seed2.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test_diffuser.py --epoch 1980000 --env maze2d-large-v1 --episodes 100 --seed 3 --out /home/godin/MTI881/Diffuser_logs/maze2d-large-v1/eval_step1999000_seed3.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+/home/godin/MTI881/third_party/diffuser/diffuser/datasets/buffer.py:12: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  'path_lengths': np.zeros(max_n_episodes, dtype=np.int),
+[ utils/colab ] Warning: not importing colab dependencies
+============================================================================================
+loading diffusion model from : /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/dataset_config.pkl
+
+[utils/config ] Config: <class 'diffuser.datasets.sequence.GoalDataset'>
+    env: maze2d-large-v1
+    horizon: 384
+    max_path_length: 30496
+    normalizer: LimitsNormalizer
+    preprocess_fns: ['maze2d_set_terminals']
+    use_padding: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/render_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.rendering.Maze2dRenderer'>
+    env: maze2d-large-v1
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/model_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.temporal.TemporalUnet'>
+    cond_dim: 4
+    dim_mults: (1, 4, 8)
+    horizon: 384
+    transition_dim: 6
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/diffusion_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.diffusion.GaussianDiffusion'>
+    action_dim: 2
+    action_weight: 1
+    clip_denoised: True
+    horizon: 384
+    loss_discount: 1
+    loss_type: l2
+    loss_weights: None
+    n_timesteps: 256
+    observation_dim: 4
+    predict_epsilon: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/trainer_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.training.Trainer'>
+    bucket: None
+    ema_decay: 0.995
+    gradient_accumulate_every: 2
+    label_freq: 20000
+    n_reference: 50
+    n_samples: 10
+    results_folder: /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256
+    sample_freq: 0
+    save_freq: 1000
+    save_parallel: False
+    train_batch_size: 32
+    train_lr: 0.0002
+
+load datafile:   0%|          | 0/8 [00:00<?, ?it/s]load datafile:  12%|█▎        | 1/8 [00:00<00:01,  3.50it/s]load datafile:  38%|███▊      | 3/8 [00:00<00:00,  5.05it/s]load datafile:  50%|█████     | 4/8 [00:00<00:00,  5.34it/s]load datafile:  62%|██████▎   | 5/8 [00:01<00:00,  4.21it/s]load datafile: 100%|██████████| 8/8 [00:01<00:00,  6.80it/s]
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+[ utils/preprocessing ] Segmented maze2d-large-v1 | 1061 paths | min length: 67 | max length: 30470
+[ datasets/buffer ] Finalized replay buffer | 1062 episodes
+[ datasets/buffer ] Fields:
+    actions: (1062, 30496, 2)
+    infos/goal: (1062, 30496, 2)
+    infos/qpos: (1062, 30496, 2)
+    infos/qvel: (1062, 30496, 2)
+    observations: (1062, 30496, 4)
+    rewards: (1062, 30496, 1)
+    terminals: (1062, 30496, 1)
+    timeouts: (1062, 30496, 1)
+    next_observations: (1062, 30496, 4)
+    normed_observations: (1062, 30496, 4)
+    normed_actions: (1062, 30496, 2)
+[ models/temporal ] Channel dimensions: [(6, 32), (32, 128), (128, 256)]
+[(6, 32), (32, 128), (128, 256)]
+
+[ utils/serialization ] Loading model epoch: 1980000
+
+checkpoint : state_1980000.pt, saved at training step 1999000
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 327.0 	 Score: 119.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 2 	 Reward: 432.0 	 Score: 159.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 3 	 Reward: 312.0 	 Score: 114.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 4 	 Reward: 443.0 	 Score: 163.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 5 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 6 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 7 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 8 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 9 	 Reward: 180.0 	 Score: 64.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 10 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 11 	 Reward: 443.0 	 Score: 163.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 12 	 Reward: 273.0 	 Score: 99.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 13 	 Reward: 303.0 	 Score: 110.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 14 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 15 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 16 	 Reward: 290.0 	 Score: 106.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 17 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 18 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 19 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 20 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 21 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 22 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 23 	 Reward: 435.0 	 Score: 160.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 24 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 25 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 26 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 27 	 Reward: 360.0 	 Score: 132.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 28 	 Reward: 432.0 	 Score: 159.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 29 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 30 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 31 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 32 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 33 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 34 	 Reward: 429.0 	 Score: 158.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 35 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 36 	 Reward: 277.0 	 Score: 101.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 37 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 38 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 39 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 40 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 41 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 42 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 43 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 44 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 45 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 46 	 Reward: 301.0 	 Score: 110.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 47 	 Reward: 443.0 	 Score: 163.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 48 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 49 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 50 	 Reward: 259.0 	 Score: 94.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 51 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 52 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 53 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 54 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 55 	 Reward: 268.0 	 Score: 97.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 56 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 57 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 58 	 Reward: 433.0 	 Score: 159.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 59 	 Reward: 263.0 	 Score: 95.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 60 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 61 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 62 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 63 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 64 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 65 	 Reward: 260.0 	 Score: 94.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 66 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 67 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 68 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 69 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 70 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 71 	 Reward: 324.0 	 Score: 118.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 72 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 73 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 74 	 Reward: 435.0 	 Score: 160.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 75 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 76 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 77 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 78 	 Reward: 271.0 	 Score: 98.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 79 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 80 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 81 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 82 	 Reward: 432.0 	 Score: 159.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 83 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 84 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 85 	 Reward: 443.0 	 Score: 163.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 86 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 87 	 Reward: 305.0 	 Score: 111.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 88 	 Reward: 431.0 	 Score: 158.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 89 	 Reward: 263.0 	 Score: 95.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 90 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 91 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 92 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 93 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 94 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 95 	 Reward: 319.0 	 Score: 116.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 96 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 97 	 Reward: 265.0 	 Score: 96.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 98 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 99 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 100 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+============================================================================================
+episodes : 100 (training step 1999000, seed 3)
+average test reward : 330.24
+average normalized score : 121.0
+success rate (at goal at end) : 0.82
+reached goal rate : 0.82
+results saved in : /home/godin/MTI881/Diffuser_logs/maze2d-large-v1/eval_step1999000_seed3.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test_diffuser.py --epoch 1980000 --env maze2d-large-v1 --episodes 100 --seed 4 --out /home/godin/MTI881/Diffuser_logs/maze2d-large-v1/eval_step1999000_seed4.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+/home/godin/MTI881/third_party/diffuser/diffuser/datasets/buffer.py:12: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  'path_lengths': np.zeros(max_n_episodes, dtype=np.int),
+[ utils/colab ] Warning: not importing colab dependencies
+============================================================================================
+loading diffusion model from : /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/dataset_config.pkl
+
+[utils/config ] Config: <class 'diffuser.datasets.sequence.GoalDataset'>
+    env: maze2d-large-v1
+    horizon: 384
+    max_path_length: 30496
+    normalizer: LimitsNormalizer
+    preprocess_fns: ['maze2d_set_terminals']
+    use_padding: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/render_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.rendering.Maze2dRenderer'>
+    env: maze2d-large-v1
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/model_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.temporal.TemporalUnet'>
+    cond_dim: 4
+    dim_mults: (1, 4, 8)
+    horizon: 384
+    transition_dim: 6
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/diffusion_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.diffusion.GaussianDiffusion'>
+    action_dim: 2
+    action_weight: 1
+    clip_denoised: True
+    horizon: 384
+    loss_discount: 1
+    loss_type: l2
+    loss_weights: None
+    n_timesteps: 256
+    observation_dim: 4
+    predict_epsilon: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/trainer_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.training.Trainer'>
+    bucket: None
+    ema_decay: 0.995
+    gradient_accumulate_every: 2
+    label_freq: 20000
+    n_reference: 50
+    n_samples: 10
+    results_folder: /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256
+    sample_freq: 0
+    save_freq: 1000
+    save_parallel: False
+    train_batch_size: 32
+    train_lr: 0.0002
+
+load datafile:   0%|          | 0/8 [00:00<?, ?it/s]load datafile:  12%|█▎        | 1/8 [00:00<00:01,  6.63it/s]load datafile:  38%|███▊      | 3/8 [00:00<00:00,  8.36it/s]load datafile:  50%|█████     | 4/8 [00:00<00:00,  7.53it/s]load datafile:  62%|██████▎   | 5/8 [00:00<00:00,  5.05it/s]load datafile: 100%|██████████| 8/8 [00:00<00:00,  8.83it/s]
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+[ utils/preprocessing ] Segmented maze2d-large-v1 | 1061 paths | min length: 67 | max length: 30470
+[ datasets/buffer ] Finalized replay buffer | 1062 episodes
+[ datasets/buffer ] Fields:
+    actions: (1062, 30496, 2)
+    infos/goal: (1062, 30496, 2)
+    infos/qpos: (1062, 30496, 2)
+    infos/qvel: (1062, 30496, 2)
+    observations: (1062, 30496, 4)
+    rewards: (1062, 30496, 1)
+    terminals: (1062, 30496, 1)
+    timeouts: (1062, 30496, 1)
+    next_observations: (1062, 30496, 4)
+    normed_observations: (1062, 30496, 4)
+    normed_actions: (1062, 30496, 2)
+[ models/temporal ] Channel dimensions: [(6, 32), (32, 128), (128, 256)]
+[(6, 32), (32, 128), (128, 256)]
+
+[ utils/serialization ] Loading model epoch: 1980000
+
+checkpoint : state_1980000.pt, saved at training step 1999000
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 2 	 Reward: 284.0 	 Score: 103.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 3 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 4 	 Reward: 269.0 	 Score: 98.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 5 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 6 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 7 	 Reward: 432.0 	 Score: 159.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 8 	 Reward: 426.0 	 Score: 156.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 9 	 Reward: 273.0 	 Score: 99.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 10 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 11 	 Reward: 259.0 	 Score: 94.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 12 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 13 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 14 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 15 	 Reward: 306.0 	 Score: 112.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 16 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 17 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 18 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 19 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 20 	 Reward: 354.0 	 Score: 129.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 21 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 22 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 23 	 Reward: 445.0 	 Score: 164.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 24 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 25 	 Reward: 305.0 	 Score: 111.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 26 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 27 	 Reward: 277.0 	 Score: 101.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 28 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 29 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 30 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 31 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 32 	 Reward: 182.0 	 Score: 65.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 33 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 34 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 35 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 36 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 37 	 Reward: 443.0 	 Score: 163.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 38 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 39 	 Reward: 443.0 	 Score: 163.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 40 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 41 	 Reward: 432.0 	 Score: 159.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 42 	 Reward: 433.0 	 Score: 159.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 43 	 Reward: 446.0 	 Score: 164.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 44 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 45 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 46 	 Reward: 443.0 	 Score: 163.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 47 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 48 	 Reward: 199.0 	 Score: 71.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 49 	 Reward: 444.0 	 Score: 163.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 50 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 51 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 52 	 Reward: 266.0 	 Score: 97.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 53 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 54 	 Reward: 435.0 	 Score: 160.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 55 	 Reward: 291.0 	 Score: 106.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 56 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 57 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 58 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 59 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 60 	 Reward: 327.0 	 Score: 119.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 61 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 62 	 Reward: 261.0 	 Score: 95.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 63 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 64 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 65 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 66 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 67 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 68 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 69 	 Reward: 266.0 	 Score: 97.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 70 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 71 	 Reward: 268.0 	 Score: 97.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 72 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 73 	 Reward: 432.0 	 Score: 159.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 74 	 Reward: 273.0 	 Score: 99.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 75 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 76 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 77 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 78 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 79 	 Reward: 431.0 	 Score: 158.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 80 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 81 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 82 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 83 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 84 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 85 	 Reward: 262.0 	 Score: 95.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 86 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 87 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 88 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 89 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 90 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 91 	 Reward: 430.0 	 Score: 158.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 92 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 93 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 94 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 95 	 Reward: 443.0 	 Score: 163.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 96 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 97 	 Reward: 262.0 	 Score: 95.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 98 	 Reward: 273.0 	 Score: 99.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 99 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 100 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+============================================================================================
+episodes : 100 (training step 1999000, seed 4)
+average test reward : 317.56
+average normalized score : 116.3
+success rate (at goal at end) : 0.8
+reached goal rate : 0.8
+results saved in : /home/godin/MTI881/Diffuser_logs/maze2d-large-v1/eval_step1999000_seed4.csv.partial
+============================================================================================
+>>> /home/godin/miniconda3/envs/mti881-gpu/bin/python /home/godin/MTI881/script/test_diffuser.py --epoch 1980000 --env maze2d-large-v1 --episodes 100 --seed 5 --out /home/godin/MTI881/Diffuser_logs/maze2d-large-v1/eval_step1999000_seed5.csv.partial
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Warning: All of online environments libraries in D4RL have been moved ]8;;https://github.com/Farama-Foundation/Gymnasium\Gymnasium]8;;\, ]8;;https://github.com/Farama-Foundation/MiniGrid\MiniGrid]8;;\ and ]8;;https://github.com/Farama-Foundation/Gymnasium-Robotics\Gymnasium-Robotics]8;;\, and all offline datasets in D4RL have been moved to ]8;;https://github.com/Farama-Foundation/Minari\Minari]8;;\.
+These new versions include large bug fixes, new versions of Python, and are where all new development will continue. Please upgrade these libraries as soon as you're able to do so.
+If you'd like to read more about the story behind this switch, please check out ]8;;https://farama.org/Announcing-Minari\this blog post]8;;\.
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/Cython/Distutils/old_build_ext.py:15: DeprecationWarning: dep_util is Deprecated. Use functions from setuptools instead.
+  from distutils.dep_util import newer, newer_group
+pybullet build time: Jan 29 2025 23:20:52
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/pybullet_envs/env_bases.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+  parse = parser.parseString(pattern)
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+  parser.resetCache()
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+  ParserElement.enablePackrat()
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+/home/godin/MTI881/third_party/diffuser/diffuser/datasets/buffer.py:12: DeprecationWarning: `np.int` is a deprecated alias for the builtin `int`. To silence this warning, use `int` by itself. Doing this will not modify any behavior and is safe. When replacing `np.int`, you may wish to use e.g. `np.int64` or `np.int32` to specify the precision. If you wish to review your current use, check the release note link for additional information.
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  'path_lengths': np.zeros(max_n_episodes, dtype=np.int),
+[ utils/colab ] Warning: not importing colab dependencies
+============================================================================================
+loading diffusion model from : /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/dataset_config.pkl
+
+[utils/config ] Config: <class 'diffuser.datasets.sequence.GoalDataset'>
+    env: maze2d-large-v1
+    horizon: 384
+    max_path_length: 30496
+    normalizer: LimitsNormalizer
+    preprocess_fns: ['maze2d_set_terminals']
+    use_padding: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/render_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.rendering.Maze2dRenderer'>
+    env: maze2d-large-v1
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/model_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.temporal.TemporalUnet'>
+    cond_dim: 4
+    dim_mults: (1, 4, 8)
+    horizon: 384
+    transition_dim: 6
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/diffusion_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.diffusion.GaussianDiffusion'>
+    action_dim: 2
+    action_weight: 1
+    clip_denoised: True
+    horizon: 384
+    loss_discount: 1
+    loss_type: l2
+    loss_weights: None
+    n_timesteps: 256
+    observation_dim: 4
+    predict_epsilon: False
+
+[ utils/serialization ] Loaded config from /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256/trainer_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.training.Trainer'>
+    bucket: None
+    ema_decay: 0.995
+    gradient_accumulate_every: 2
+    label_freq: 20000
+    n_reference: 50
+    n_samples: 10
+    results_folder: /home/godin/MTI881/Diffuser_preTrained/maze2d-large-v1/diffusion/H384_T256
+    sample_freq: 0
+    save_freq: 1000
+    save_parallel: False
+    train_batch_size: 32
+    train_lr: 0.0002
+
+load datafile:   0%|          | 0/8 [00:00<?, ?it/s]load datafile:  12%|█▎        | 1/8 [00:00<00:01,  6.74it/s]load datafile:  38%|███▊      | 3/8 [00:00<00:00,  8.49it/s]load datafile:  50%|█████     | 4/8 [00:00<00:00,  7.76it/s]load datafile:  62%|██████▎   | 5/8 [00:00<00:00,  5.28it/s]load datafile: 100%|██████████| 8/8 [00:00<00:00,  9.10it/s]
+/home/godin/miniconda3/envs/mti881-gpu/lib/python3.9/site-packages/gym/utils/seeding.py:38: DeprecationWarning: [33mWARN: Function `rng.randn(*size)` is marked as deprecated and will be removed in the future. Please use `rng.standard_normal(size)` instead.[0m
+  deprecation(
+[ utils/preprocessing ] Segmented maze2d-large-v1 | 1061 paths | min length: 67 | max length: 30470
+[ datasets/buffer ] Finalized replay buffer | 1062 episodes
+[ datasets/buffer ] Fields:
+    actions: (1062, 30496, 2)
+    infos/goal: (1062, 30496, 2)
+    infos/qpos: (1062, 30496, 2)
+    infos/qvel: (1062, 30496, 2)
+    observations: (1062, 30496, 4)
+    rewards: (1062, 30496, 1)
+    terminals: (1062, 30496, 1)
+    timeouts: (1062, 30496, 1)
+    next_observations: (1062, 30496, 4)
+    normed_observations: (1062, 30496, 4)
+    normed_actions: (1062, 30496, 2)
+[ models/temporal ] Channel dimensions: [(6, 32), (32, 128), (128, 256)]
+[(6, 32), (32, 128), (128, 256)]
+
+[ utils/serialization ] Loading model epoch: 1980000
+
+checkpoint : state_1980000.pt, saved at training step 1999000
+--------------------------------------------------------------------------------------------
+Episode: 1 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 2 	 Reward: 320.0 	 Score: 117.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 3 	 Reward: 464.0 	 Score: 171.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 4 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 5 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 6 	 Reward: 267.0 	 Score: 97.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 7 	 Reward: 287.0 	 Score: 104.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 8 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 9 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 10 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 11 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 12 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 13 	 Reward: 283.0 	 Score: 103.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 14 	 Reward: 269.0 	 Score: 98.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 15 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 16 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 17 	 Reward: 265.0 	 Score: 96.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 18 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 19 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 20 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 21 	 Reward: 256.0 	 Score: 93.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 22 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 23 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 24 	 Reward: 472.0 	 Score: 174.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 25 	 Reward: 176.0 	 Score: 63.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 26 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 27 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 28 	 Reward: 431.0 	 Score: 158.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 29 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 30 	 Reward: 467.0 	 Score: 172.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 31 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 32 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 33 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 34 	 Reward: 181.0 	 Score: 65.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 35 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 36 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 37 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 38 	 Reward: 435.0 	 Score: 160.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 39 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 40 	 Reward: 452.0 	 Score: 166.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 41 	 Reward: 300.0 	 Score: 109.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 42 	 Reward: 286.0 	 Score: 104.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 43 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 44 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 45 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 46 	 Reward: 435.0 	 Score: 160.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 47 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 48 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 49 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 50 	 Reward: 268.0 	 Score: 97.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 51 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 52 	 Reward: 269.0 	 Score: 98.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 53 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 54 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 55 	 Reward: 311.0 	 Score: 113.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 56 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 57 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 58 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 59 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 60 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 61 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 62 	 Reward: 434.0 	 Score: 159.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 63 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 64 	 Reward: 395.0 	 Score: 145.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 65 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 66 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 67 	 Reward: 437.0 	 Score: 161.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 68 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 69 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 70 	 Reward: 276.0 	 Score: 100.8 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 71 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 72 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 73 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 74 	 Reward: 432.0 	 Score: 159.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 75 	 Reward: 285.0 	 Score: 104.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 76 	 Reward: 443.0 	 Score: 163.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 77 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 78 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 79 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 80 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 81 	 Reward: 445.0 	 Score: 164.0 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 82 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 83 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 84 	 Reward: 308.0 	 Score: 112.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 85 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 86 	 Reward: 179.0 	 Score: 64.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 87 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 88 	 Reward: 438.0 	 Score: 161.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 89 	 Reward: 436.0 	 Score: 160.6 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 90 	 Reward: 259.0 	 Score: 94.4 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 91 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 92 	 Reward: 443.0 	 Score: 163.2 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 93 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 94 	 Reward: 439.0 	 Score: 161.7 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 95 	 Reward: 441.0 	 Score: 162.5 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 96 	 Reward: 256.0 	 Score: 93.3 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 97 	 Reward: 440.0 	 Score: 162.1 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 98 	 Reward: 0.0 	 Score: -2.5 	 Success (at goal at end): False 	 Reached goal: False
+Episode: 99 	 Reward: 442.0 	 Score: 162.9 	 Success (at goal at end): True 	 Reached goal: True
+Episode: 100 	 Reward: 432.0 	 Score: 159.1 	 Success (at goal at end): True 	 Reached goal: True
+============================================================================================
+episodes : 100 (training step 1999000, seed 5)
+average test reward : 316.59
+average normalized score : 115.9
+success rate (at goal at end) : 0.8
+reached goal rate : 0.8
+results saved in : /home/godin/MTI881/Diffuser_logs/maze2d-large-v1/eval_step1999000_seed5.csv.partial
+============================================================================================
+skipping ppo maze2d-umaze-v1 seed 1 : /home/godin/MTI881/PPO_logs/maze2d-umaze-v1/eval_PPO_1_0_seed1.csv exists
+skipping ppo maze2d-umaze-v1 seed 2 : /home/godin/MTI881/PPO_logs/maze2d-umaze-v1/eval_PPO_1_0_seed2.csv exists
+skipping ppo maze2d-umaze-v1 seed 3 : /home/godin/MTI881/PPO_logs/maze2d-umaze-v1/eval_PPO_1_0_seed3.csv exists
+skipping ppo maze2d-umaze-v1 seed 4 : /home/godin/MTI881/PPO_logs/maze2d-umaze-v1/eval_PPO_1_0_seed4.csv exists
+skipping ppo maze2d-umaze-v1 seed 5 : /home/godin/MTI881/PPO_logs/maze2d-umaze-v1/eval_PPO_1_0_seed5.csv exists
+skipping ppo maze2d-medium-v1 seed 1 : /home/godin/MTI881/PPO_logs/maze2d-medium-v1/eval_PPO_1_0_seed1.csv exists
+skipping ppo maze2d-medium-v1 seed 2 : /home/godin/MTI881/PPO_logs/maze2d-medium-v1/eval_PPO_1_0_seed2.csv exists
+skipping ppo maze2d-medium-v1 seed 3 : /home/godin/MTI881/PPO_logs/maze2d-medium-v1/eval_PPO_1_0_seed3.csv exists
+skipping ppo maze2d-medium-v1 seed 4 : /home/godin/MTI881/PPO_logs/maze2d-medium-v1/eval_PPO_1_0_seed4.csv exists
+skipping ppo maze2d-medium-v1 seed 5 : /home/godin/MTI881/PPO_logs/maze2d-medium-v1/eval_PPO_1_0_seed5.csv exists
+skipping ppo maze2d-large-v1 seed 1 : /home/godin/MTI881/PPO_logs/maze2d-large-v1/eval_PPO_1_0_seed1.csv exists
+skipping ppo maze2d-large-v1 seed 2 : /home/godin/MTI881/PPO_logs/maze2d-large-v1/eval_PPO_1_0_seed2.csv exists
+skipping ppo maze2d-large-v1 seed 3 : /home/godin/MTI881/PPO_logs/maze2d-large-v1/eval_PPO_1_0_seed3.csv exists
+skipping ppo maze2d-large-v1 seed 4 : /home/godin/MTI881/PPO_logs/maze2d-large-v1/eval_PPO_1_0_seed4.csv exists
+skipping ppo maze2d-large-v1 seed 5 : /home/godin/MTI881/PPO_logs/maze2d-large-v1/eval_PPO_1_0_seed5.csv exists
+============================================================================================
+mean ± std across seeds; score SE = mean of the per-seed standard errors
+method    env                seeds episodes        success (%)   normalized score  score SE
+diffuser  maze2d-umaze-v1        5      100         99.6 ± 0.5        111.5 ± 2.2       3.8
+diffuser  maze2d-medium-v1       5      100         98.2 ± 1.3        127.0 ± 1.8       2.5
+diffuser  maze2d-large-v1        5      100         83.6 ± 4.3        123.4 ± 8.4       6.0
+ppo       maze2d-umaze-v1        5      100        100.0 ± 0.0        162.7 ± 1.7       2.1
+ppo       maze2d-medium-v1       5      100        100.0 ± 0.0        180.0 ± 1.7       1.8
+ppo       maze2d-large-v1        5      100         60.0 ± 3.2        145.6 ± 8.0      12.3
+summary saved in : Diffuser_logs/multiseed_summary_2M.csv
+============================================================================================
+exit 0
