@@ -186,7 +186,8 @@ python script/eval_multiseed.py 2>&1 | tee Diffuser_logs/multiseed_eval.log
 
 - Options: `--methods diffuser ppo`, `--mazes umaze medium large`, `--seeds 1 2 3 4 5`, `--episodes 100`,
   `--diffuser-epoch umaze=1980000 medium=480000 large=480000` (label `N` of `state_N.pt`, by default the versioned
-  weights), `--out-root` (output folder, by default the repository), `--summary`.
+  weights), `--diffuser-logbase medium=cluster_runs/medium_steps2000000_seed1` (checkpoint folder per maze, by default
+  `Diffuser_preTrained`), `--out-root` (output folder, by default the repository), `--summary`.
 - The 2 M-step medium and large Diffuser checkpoints (trained on Rorqual) are not versioned. The 2 M-step results
   (`Diffuser_logs/multiseed_summary_2M.csv`) were produced by copying each run's `state_1980000.pt` into
   `Diffuser_preTrained/<env>/diffusion/H*_T*/` (see the [cluster README](cluster/README.md#8-back-to-the-pc)), then
@@ -254,6 +255,95 @@ python script/eval_generalization.py 2>&1 | tee Diffuser_logs/generalization_eva
 - The D4RL normalized score uses reference returns measured for the D4RL goal: with other goals it only compares
   methods on the same goals and starts, not with the fixed-goal results. Success is the main metric here.
 
+## Trajectory length
+
+Steps from the start to the goal, for Diffuser and PPO on the same seeds and starts. `test_diffuser.py` and
+`test.py` add two columns at the end of their per-episode CSVs (the other columns and the episodes themselves are
+unchanged):
+
+- `steps_to_goal`: first step at the goal, by the criterion of `reached` (reward 1, within 0.5 of the goal);
+- `path_to_goal`: distance travelled up to that step, the sum of the position displacements from the start.
+
+Both are empty when the goal is never reached. They replace the proxy "episode length minus `reward`", which is
+wrong for an episode that leaves the goal after reaching it (a start next to the goal, for example). The committed
+CSVs predate these columns: the fixed-goal evaluation is run again into its own folder. On the GPU PC, with
+`cluster_runs/` copied as in [Sample efficiency](#sample-efficiency) (only `state_1980000.pt` is needed here):
+
+```bash
+conda activate mti881-gpu
+cd ~/MTI881 && git pull
+mkdir -p trajectory_eval
+python script/eval_multiseed.py --diffuser-epoch medium=1980000 large=1980000 \
+    --diffuser-logbase medium=cluster_runs/medium_steps2000000_seed1 large=cluster_runs/large_steps2000000_seed1 \
+    --out-root trajectory_eval 2>&1 | tee trajectory_eval/multiseed_eval.log
+# Diffuser 2M and fixed-goal PPO, umaze, medium and large, seeds 1 to 5, 100 episodes each
+```
+
+- Same models, seeds and episodes as `Diffuser_logs/multiseed_summary_2M.csv`; the committed results are not
+  touched. Rough time on the RTX 2060: about 45 min (planning ~0.5 s per episode on umaze and ~1.9 s on medium
+  and large, 500 episodes per maze and method; PPO takes a few minutes).
+- Outputs in `trajectory_eval/`: the per-episode CSVs under `Diffuser_logs/<env>/` and `PPO_logs/<env>/`, and
+  `Diffuser_logs/multiseed_summary.csv` with, in addition to the usual columns, `successes` (successful episodes,
+  all seeds) and `steps_to_goal_*` / `path_to_goal_*`: mean ± std across seeds of the per-seed means, **successful
+  episodes only**. The printed table shows them as `steps | distance`.
+- The script ends by comparing each new CSV with the committed CSV of the same name, episode by episode (start,
+  success, reward). Starts always match, and PPO matched exactly in a CPU check (umaze, seeds 1 and 2). Diffuser is
+  deterministic for a given seed on a given device, but CUDA and the CPU draw different noise: against a committed
+  CSV made on the other device, the starts and successes match but some rewards differ by a step or two (on CPU,
+  umaze seed 1 matches exactly and seed 2, evaluated on the GPU, does not).
+- The same for the moving goals (optional), about 1 h 30 on the RTX 2060 (twice as many Diffuser episodes, both
+  goal sets): `python script/eval_generalization.py` with the same `--diffuser-epoch`, `--diffuser-logbase` and
+  `--out-root trajectory_eval`; its summary (`trajectory_eval/Diffuser_logs/generalization_summary.csv`) gets the
+  same columns.
+
+## Sample efficiency
+
+Success rate against training steps. `eval_sample_efficiency.py` evaluates every Diffuser checkpoint `state_N.pt`
+of a run folder (fixed D4RL goal, like `test_diffuser.py`) and reads PPO's success from its committed training
+logs (no new PPO evaluation), then draws one figure per maze.
+
+- **Diffuser steps** are gradient steps on the offline D4RL dataset (no interaction with the environment);
+  **PPO steps** are environment interactions. The figure puts them on two panels with their own x axes: they are
+  not comparable.
+- PPO's curve is the success of its training episodes (exploration noise included), averaged over bins of
+  `--ppo-bin` environment steps (50,000), for the fixed-goal run (`PPO_logs/<env>/PPO_<env>_log_<n>.csv`, highest
+  `n`: the run of the provided weights) and the goal-conditioned run (`PPO_logs/<env>/random_goals/`, a new train
+  goal every episode). A diamond marks the greedy evaluation of the final weights from the committed CSVs.
+
+On the GPU PC, first copy the medium and large runs with all their checkpoints (~1.2 GB per maze, 20 checkpoints:
+every 100,000 labels plus `state_1980000.pt`) to `~/MTI881/cluster_runs/`, from the copy of the other PC or from
+Rorqual ([cluster README](cluster/README.md#8-back-to-the-pc), without `--exclude`):
+
+```bash
+# from a copy of the folder, e.g. on the Windows side (path to adapt)
+rsync -avh /mnt/c/Users/<you>/.../MTI881/cluster_runs/ ~/MTI881/cluster_runs/
+ls ~/MTI881/cluster_runs/*/maze2d-*-v1/diffusion/H*_T*/   # configs (.pkl, args.json) and state_*.pt
+
+conda activate mti881-gpu
+cd ~/MTI881 && git pull
+python script/eval_sample_efficiency.py --every 100000 2>&1 | tee Diffuser_logs/sample_efficiency_eval.log
+# umaze, medium and large, seed 1, 100 episodes per checkpoint
+```
+
+- Run folders (`--logbase MAZE=FOLDER`, laid out as `FOLDER/<env>/diffusion/H*_T*/state_N.pt`, only read):
+  by default `umaze=Diffuser_preTrained` (the GPU run of umaze, whatever checkpoints are left there),
+  `medium=cluster_runs/medium_steps2000000_seed1`, `large=cluster_runs/large_steps2000000_seed1`. A maze without
+  its folder is skipped for Diffuser (its PPO panel is still drawn).
+- `--every 100000` keeps the labels that are multiples of 100,000 plus the last one: the spacing of the medium and
+  large runs, and 20 instead of up to 100 checkpoints for umaze (one every 20,000 steps). Without it, every
+  checkpoint found is evaluated. The actual step of each checkpoint is read from it (a label can lag behind its
+  step, e.g. `state_1000000.pt` at step 1,019,000 after a resumed chunk).
+- Other options: `--mazes`, `--seeds 1` (several seeds: mean ± std across seeds, a band on the figure),
+  `--episodes 100`, `--ppo-bin 50000`, `--skip-diffuser` (PPO curves only, a few seconds), `--out-root`.
+- Rough time on the RTX 2060 with `--every 100000`, seed 1: ~20 min for umaze, ~1 h each for medium and large
+  (20 checkpoints × 100 plans of ~1.9 s). An evaluation already done is skipped: the same command resumes.
+- Outputs (under `--out-root`, by default the repository):
+  - `Diffuser_logs/<env>/sample_efficiency/state<N>_seed<S>.csv`: per-episode CSV of each checkpoint;
+  - `Diffuser_logs/<env>/sample_efficiency.csv`: one row per checkpoint (label, actual step, seeds, episodes,
+    success, reached and normalized score, mean and std across seeds);
+  - `PPO_logs/<env>/sample_efficiency.csv`: the binned PPO curves;
+  - `figures/<env>_sample_efficiency.png`.
+
 ## Training graphs (TensorBoard)
 
 The training runs do not write TensorBoard data: `logs_to_tensorboard.py` converts the versioned logs
@@ -278,7 +368,8 @@ tensorboard --logdir tensorboard_logs --samples_per_plugin scalars=25000   # htt
 script/          # ppo.py (PPO agent), train.py, test.py, record.py; train_diffuser.py, test_diffuser.py;
                  # eval_multiseed.py (several seeds), plot_diffuser_plans.py (plan figures),
                  # logs_to_tensorboard.py (graphs); random_goal_env.py + goal_split.json (variable goal),
-                 # check_random_goal_env.py, eval_generalization.py (train vs held-out goals)
+                 # check_random_goal_env.py, eval_generalization.py (train vs held-out goals);
+                 # trajectory.py (steps and distance to the goal), eval_sample_efficiency.py
 third_party/     # reused code: diffuser/ (see UPSTREAM.md)
 cluster/         # Diffuser training on the Alliance clusters (see cluster/README.md)
 video/           # PPO_<env>.gif: the trained agent in action, one GIF per maze

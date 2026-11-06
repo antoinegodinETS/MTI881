@@ -136,5 +136,6 @@ python script/test_diffuser.py --env maze2d-medium-v1 --logbase cluster_runs/med
 ```
 
 Without `--exclude` every label is copied (~6 GB). `state_1980000.pt` is the last label of a 2M run (written at
-step 1,999,000); `test_diffuser.py` prints the actual step. `eval_multiseed.py` has no `--logbase` yet: to use it,
-copy the run's `H*_T*/` content into `Diffuser_preTrained/<env>/diffusion/` and pass `--diffuser-epoch medium=1980000`.
+step 1,999,000); `test_diffuser.py` prints the actual step. `eval_multiseed.py` and `eval_generalization.py` read it
+with `--diffuser-logbase medium=cluster_runs/medium_steps2000000_seed1 --diffuser-epoch medium=1980000` (or copy the
+run's `H*_T*/` content into `Diffuser_preTrained/<env>/diffusion/` and pass only `--diffuser-epoch`).
