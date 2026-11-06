@@ -194,7 +194,72 @@ the normalized score does not:
   per-episode scores range from about 0 (failure) to well above 100 (fast success).
 
 The score is still reported, because it is the paper's only measure: it serves to compare with the paper,
-not to compare Diffuser and PPO.
+not to compare Diffuser and PPO. How fast each method arrives is now measured directly: see
+[Trajectory length](#trajectory-length-5-evaluation-seeds).
+
+## Trajectory length (5 evaluation seeds)
+
+Steps and distance from the start to the goal, fixed D4RL goal. The committed evaluation CSVs predate these
+measures, so the 5-seed evaluation of [Main results](#main-results-5-evaluation-seeds) was run again on the RTX 2060
+PC into `trajectory_eval/` (`script/eval_multiseed.py --out-root trajectory_eval`, command in the
+[README](../README.md#trajectory-length)): same models (Diffuser 2 M steps, actual step 1,999,000; fixed-goal PPO
+1 M steps), seeds 1 to 5, 100 episodes per seed. Two new columns per episode:
+
+- `steps_to_goal`: first step at which the agent is at the goal (the criterion of `reached`);
+- `path_to_goal`: distance travelled up to that step (sum of the position displacements, in maze cells).
+
+**Reproducibility of the rerun**: the script compares each new CSV with the committed CSV of the same name, episode by
+episode ([log](../trajectory_eval/multiseed_eval.log)). All 30 CSVs have the same 100 starts. 29 of them match
+exactly (success and reward of every episode). The exception is umaze Diffuser seed 1: same starts, 98 of 100
+episodes with the same success, 21 with the same reward. The success count is unchanged (99 of 100): the
+committed run failed episode 95 and succeeded episode 64, the rerun the opposite. The committed CSV was made on another
+device, and CUDA and the CPU draw different diffusion noise (see the README). The 5-seed score of umaze Diffuser
+moves from 111.5 ± 2.2 to 111.7 ± 2.1 (mean standard error 3.8 to 3.7); every other number of
+[Main results](#main-results-5-evaluation-seeds) is unchanged.
+
+**Successful episodes of each method** ([summary](../trajectory_eval/Diffuser_logs/multiseed_summary.csv)), mean ± std
+across seeds of the per-seed means:
+
+| Maze | Diffuser successes | Diffuser steps | Diffuser distance | PPO successes | PPO steps | PPO distance |
+|---|---|---|---|---|---|---|
+| umaze | 498 | 112.9 ± 4.9 | 2.79 ± 0.10 | 500 | 52.6 ± 2.4 | 2.16 ± 0.12 |
+| medium | 491 | 239.5 ± 6.4 | 7.24 ± 0.18 | 500 | 112.2 ± 4.4 | 5.17 ± 0.19 |
+| large | 418 | 391.7 ± 6.1 | 11.77 ± 0.16 | 300 | 138.3 ± 4.6 | 6.42 ± 0.22 |
+
+Successes are out of 500 episodes (5 seeds × 100). Each method's mean covers only its own successful episodes,
+so on large the two means do not cover the same starts: Diffuser succeeds from 418 starts and PPO from 300.
+
+**Paired comparison, episodes both methods solve** (same maze, seed and episode index, hence the same start; both
+succeed). Mean ± std across seeds of the per-seed means; "PPO / Diffuser" is the per-seed ratio of the two means:
+
+| Maze | Paired episodes | Diffuser steps | PPO steps | PPO / Diffuser steps | Diffuser distance | PPO distance | PPO / Diffuser distance |
+|---|---|---|---|---|---|---|---|
+| umaze | 498 | 112.9 ± 4.9 | 52.4 ± 2.6 | 0.46 ± 0.01 | 2.79 ± 0.10 | 2.15 ± 0.12 | 0.77 ± 0.03 |
+| medium | 491 | 239.5 ± 6.4 | 111.3 ± 3.9 | 0.47 ± 0.02 | 7.24 ± 0.18 | 5.12 ± 0.16 | 0.71 ± 0.02 |
+| large | 261 | 376.1 ± 5.2 | 139.4 ± 7.9 | 0.37 ± 0.02 | 11.48 ± 0.35 | 6.49 ± 0.43 | 0.56 ± 0.02 |
+
+Paired episodes per seed (1 to 5): umaze 99, 100, 100, 100, 99; medium 99, 100, 97, 97, 98; large 57, 52, 49, 50,
+53. On umaze and medium every Diffuser success is also a PPO success, so the pairs are Diffuser's successes. On large,
+157 episodes are solved by Diffuser only and 39 by PPO only (over the 5 seeds).
+
+- **PPO arrives in fewer steps**: about half of Diffuser's on umaze and medium (0.46 and 0.47) and about a third on
+  large (0.37), on the same starts. Per episode, PPO takes fewer steps in 439 of 498 pairs on umaze, 476 of 491 on
+  medium and 254 of 261 on large.
+- **PPO also takes a shorter path**: 0.77, 0.71 and 0.56 times Diffuser's distance, shorter in 379 of 498, 467 of
+  491 and 255 of 261 pairs. The step ratio is lower than the distance ratio on every maze: PPO also moves farther per
+  step.
+- **Large, effect of the pairing**: restricting to the paired starts lowers Diffuser's mean from 391.7 to 376.1
+  steps and from 11.77 to 11.48 cells, and leaves PPO's almost unchanged (138.3 to 139.4 steps). The 157 episodes
+  that only Diffuser solves take it 417.3 steps on average (pooled over the seeds), longer than the shared ones. On
+  the shared starts, PPO still takes 0.37 times Diffuser's steps.
+- This fits [Why lead with the success rate](#why-lead-with-the-success-rate): the score counts the steps spent at
+  the goal, and PPO gets there sooner. Why Diffuser is slower (its plans imitate the D4RL controller's trajectories,
+  or its controller follows the plan slowly) has not been studied.
+- One trained model per method and maze: the seeds vary only the starts.
+
+Files: per-episode CSVs `trajectory_eval/Diffuser_logs/<env>/eval_step1999000_seed<N>.csv` and
+`trajectory_eval/PPO_logs/<env>/eval_PPO_1_0_seed<N>.csv`. The paired numbers are computed from these CSVs; no script
+in the repository prints them.
 
 ## Plan figures and multimodality
 
@@ -319,6 +384,66 @@ noise included), per 500 k-step block:
 - A retrain of umaze stopped at about 1.5 M steps would give weights from the 100% plateau (optional to-do in
   [progress](progress.md)).
 
+## Sample efficiency
+
+Success rate against training steps, fixed D4RL goal for Diffuser and fixed-goal PPO, produced by
+`script/eval_sample_efficiency.py --every 100000` on the RTX 2060 PC (command in the
+[README](../README.md#sample-efficiency)). One figure per maze:
+[umaze](../figures/maze2d-umaze-v1_sample_efficiency.png), [medium](../figures/maze2d-medium-v1_sample_efficiency.png),
+[large](../figures/maze2d-large-v1_sample_efficiency.png).
+
+The two methods do not count the same steps, and the figures put them on two separate panels with their own x axis:
+
+- **Diffuser steps** are gradient steps on the offline D4RL dataset: the model never interacts with the maze during
+  training. Each checkpoint is evaluated like the final one (greedy plan, 100 episodes), on **seed 1 only**, and
+  there is one training run per maze: the curves carry no spread, and with 100 episodes a success rate of about 85%
+  has a standard error of about 3.6 points.
+- **PPO steps** are environment interactions. Its curve is the success of its training episodes, exploration noise
+  included, read from the committed training logs (no new evaluation), averaged over bins of 50,000 steps. A
+  diamond on the figure marks the greedy evaluation of the final weights (5 seeds, from the committed CSVs; on
+  the training goals for goal-conditioned PPO).
+
+So the curves say how each method's success evolves with its own training, not which method needs fewer steps.
+
+**Diffuser**, success of each checkpoint, seed 1, 100 episodes (`Diffuser_logs/<env>/sample_efficiency.csv`). The
+column is the checkpoint label; the actual step is 19,000 higher (label 0 of umaze: actual step 19,000; the last
+label, 1,980,000: actual step 1,999,000, the checkpoint of the main results):
+
+| Label (k steps) | 0 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 1000 | 1100 | 1200 | 1300 | 1400 | 1500 | 1600 | 1700 | 1800 | 1900 | 1980 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| umaze | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 100 | 97 | 99 | 99 | 100 | 100 | 98 | 100 | 99 | 100 | 97 | 99 | 99 |
+| medium | — | 98 | 98 | 98 | 99 | 99 | 97 | 99 | 99 | 99 | 99 | 98 | 99 | 99 | 97 | 99 | 99 | 99 | 99 | 99 | 99 |
+| large | — | 72 | 78 | 82 | 80 | 82 | 83 | 84 | 83 | 87 | 88 | 82 | 88 | 89 | **90** | 89 | 88 | 87 | 89 | 87 | 86 |
+
+(Success in %. The medium and large runs have no label-0 checkpoint among those evaluated.)
+
+- **umaze and medium are at their ceiling from the first checkpoint**: umaze 97% to 100% from actual step 19,000 on
+  (the untrained model succeeds 26%, see [Diffuser on umaze](#diffuser-on-umaze-2000000-steps)), medium 97% to 99%
+  from actual step 119,000 on. The variations are a few episodes out of 100.
+- **large keeps improving up to about 1 M steps**: 72% at actual step 119,000, 78% to 84% between 219,000 and
+  819,000, 87% and 88% at 919,000 and 1,019,000. From 1,219,000 on it stays between 86% and 90% (maximum 90% at
+  1,419,000; 86% for the last checkpoint). The dip to 82% at 1,119,000 is a single checkpoint.
+- The last checkpoint gives the same success as the seed-1 evaluation of the main results (99%, 99%, 86%).
+
+**PPO**, success of the training episodes (exploration noise included), per 50,000-step bin
+(`PPO_logs/<env>/sample_efficiency.csv`):
+
+- **Fixed-goal PPO** (D4RL goal, 1 M steps; the umaze run is `PPO_maze2d-umaze-v1_log_1.csv`, the one of the provided
+  weights): umaze goes from 47% (0–50 k) to 89% (100–150 k) and stays at 100% from 150 k steps on. Medium reaches
+  85% at 150–200 k, stays between 76% and 88% until 500 k, then 99% (500–550 k) and 100% from 550 k on. Large is at
+  0% over the first 50 k and 3% at 50–100 k, then rises to about 50% by 200 k and fluctuates between 47% and 78% per
+  bin up to 1 M steps (50% over the last bin). Its greedy evaluation of the final weights (60.0% over 5 seeds) is in
+  that range.
+- **Goal-conditioned PPO** (a new training goal every episode, 5 M steps): umaze rises from 39% to 100% at 500 k and
+  stays at 100% until 2.25 M, then collapses to 10% to 70% per bin (see
+  [Goal-conditioned PPO training](#goal-conditioned-ppo-training)). Medium is at 12% over the first bin, around 50% to
+  60% by 100 k, then 50% to 76% per bin up to 5 M steps without a trend. Large is at 0% to 11% over the first 200 k,
+  31% to 44% from 200 k to 350 k, then 18% to 71% per bin, mostly 40% to 55%, up to 5 M steps. This curve is on random training
+  goals, not on the D4RL goal: it is not the task of the Diffuser panel.
+
+Files: [log](../Diffuser_logs/sample_efficiency_eval.log), per-checkpoint CSVs
+`Diffuser_logs/<env>/sample_efficiency/state<N>_seed1.csv`.
+
 ## Training details
 
 The umaze Diffuser training run ran on a 6 GB RTX 2060 (6.44 GB according to PyTorch), in WSL, with
@@ -391,4 +516,6 @@ the repository.
 - **Diffuser large, fixed goal versus random goals** (83.6% versus 90.6–92.4%): the cause is not identified; the
   farther-goal hypothesis is not verified and distance alone does not explain the gap
   (see [Generalization to new goals](#generalization-to-new-goals-5-evaluation-seeds)).
+- **Sample efficiency of Diffuser on one evaluation seed**: each checkpoint is evaluated on seed 1 only, 100
+  episodes, and there is one training run per maze (see [Sample efficiency](#sample-efficiency)).
 - **Multimodality** not measured: only one start per maze and one seed are shown on medium and large (see [Plan figures](#plan-figures-and-multimodality)).
