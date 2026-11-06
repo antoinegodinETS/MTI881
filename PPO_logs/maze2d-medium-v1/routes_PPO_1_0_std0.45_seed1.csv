@@ -1,0 +1,12 @@
+start_x,start_y,n_routes,route_lengths,route_cuts,samples,route1,route2,through_wall,other,no_goal,greedy_route
+1,1,2,10 16,+1; (no cut crossed),40,40,0,0,0,0,r1
+1,2,2,9 15,+1; (no cut crossed),40,40,0,0,0,0,r1
+2,1,2,9 15,+1; (no cut crossed),40,40,0,0,0,0,r1
+2,2,2,8 14,+1; (no cut crossed),40,40,0,0,0,0,r1
+3,2,2,7 13,+1; (no cut crossed),40,40,0,0,0,0,r1
+4,1,2,9 11,+1; (no cut crossed),40,40,0,0,0,0,r1
+4,2,2,8 12,+1; (no cut crossed),40,40,0,0,0,0,r1
+5,1,2,10 10,(no cut crossed); +1,40,0,40,0,0,0,r2
+6,1,2,9 11,(no cut crossed); +1,40,40,0,0,0,0,r1
+6,2,2,8 12,(no cut crossed); +1,40,40,0,0,0,0,r1
+6,3,2,7 13,(no cut crossed); +1,40,40,0,0,0,0,r1

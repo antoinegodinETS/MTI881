@@ -172,6 +172,32 @@ name for medium and large); three per maze are versioned in `figures/`, all at a
   measures how much they differ (medium and large: a start from which two routes of the same length lead to the goal);
 - `denoising_start*`: one plan, from noise (t = 64 on umaze, 256 on medium and large) to the final plan (t = 0).
 
+### Route counts (multimodality)
+
+`count_routes.py` finds, from the maze layout, the starts with at least two routes to the D4RL goal of equal or
+near-equal length, samples N Diffuser plans and N stochastic PPO episodes from each, and counts the route each
+one takes (definitions in the script's docstring and in the
+[results](documentation/resultats.md#plan-figures-and-multimodality)). umaze has a single route: nothing to count.
+With the 2 M-step checkpoints copied to `cluster_runs/` as above, on CPU:
+
+```bash
+python script/count_routes.py --env maze2d-large-v1 --starts_only --tolerance 6   # the starts and their routes, no model
+CUDA_VISIBLE_DEVICES= python -u script/count_routes.py --env maze2d-medium-v1 \
+    --logbase cluster_runs/medium_steps2000000_seed1 --epoch 1980000 --samples 40 --tolerance 6 --seed 1
+CUDA_VISIBLE_DEVICES= python -u script/count_routes.py --env maze2d-large-v1 \
+    --logbase cluster_runs/large_steps2000000_seed1 --epoch 1980000 --samples 40 --tolerance 6 --seed 1
+```
+
+- `--tolerance 6` keeps the routes at most 6 cell steps longer than the shortest one; the summary is printed for
+  tolerances 0, 2, 4 and 6 from the same run. Other options: `--min_share 0.1`, `--ppo_std 0.45` (std of the
+  stochastic PPO policy), `--no_diffuser`, `--no_ppo`, `--out` (another root for the outputs).
+- Time on this PC's CPU (8 threads), 40 samples per start: ~9 min for medium (11 starts), ~33 min for large (23 starts), almost
+  all of it Diffuser sampling (~1.1 s per plan on medium, ~1.8 s on large); PPO takes under 6 min.
+- Outputs: `Diffuser_logs/<env>/routes_step<step>_seed<seed>.csv` and
+  `PPO_logs/<env>/routes_PPO_1_0_std<std>_seed<seed>.csv` (one row per start: route lengths and cuts, count per
+  route, through a wall, other, and for PPO no goal and the greedy route), `figures/<env>_routes_step<step>_seed<seed>.png`.
+  The committed run log is `Diffuser_logs/routes_eval.log`.
+
 ## Multi-seed evaluation
 
 `eval_multiseed.py` evaluates the provided Diffuser and PPO weights on several seeds (start positions),
@@ -366,7 +392,7 @@ tensorboard --logdir tensorboard_logs --samples_per_plugin scalars=25000   # htt
 
 ```
 script/          # ppo.py (PPO agent), train.py, test.py, record.py; train_diffuser.py, test_diffuser.py;
-                 # eval_multiseed.py (several seeds), plot_diffuser_plans.py (plan figures),
+                 # eval_multiseed.py (several seeds), plot_diffuser_plans.py (plan figures), count_routes.py (routes),
                  # logs_to_tensorboard.py (graphs); random_goal_env.py + goal_split.json (variable goal),
                  # check_random_goal_env.py, eval_generalization.py (train vs held-out goals);
                  # trajectory.py (steps and distance to the goal), eval_sample_efficiency.py

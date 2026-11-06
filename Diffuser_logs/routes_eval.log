@@ -1,0 +1,333 @@
+### 2026-11-06T22:12:36Z maze2d-medium-v1
+pybullet build time: Jan 29 2025 23:20:52
+maze maze2d-medium-v1 : goal (6, 6), 1 obstacle(s), cuts [(3, 3)]
+two-route starts (tolerance 6 step(s)) : 11
+  start (1, 1) : r1 = 10 steps, cuts +1; r2 = 16 steps, cuts (no cut crossed)
+  start (1, 2) : r1 = 9 steps, cuts +1; r2 = 15 steps, cuts (no cut crossed)
+  start (2, 1) : r1 = 9 steps, cuts +1; r2 = 15 steps, cuts (no cut crossed)
+  start (2, 2) : r1 = 8 steps, cuts +1; r2 = 14 steps, cuts (no cut crossed)
+  start (3, 2) : r1 = 7 steps, cuts +1; r2 = 13 steps, cuts (no cut crossed)
+  start (4, 1) : r1 = 9 steps, cuts +1; r2 = 11 steps, cuts (no cut crossed)
+  start (4, 2) : r1 = 8 steps, cuts +1; r2 = 12 steps, cuts (no cut crossed)
+  start (5, 1) : r1 = 10 steps, cuts (no cut crossed); r2 = 10 steps, cuts +1
+  start (6, 1) : r1 = 9 steps, cuts (no cut crossed); r2 = 11 steps, cuts +1
+  start (6, 2) : r1 = 8 steps, cuts (no cut crossed); r2 = 12 steps, cuts +1
+  start (6, 3) : r1 = 7 steps, cuts (no cut crossed); r2 = 13 steps, cuts +1
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+  parse = parser.parseString(pattern)
+  parser.resetCache()
+  ParserElement.enablePackrat()
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+[ utils/serialization ] Loaded config from /home/godin/.treehouse/mti881-b2c30b/2/mti881/cluster_runs/medium_steps2000000_seed1/maze2d-medium-v1/diffusion/H256_T256/dataset_config.pkl
+
+[utils/config ] Config: <class 'diffuser.datasets.sequence.GoalDataset'>
+    env: maze2d-medium-v1
+    horizon: 256
+    max_path_length: 13056
+    normalizer: LimitsNormalizer
+    preprocess_fns: ['maze2d_set_terminals']
+    use_padding: False
+
+[ utils/serialization ] Loaded config from /home/godin/.treehouse/mti881-b2c30b/2/mti881/cluster_runs/medium_steps2000000_seed1/maze2d-medium-v1/diffusion/H256_T256/render_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.rendering.Maze2dRenderer'>
+    env: maze2d-medium-v1
+
+[ utils/serialization ] Loaded config from /home/godin/.treehouse/mti881-b2c30b/2/mti881/cluster_runs/medium_steps2000000_seed1/maze2d-medium-v1/diffusion/H256_T256/model_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.temporal.TemporalUnet'>
+    cond_dim: 4
+    dim_mults: (1, 4, 8)
+    horizon: 256
+    transition_dim: 6
+
+[ utils/serialization ] Loaded config from /home/godin/.treehouse/mti881-b2c30b/2/mti881/cluster_runs/medium_steps2000000_seed1/maze2d-medium-v1/diffusion/H256_T256/diffusion_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.diffusion.GaussianDiffusion'>
+    action_dim: 2
+    action_weight: 1
+    clip_denoised: True
+    horizon: 256
+    loss_discount: 1
+    loss_type: l2
+    loss_weights: None
+    n_timesteps: 256
+    observation_dim: 4
+    predict_epsilon: False
+
+[ utils/serialization ] Loaded config from /home/godin/.treehouse/mti881-b2c30b/2/mti881/cluster_runs/medium_steps2000000_seed1/maze2d-medium-v1/diffusion/H256_T256/trainer_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.training.Trainer'>
+    bucket: None
+    ema_decay: 0.995
+    gradient_accumulate_every: 2
+    label_freq: 20000
+    n_reference: 50
+    n_samples: 10
+    results_folder: /home/godinets/links/scratch/mti881/diffuser/medium_steps2000000_seed1/maze2d-medium-v1/diffusion/H256_T256
+    sample_freq: 0
+    save_freq: 1000
+    save_parallel: False
+    train_batch_size: 32
+    train_lr: 0.0002
+
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  'path_lengths': np.zeros(max_n_episodes, dtype=np.int),
+
+[ utils/preprocessing ] Segmented maze2d-medium-v1 | 1316 paths | min length: 70 | max length: 13024
+[ datasets/buffer ] Finalized replay buffer | 1317 episodes
+[ datasets/buffer ] Fields:
+    actions: (1317, 13056, 2)
+    infos/goal: (1317, 13056, 2)
+    infos/qpos: (1317, 13056, 2)
+    infos/qvel: (1317, 13056, 2)
+    observations: (1317, 13056, 4)
+    rewards: (1317, 13056, 1)
+    terminals: (1317, 13056, 1)
+    timeouts: (1317, 13056, 1)
+    next_observations: (1317, 13056, 4)
+    normed_observations: (1317, 13056, 4)
+    normed_actions: (1317, 13056, 2)
+[ models/temporal ] Channel dimensions: [(6, 32), (32, 128), (128, 256)]
+[(6, 32), (32, 128), (128, 256)]
+
+[ utils/serialization ] Loading model epoch: 1980000
+
+diffuser checkpoint : state_1980000.pt, saved at training step 1999000
+  deprecation(
+diffuser start (1, 1) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0}
+diffuser start (1, 2) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0}
+diffuser start (2, 1) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0}
+diffuser start (2, 2) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0}
+diffuser start (3, 2) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0}
+diffuser start (4, 1) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0}
+diffuser start (4, 2) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0}
+diffuser start (5, 1) : {'r1': 4, 'r2': 34, 'through_wall': 2, 'other': 0}
+diffuser start (6, 1) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0}
+diffuser start (6, 2) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0}
+diffuser start (6, 3) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0}
+diffuser : 487 s
+Diffuser 2M, step 1999000, 40 plans per start, tolerance 0 : 1 starts; at least two routes used: 1 (100%); at least two routes with >= 10% of the classified paths each: 1 (100%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.105, median 0.105; through a wall 2, other 0, no goal 0, of 40 paths
+Diffuser 2M, step 1999000, 40 plans per start, tolerance 2 : 3 starts; at least two routes used: 1 (33%); at least two routes with >= 10% of the classified paths each: 1 (33%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.035, median 0.000; through a wall 2, other 0, no goal 0, of 120 paths
+Diffuser 2M, step 1999000, 40 plans per start, tolerance 4 : 5 starts; at least two routes used: 1 (20%); at least two routes with >= 10% of the classified paths each: 1 (20%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.021, median 0.000; through a wall 2, other 0, no goal 0, of 200 paths
+Diffuser 2M, step 1999000, 40 plans per start, tolerance 6 : 11 starts; at least two routes used: 1 (9%); at least two routes with >= 10% of the classified paths each: 1 (9%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.010, median 0.000; through a wall 2, other 0, no goal 0, of 440 paths
+Diffuser 2M, step 1999000, 40 plans per start, robustness: cells without the 0.2 shift, tolerance 0 : 1 starts; at least two routes used: 1 (100%); at least two routes with >= 10% of the classified paths each: 1 (100%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.105, median 0.105; through a wall 2, other 0, no goal 0, of 40 paths
+Diffuser 2M, step 1999000, 40 plans per start, robustness: cells without the 0.2 shift, tolerance 2 : 3 starts; at least two routes used: 1 (33%); at least two routes with >= 10% of the classified paths each: 1 (33%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.035, median 0.000; through a wall 2, other 0, no goal 0, of 120 paths
+Diffuser 2M, step 1999000, 40 plans per start, robustness: cells without the 0.2 shift, tolerance 4 : 5 starts; at least two routes used: 1 (20%); at least two routes with >= 10% of the classified paths each: 1 (20%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.021, median 0.000; through a wall 2, other 0, no goal 0, of 200 paths
+Diffuser 2M, step 1999000, 40 plans per start, robustness: cells without the 0.2 shift, tolerance 6 : 11 starts; at least two routes used: 1 (9%); at least two routes with >= 10% of the classified paths each: 1 (9%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.010, median 0.000; through a wall 2, other 0, no goal 0, of 440 paths
+saved : /home/godin/.treehouse/mti881-b2c30b/2/mti881/Diffuser_logs/maze2d-medium-v1/routes_step1999000_seed1.csv
+============================================================================================
+Device set to : cpu
+============================================================================================
+ppo weights : /home/godin/.treehouse/mti881-b2c30b/2/mti881/PPO_preTrained/maze2d-medium-v1/PPO_maze2d-medium-v1_1_0.pth, action std 0.45
+ppo start (1, 1) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo start (1, 2) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo start (2, 1) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo start (2, 2) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo start (3, 2) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo start (4, 1) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo start (4, 2) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo start (5, 1) : {'r1': 0, 'r2': 40, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r2
+ppo start (6, 1) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo start (6, 2) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo start (6, 3) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo : 45 s
+PPO stochastic (std 0.45), 40 episodes per start, tolerance 0 : 1 starts; at least two routes used: 0 (0%); at least two routes with >= 10% of the classified paths each: 0 (0%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.000, median 0.000; through a wall 0, other 0, no goal 0, of 40 paths
+PPO stochastic (std 0.45), 40 episodes per start, tolerance 2 : 3 starts; at least two routes used: 0 (0%); at least two routes with >= 10% of the classified paths each: 0 (0%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.000, median 0.000; through a wall 0, other 0, no goal 0, of 120 paths
+PPO stochastic (std 0.45), 40 episodes per start, tolerance 4 : 5 starts; at least two routes used: 0 (0%); at least two routes with >= 10% of the classified paths each: 0 (0%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.000, median 0.000; through a wall 0, other 0, no goal 0, of 200 paths
+PPO stochastic (std 0.45), 40 episodes per start, tolerance 6 : 11 starts; at least two routes used: 0 (0%); at least two routes with >= 10% of the classified paths each: 0 (0%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.000, median 0.000; through a wall 0, other 0, no goal 0, of 440 paths
+PPO stochastic (std 0.45), 40 episodes per start, robustness: cells without the 0.2 shift, tolerance 0 : 1 starts; at least two routes used: 0 (0%); at least two routes with >= 10% of the classified paths each: 0 (0%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.000, median 0.000; through a wall 0, other 0, no goal 0, of 40 paths
+PPO stochastic (std 0.45), 40 episodes per start, robustness: cells without the 0.2 shift, tolerance 2 : 3 starts; at least two routes used: 0 (0%); at least two routes with >= 10% of the classified paths each: 0 (0%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.000, median 0.000; through a wall 1, other 0, no goal 0, of 120 paths
+PPO stochastic (std 0.45), 40 episodes per start, robustness: cells without the 0.2 shift, tolerance 4 : 5 starts; at least two routes used: 0 (0%); at least two routes with >= 10% of the classified paths each: 0 (0%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.000, median 0.000; through a wall 1, other 0, no goal 0, of 200 paths
+PPO stochastic (std 0.45), 40 episodes per start, robustness: cells without the 0.2 shift, tolerance 6 : 11 starts; at least two routes used: 0 (0%); at least two routes with >= 10% of the classified paths each: 0 (0%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.000, median 0.000; through a wall 1, other 0, no goal 0, of 440 paths
+PPO greedy : one route per start by construction; routes {'r1': 10, 'r2': 1}
+saved : /home/godin/.treehouse/mti881-b2c30b/2/mti881/PPO_logs/maze2d-medium-v1/routes_PPO_1_0_std0.45_seed1.csv
+saved : /home/godin/firstmate/data/mti881-multimodality/paths_medium.npz
+saved : /home/godin/.treehouse/mti881-b2c30b/2/mti881/figures/maze2d-medium-v1_routes_step1999000_seed1.png
+### wall time maze2d-medium-v1: 545 s
+### 2026-11-06T22:21:41Z maze2d-large-v1
+pybullet build time: Jan 29 2025 23:20:52
+maze maze2d-large-v1 : goal (7, 9), 3 obstacle(s), cuts [(1, 2), (1, 7), (1, 9)]
+two-route starts (tolerance 6 step(s)) : 23
+  start (1, 1) : r1 = 14 steps, cuts (no cut crossed); r2 = 14 steps, cuts +1
+  start (1, 2) : r1 = 13 steps, cuts (no cut crossed); r2 = 15 steps, cuts -1
+  start (1, 3) : r1 = 12 steps, cuts (no cut crossed); r2 = 16 steps, cuts -1
+  start (1, 4) : r1 = 11 steps, cuts (no cut crossed); r2 = 17 steps, cuts -1
+  start (1, 6) : r1 = 9 steps, cuts (no cut crossed); r2 = 13 steps, cuts +2; r3 = 13 steps, cuts +2 +3
+  start (1, 7) : r1 = 10 steps, cuts -2; r2 = 12 steps, cuts (no cut crossed); r3 = 12 steps, cuts +3
+  start (1, 8) : r1 = 11 steps, cuts (no cut crossed); r2 = 11 steps, cuts -2; r3 = 11 steps, cuts +3
+  start (1, 9) : r1 = 10 steps, cuts (no cut crossed); r2 = 12 steps, cuts -3; r3 = 12 steps, cuts -3 -2
+  start (1, 10) : r1 = 9 steps, cuts (no cut crossed); r2 = 13 steps, cuts -3; r3 = 13 steps, cuts -3 -2
+  start (2, 1) : r1 = 13 steps, cuts (no cut crossed); r2 = 15 steps, cuts +1
+  start (2, 6) : r1 = 8 steps, cuts (no cut crossed); r2 = 14 steps, cuts +2; r3 = 14 steps, cuts +2 +3
+  start (2, 8) : r1 = 10 steps, cuts (no cut crossed); r2 = 12 steps, cuts -2; r3 = 12 steps, cuts +3
+  start (2, 10) : r1 = 8 steps, cuts (no cut crossed); r2 = 14 steps, cuts -3; r3 = 14 steps, cuts -3 -2
+  start (3, 1) : r1 = 12 steps, cuts (no cut crossed); r2 = 16 steps, cuts +1
+  start (3, 2) : r1 = 11 steps, cuts (no cut crossed); r2 = 17 steps, cuts +1
+  start (3, 8) : r1 = 9 steps, cuts (no cut crossed); r2 = 13 steps, cuts -2; r3 = 13 steps, cuts +3
+  start (3, 9) : r1 = 8 steps, cuts (no cut crossed); r2 = 14 steps, cuts -2; r3 = 14 steps, cuts +3
+  start (4, 1) : r1 = 13 steps, cuts (no cut crossed); r2 = 17 steps, cuts +1
+  start (5, 1) : r1 = 14 steps, cuts (no cut crossed); r2 = 18 steps, cuts +1
+  start (5, 2) : r1 = 15 steps, cuts (no cut crossed); r2 = 19 steps, cuts +1
+  start (6, 2) : r1 = 16 steps, cuts (no cut crossed); r2 = 20 steps, cuts +1
+  start (7, 1) : r1 = 18 steps, cuts (no cut crossed); r2 = 22 steps, cuts +1
+  start (7, 2) : r1 = 17 steps, cuts (no cut crossed); r2 = 21 steps, cuts +1
+  prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+  parse = parser.parseString(pattern)
+  parser.resetCache()
+  ParserElement.enablePackrat()
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'parseString' deprecated - use 'parse_string'
+WARNING:matplotlib.style.core:In /home/godin/miniconda3/envs/mti881/lib/python3.9/site-packages/matplotlib/mpl-data/stylelib/classic.mplstyle: 'resetCache' deprecated - use 'reset_cache'
+[ utils/serialization ] Loaded config from /home/godin/.treehouse/mti881-b2c30b/2/mti881/cluster_runs/large_steps2000000_seed1/maze2d-large-v1/diffusion/H384_T256/dataset_config.pkl
+
+[utils/config ] Config: <class 'diffuser.datasets.sequence.GoalDataset'>
+    env: maze2d-large-v1
+    horizon: 384
+    max_path_length: 30496
+    normalizer: LimitsNormalizer
+    preprocess_fns: ['maze2d_set_terminals']
+    use_padding: False
+
+[ utils/serialization ] Loaded config from /home/godin/.treehouse/mti881-b2c30b/2/mti881/cluster_runs/large_steps2000000_seed1/maze2d-large-v1/diffusion/H384_T256/render_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.rendering.Maze2dRenderer'>
+    env: maze2d-large-v1
+
+[ utils/serialization ] Loaded config from /home/godin/.treehouse/mti881-b2c30b/2/mti881/cluster_runs/large_steps2000000_seed1/maze2d-large-v1/diffusion/H384_T256/model_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.temporal.TemporalUnet'>
+    cond_dim: 4
+    dim_mults: (1, 4, 8)
+    horizon: 384
+    transition_dim: 6
+
+[ utils/serialization ] Loaded config from /home/godin/.treehouse/mti881-b2c30b/2/mti881/cluster_runs/large_steps2000000_seed1/maze2d-large-v1/diffusion/H384_T256/diffusion_config.pkl
+
+[utils/config ] Config: <class 'diffuser.models.diffusion.GaussianDiffusion'>
+    action_dim: 2
+    action_weight: 1
+    clip_denoised: True
+    horizon: 384
+    loss_discount: 1
+    loss_type: l2
+    loss_weights: None
+    n_timesteps: 256
+    observation_dim: 4
+    predict_epsilon: False
+
+[ utils/serialization ] Loaded config from /home/godin/.treehouse/mti881-b2c30b/2/mti881/cluster_runs/large_steps2000000_seed1/maze2d-large-v1/diffusion/H384_T256/trainer_config.pkl
+
+[utils/config ] Config: <class 'diffuser.utils.training.Trainer'>
+    bucket: None
+    ema_decay: 0.995
+    gradient_accumulate_every: 2
+    label_freq: 20000
+    n_reference: 50
+    n_samples: 10
+    results_folder: /home/godinets/links/scratch/mti881/diffuser/large_steps2000000_seed1/maze2d-large-v1/diffusion/H384_T256
+    sample_freq: 0
+    save_freq: 1000
+    save_parallel: False
+    train_batch_size: 32
+    train_lr: 0.0002
+
+Deprecated in NumPy 1.20; for more details and guidance: https://numpy.org/devdocs/release/1.20.0-notes.html#deprecations
+  'path_lengths': np.zeros(max_n_episodes, dtype=np.int),
+
+[ utils/preprocessing ] Segmented maze2d-large-v1 | 1061 paths | min length: 67 | max length: 30470
+[ datasets/buffer ] Finalized replay buffer | 1062 episodes
+[ datasets/buffer ] Fields:
+    actions: (1062, 30496, 2)
+    infos/goal: (1062, 30496, 2)
+    infos/qpos: (1062, 30496, 2)
+    infos/qvel: (1062, 30496, 2)
+    observations: (1062, 30496, 4)
+    rewards: (1062, 30496, 1)
+    terminals: (1062, 30496, 1)
+    timeouts: (1062, 30496, 1)
+    next_observations: (1062, 30496, 4)
+    normed_observations: (1062, 30496, 4)
+    normed_actions: (1062, 30496, 2)
+[ models/temporal ] Channel dimensions: [(6, 32), (32, 128), (128, 256)]
+[(6, 32), (32, 128), (128, 256)]
+
+[ utils/serialization ] Loading model epoch: 1980000
+
+diffuser checkpoint : state_1980000.pt, saved at training step 1999000
+  deprecation(
+diffuser start (1, 1) : {'r1': 32, 'r2': 5, 'through_wall': 3, 'other': 0}
+diffuser start (1, 2) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0}
+diffuser start (1, 3) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0}
+diffuser start (1, 4) : {'r1': 39, 'r2': 0, 'through_wall': 1, 'other': 0}
+diffuser start (1, 6) : {'r1': 29, 'r2': 1, 'r3': 8, 'through_wall': 2, 'other': 0}
+diffuser start (1, 7) : {'r1': 16, 'r2': 5, 'r3': 17, 'through_wall': 2, 'other': 0}
+diffuser start (1, 8) : {'r1': 0, 'r2': 39, 'r3': 1, 'through_wall': 0, 'other': 0}
+diffuser start (1, 9) : {'r1': 5, 'r2': 3, 'r3': 27, 'through_wall': 5, 'other': 0}
+diffuser start (1, 10) : {'r1': 11, 'r2': 0, 'r3': 28, 'through_wall': 1, 'other': 0}
+diffuser start (2, 1) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0}
+diffuser start (2, 6) : {'r1': 39, 'r2': 0, 'r3': 0, 'through_wall': 1, 'other': 0}
+diffuser start (2, 8) : {'r1': 0, 'r2': 39, 'r3': 0, 'through_wall': 1, 'other': 0}
+diffuser start (2, 10) : {'r1': 26, 'r2': 0, 'r3': 11, 'through_wall': 3, 'other': 0}
+diffuser start (3, 1) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0}
+diffuser start (3, 2) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0}
+diffuser start (3, 8) : {'r1': 14, 'r2': 18, 'r3': 3, 'through_wall': 5, 'other': 0}
+diffuser start (3, 9) : {'r1': 27, 'r2': 3, 'r3': 4, 'through_wall': 6, 'other': 0}
+diffuser start (4, 1) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0}
+diffuser start (5, 1) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0}
+diffuser start (5, 2) : {'r1': 37, 'r2': 0, 'through_wall': 3, 'other': 0}
+diffuser start (6, 2) : {'r1': 24, 'r2': 0, 'through_wall': 16, 'other': 0}
+diffuser start (7, 1) : {'r1': 8, 'r2': 0, 'through_wall': 32, 'other': 0}
+diffuser start (7, 2) : {'r1': 10, 'r2': 0, 'through_wall': 30, 'other': 0}
+diffuser : 1623 s
+Diffuser 2M, step 1999000, 40 plans per start, tolerance 0 : 2 starts; at least two routes used: 2 (100%); at least two routes with >= 10% of the classified paths each: 1 (50%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.080, median 0.080; through a wall 3, other 0, no goal 0, of 80 paths
+Diffuser 2M, step 1999000, 40 plans per start, tolerance 2 : 7 starts; at least two routes used: 4 (57%); at least two routes with >= 10% of the classified paths each: 3 (43%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.134, median 0.025; through a wall 11, other 0, no goal 0, of 280 paths
+Diffuser 2M, step 1999000, 40 plans per start, tolerance 4 : 18 starts; at least two routes used: 7 (39%); at least two routes with >= 10% of the classified paths each: 6 (33%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.108, median 0.000; through a wall 100, other 0, no goal 0, of 720 paths
+Diffuser 2M, step 1999000, 40 plans per start, tolerance 6 : 23 starts; at least two routes used: 9 (39%); at least two routes with >= 10% of the classified paths each: 8 (35%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.106, median 0.000; through a wall 111, other 0, no goal 0, of 920 paths
+Diffuser 2M, step 1999000, 40 plans per start, robustness: cells without the 0.2 shift, tolerance 0 : 2 starts; at least two routes used: 2 (100%); at least two routes with >= 10% of the classified paths each: 1 (50%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.068, median 0.068; through a wall 4, other 0, no goal 0, of 80 paths
+Diffuser 2M, step 1999000, 40 plans per start, robustness: cells without the 0.2 shift, tolerance 2 : 7 starts; at least two routes used: 4 (57%); at least two routes with >= 10% of the classified paths each: 3 (43%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.132, median 0.025; through a wall 13, other 0, no goal 0, of 280 paths
+Diffuser 2M, step 1999000, 40 plans per start, robustness: cells without the 0.2 shift, tolerance 4 : 18 starts; at least two routes used: 7 (39%); at least two routes with >= 10% of the classified paths each: 6 (33%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.106, median 0.000; through a wall 105, other 0, no goal 0, of 720 paths
+Diffuser 2M, step 1999000, 40 plans per start, robustness: cells without the 0.2 shift, tolerance 6 : 23 starts; at least two routes used: 9 (39%); at least two routes with >= 10% of the classified paths each: 8 (35%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.107, median 0.000; through a wall 117, other 0, no goal 0, of 920 paths
+saved : /home/godin/.treehouse/mti881-b2c30b/2/mti881/Diffuser_logs/maze2d-large-v1/routes_step1999000_seed1.csv
+============================================================================================
+Device set to : cpu
+============================================================================================
+ppo weights : /home/godin/.treehouse/mti881-b2c30b/2/mti881/PPO_preTrained/maze2d-large-v1/PPO_maze2d-large-v1_1_0.pth, action std 0.45
+ppo start (1, 1) : {'r1': 0, 'r2': 40, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r2
+ppo start (1, 2) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo start (1, 3) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo start (1, 4) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo start (1, 6) : {'r1': 40, 'r2': 0, 'r3': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo start (1, 7) : {'r1': 40, 'r2': 0, 'r3': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo start (1, 8) : {'r1': 0, 'r2': 0, 'r3': 0, 'through_wall': 0, 'other': 0, 'no_goal': 40}, greedy no_goal
+ppo start (1, 9) : {'r1': 0, 'r2': 0, 'r3': 0, 'through_wall': 0, 'other': 0, 'no_goal': 40}, greedy no_goal
+ppo start (1, 10) : {'r1': 0, 'r2': 0, 'r3': 0, 'through_wall': 0, 'other': 0, 'no_goal': 40}, greedy no_goal
+ppo start (2, 1) : {'r1': 5, 'r2': 10, 'through_wall': 0, 'other': 0, 'no_goal': 25}, greedy no_goal
+ppo start (2, 6) : {'r1': 40, 'r2': 0, 'r3': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo start (2, 8) : {'r1': 0, 'r2': 0, 'r3': 0, 'through_wall': 0, 'other': 0, 'no_goal': 40}, greedy no_goal
+ppo start (2, 10) : {'r1': 0, 'r2': 0, 'r3': 0, 'through_wall': 0, 'other': 0, 'no_goal': 40}, greedy no_goal
+ppo start (3, 1) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo start (3, 2) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo start (3, 8) : {'r1': 0, 'r2': 0, 'r3': 0, 'through_wall': 0, 'other': 0, 'no_goal': 40}, greedy no_goal
+ppo start (3, 9) : {'r1': 0, 'r2': 0, 'r3': 0, 'through_wall': 0, 'other': 0, 'no_goal': 40}, greedy no_goal
+ppo start (4, 1) : {'r1': 40, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 0}, greedy r1
+ppo start (5, 1) : {'r1': 0, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 40}, greedy no_goal
+ppo start (5, 2) : {'r1': 0, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 40}, greedy no_goal
+ppo start (6, 2) : {'r1': 0, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 40}, greedy no_goal
+ppo start (7, 1) : {'r1': 0, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 40}, greedy no_goal
+ppo start (7, 2) : {'r1': 0, 'r2': 0, 'through_wall': 0, 'other': 0, 'no_goal': 40}, greedy no_goal
+ppo : 333 s
+PPO stochastic (std 0.45), 40 episodes per start, tolerance 0 : 2 starts; at least two routes used: 0 (0%); at least two routes with >= 10% of the classified paths each: 0 (0%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.000, median 0.000; through a wall 0, other 0, no goal 40, of 80 paths
+PPO stochastic (std 0.45), 40 episodes per start, tolerance 2 : 7 starts; at least two routes used: 1 (14%); at least two routes with >= 10% of the classified paths each: 1 (14%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.083, median 0.000; through a wall 0, other 0, no goal 145, of 280 paths
+PPO stochastic (std 0.45), 40 episodes per start, tolerance 4 : 18 starts; at least two routes used: 1 (6%); at least two routes with >= 10% of the classified paths each: 1 (6%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.042, median 0.000; through a wall 0, other 0, no goal 425, of 720 paths
+PPO stochastic (std 0.45), 40 episodes per start, tolerance 6 : 23 starts; at least two routes used: 1 (4%); at least two routes with >= 10% of the classified paths each: 1 (4%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.030, median 0.000; through a wall 0, other 0, no goal 505, of 920 paths
+PPO stochastic (std 0.45), 40 episodes per start, robustness: cells without the 0.2 shift, tolerance 0 : 2 starts; at least two routes used: 0 (0%); at least two routes with >= 10% of the classified paths each: 0 (0%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.000, median 0.000; through a wall 0, other 0, no goal 40, of 80 paths
+PPO stochastic (std 0.45), 40 episodes per start, robustness: cells without the 0.2 shift, tolerance 2 : 7 starts; at least two routes used: 0 (0%); at least two routes with >= 10% of the classified paths each: 0 (0%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.000, median 0.000; through a wall 5, other 0, no goal 145, of 280 paths
+PPO stochastic (std 0.45), 40 episodes per start, robustness: cells without the 0.2 shift, tolerance 4 : 18 starts; at least two routes used: 0 (0%); at least two routes with >= 10% of the classified paths each: 0 (0%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.000, median 0.000; through a wall 5, other 0, no goal 425, of 720 paths
+PPO stochastic (std 0.45), 40 episodes per start, robustness: cells without the 0.2 shift, tolerance 6 : 23 starts; at least two routes used: 0 (0%); at least two routes with >= 10% of the classified paths each: 0 (0%); minority-route fraction (1 - share of the most used route, over classified paths): mean 0.000, median 0.000; through a wall 5, other 0, no goal 505, of 920 paths
+PPO greedy : one route per start by construction; routes {'r2': 1, 'r1': 9, 'no_goal': 13}
+saved : /home/godin/.treehouse/mti881-b2c30b/2/mti881/PPO_logs/maze2d-large-v1/routes_PPO_1_0_std0.45_seed1.csv
+saved : /home/godin/firstmate/data/mti881-multimodality/paths_large.npz
+saved : /home/godin/.treehouse/mti881-b2c30b/2/mti881/figures/maze2d-large-v1_routes_step1999000_seed1.png
+### wall time maze2d-large-v1: 1979 s
+### 2026-11-06T22:54:40Z finished

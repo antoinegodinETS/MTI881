@@ -66,6 +66,14 @@ Where the project stands, as of November 6, 2026. Details and numbers: [results]
   steps) to 87–88% around 1 M, and stays at 86–90% from 1.2 M on. Fixed-goal PPO training success reaches 100% at 150 k steps on
   umaze and 550 k on medium, and fluctuates between 47% and 78% per 50 k bin on large after 200 k. Details in
   [resultats.md](resultats.md#sample-efficiency).
+- **Research question 3, multimodality** (`script/count_routes.py`, CPU, seed 1, 40 samples per start): routes
+  (ways around the free-standing wall blocks) counted from every start with two routes to the goal within 6 cell
+  steps of each other (11 on medium, 23 on large; umaze has one route). Diffuser plans use at least two routes,
+  each in at least 10% of the plans, from 1 of 11 starts on medium and 8 of 23 on large (mean minority-route
+  fraction 0.01 and 0.11); stochastic PPO episodes from the same start states from none on medium and 1 on large,
+  where it reaches the goal from only 11 starts; greedy PPO is deterministic. Diffuser splits only where the
+  routes have equal or close lengths and keeps one dominant route at most starts. Details in
+  [resultats.md](resultats.md#route-counts-over-many-starts).
 - **Alliance cluster setup** (`cluster/`, [cluster README](../cluster/README.md)): Python 3.10 fix in the
   Diffuser code, resumable training (`--resume`, optimizer state in the checkpoints), chained 24 h Slurm jobs.
   Setup completed on Rorqual on November 4; the GPU check passed on an H100 1g.10gb slice (~31 steps/s on umaze).
@@ -82,7 +90,6 @@ Nothing running.
 
 ## To do
 
-- **Research question 3, multimodality**: count routes over many starts and many plans, not one start.
 - **Large-maze failures**: investigate, especially the farthest start (7, 1), and why Diffuser does worse with
   the fixed D4RL goal than with random goals.
 - **Optional**: retrain goal-conditioned PPO on umaze for about 1.5 M steps, to evaluate weights from the 100%

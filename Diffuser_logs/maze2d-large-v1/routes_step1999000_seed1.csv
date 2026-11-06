@@ -1,0 +1,24 @@
+start_x,start_y,n_routes,route_lengths,route_cuts,samples,route1,route2,route3,through_wall,other,touching_wall
+1,1,2,14 14,(no cut crossed); +1,40,32,5,,3,0,4
+1,2,2,13 15,(no cut crossed); -1,40,40,0,,0,0,0
+1,3,2,12 16,(no cut crossed); -1,40,40,0,,0,0,0
+1,4,2,11 17,(no cut crossed); -1,40,39,0,,1,0,3
+1,6,3,9 13 13,(no cut crossed); +2; +2 +3,40,29,1,8,2,0,3
+1,7,3,10 12 12,-2; (no cut crossed); +3,40,16,5,17,2,0,6
+1,8,3,11 11 11,(no cut crossed); -2; +3,40,0,39,1,0,0,1
+1,9,3,10 12 12,(no cut crossed); -3; -3 -2,40,5,3,27,5,0,10
+1,10,3,9 13 13,(no cut crossed); -3; -3 -2,40,11,0,28,1,0,5
+2,1,2,13 15,(no cut crossed); +1,40,40,0,,0,0,0
+2,6,3,8 14 14,(no cut crossed); +2; +2 +3,40,39,0,0,1,0,2
+2,8,3,10 12 12,(no cut crossed); -2; +3,40,0,39,0,1,0,1
+2,10,3,8 14 14,(no cut crossed); -3; -3 -2,40,26,0,11,3,0,9
+3,1,2,12 16,(no cut crossed); +1,40,40,0,,0,0,0
+3,2,2,11 17,(no cut crossed); +1,40,40,0,,0,0,2
+3,8,3,9 13 13,(no cut crossed); -2; +3,40,14,18,3,5,0,19
+3,9,3,8 14 14,(no cut crossed); -2; +3,40,27,3,4,6,0,15
+4,1,2,13 17,(no cut crossed); +1,40,40,0,,0,0,0
+5,1,2,14 18,(no cut crossed); +1,40,40,0,,0,0,1
+5,2,2,15 19,(no cut crossed); +1,40,37,0,,3,0,12
+6,2,2,16 20,(no cut crossed); +1,40,24,0,,16,0,35
+7,1,2,18 22,(no cut crossed); +1,40,8,0,,32,0,36
+7,2,2,17 21,(no cut crossed); +1,40,10,0,,30,0,39

@@ -277,9 +277,8 @@ plan (0.13 at most). They pass through 4 distinct cell sequences, because 3 plan
 wall ("touching a wall" in the title).
 
 What they do not show: **no multimodality, and they do not allow concluding that there is none**.
-umaze has only one path to the goal: plans that all look alike are expected there. A dedicated
-experiment would be needed, on a maze with several paths (medium or large, with a start and a goal chosen
-for that): the medium and large figures below are a first look, not that experiment.
+umaze has only one path to the goal: plans that all look alike are expected there. The medium and large figures
+below are a first look; the count over many starts is in [Route counts](#route-counts-over-many-starts).
 
 The same three figures for medium and large, with the 2 M-step Rorqual checkpoints `state_1980000.pt` (actual step
 1,999,000, seed 1). The start cells are fixed in the script. Each `plan_samples` start has two routes of the same
@@ -304,8 +303,90 @@ length to the goal around a wall block:
   [`denoising`](../figures/maze2d-large-v1_denoising_start7-1_step1999000_seed1.png) from (7, 1), t = 256 to 0.
 
 So on medium and large, the 12 plans from one start do not all take the same route: the samples cover both
-routes to the goal, the left route of large much more often than the right one. This is one start per maze and one
-seed, without a count of how often each route is executed successfully.
+routes to the goal, the left route of large much more often than the right one. This is one start per maze; the
+count below repeats it from every start that has two routes.
+
+### Route counts over many starts
+
+`script/count_routes.py` (how to run: [README](../README.md#route-counts-multimodality)), 2 M-step checkpoints
+(actual step 1,999,000), seed 1, 40 plans per start, on this PC's CPU (9 min for medium, 33 min for large). Per-start
+counts: `Diffuser_logs/<env>/routes_step1999000_seed1.csv` and `PPO_logs/<env>/routes_PPO_1_0_std0.45_seed1.csv`;
+run log: `Diffuser_logs/routes_eval.log`; figures:
+[`medium`](../figures/maze2d-medium-v1_routes_step1999000_seed1.png),
+[`large`](../figures/maze2d-large-v1_routes_step1999000_seed1.png).
+
+**Routes.** A route is a way around the wall blocks: two paths take the same route when one can be bent into the
+other without crossing a wall (a homotopy class). Only the wall blocks that do not touch the outer wall can split
+paths: medium has one (the central block (4, 3)–(5, 2)), large three (the block (2, 2)–(2, 3), the L-shaped block
+from (2, 7) to (4, 9), and the one-cell pillar (2, 9)); umaze has none, so it has a single route and is left out.
+Each of these blocks gets a vertical cut up to the next wall; the route of a path is the sequence of cuts it
+crosses (with direction, a crossing undone right away cancels), read on the cells the path goes through. A start is
+a **two-route start** when at least two routes reach the D4RL goal with a length (in cell steps) at most the
+shortest path plus a tolerance. The run uses a tolerance of 6 steps, and the summaries are given for 0 (equal
+length), 2, 4 and 6 from the same run.
+
+**Classifying a path.** The positions are resampled every 0.05 cell and turned into cells. A path that enters a
+wall cell and comes out next to where it went in only clips a corner (the wall cells are ignored); any other wall
+crossing, including a diagonal step between two wall cells that touch by a corner, puts the path in
+*through a wall*. A path on a route that is not a candidate of its start (a longer detour, a loop) would be
+*other*: there were none. Cell convention: D4RL builds wall (i, j) at world (i + 1, j + 1) and the ball at
+(1.2, 1.2) plus its observed position, so the cell of an observed position is round(position + 0.2). The plan
+figures above round without the 0.2 shift (the upstream renderer's display convention), which put some physical
+PPO positions inside walls; with the shift, no PPO path touches a wall. The run log also gives the summaries
+without the shift: the Diffuser start counts below are unchanged and the mean minority fractions move by 0.012 at
+most; PPO loses its one two-route start on large, (2, 1), because 5 of its paths there then fall in a wall cell.
+
+**Methods.** Diffuser: 40 plans per start, sampled in one batch from one start state, as the plan figures, with the
+evaluation's planning parameters. PPO (fixed-goal weights, 1 M steps): 40 stochastic episodes per start from the
+**same start state**, actions drawn from the policy's Gaussian with std 0.45, the exploration noise of its last
+250 k training steps; the executed path is cut at its first step at the goal and an episode that never reaches the
+goal is *no goal*. The greedy policy (the one evaluated everywhere else) is deterministic by construction: one
+route per start; it is run once per start and its route is in the CSV.
+
+**Validation against the plan figures** (same seed, same 12 plans): from (5, 1) on medium the classifier finds
+7 plans by the top, 4 by the bottom and 1 through a wall, the plan that cuts diagonally from (4, 2) to (5, 3),
+between the two wall cells of the central block. From (1, 8) on large: 9 on the left route (column 6), including
+the detour toward column 4, and 2 through a wall: the plan that goes down column 9 through the pillar (2, 9) and
+the block (4, 9), and the plan drawn as the right route, which with the 0.2 shift passes through the pillar (2, 9)
+instead of above it.
+
+**Results.** Minority fraction = 1 − share of the most used route, over the paths on a candidate route (0 = always
+the same route, 0.5 = an even split of two routes):
+
+| Maze, tolerance | two-route starts | Diffuser: starts with ≥ 2 routes used | ≥ 2 routes at ≥ 10% each | mean minority fraction | PPO stochastic: same three columns |
+|---|---|---|---|---|---|
+| medium, 0 | 1 | 1 | 1 | 0.105 | 0 / 0 / 0.000 |
+| medium, 2 | 3 | 1 | 1 | 0.035 | 0 / 0 / 0.000 |
+| medium, 4 | 5 | 1 | 1 | 0.021 | 0 / 0 / 0.000 |
+| medium, 6 | 11 | 1 | 1 | 0.010 | 0 / 0 / 0.000 |
+| large, 0 | 2 | 2 | 1 | 0.080 | 0 / 0 / 0.000 (1 of the 2 starts never reaches the goal) |
+| large, 2 | 7 | 4 | 3 | 0.134 | 1 / 1 / 0.083 |
+| large, 4 | 18 | 7 | 6 | 0.108 | 1 / 1 / 0.042 |
+| large, 6 | 23 | 9 (39%) | 8 (35%) | 0.106 | 1 / 1 / 0.030 |
+
+- **medium**: Diffuser uses two routes from one start only, (5, 1), the only start with two routes of equal length:
+  34 plans by the top, 4 by the bottom, 2 through a wall. From the 10 other starts, where the second route is 2 to 6
+  steps longer, all 400 plans take the shorter route. PPO takes one route from every start, stochastic or not: from
+  (5, 1) all 40 episodes and the greedy policy go by the top.
+- **large**: Diffuser uses at least two routes from 9 of the 23 starts: 8 in the upper right (rows 1 to 3,
+  columns 6 to 10), where the L-shaped block and the pillar leave routes of close length, for example (1, 7) with
+  16 / 5 / 17 plans on its three routes and (3, 8) with 14 / 18 / 3, and (1, 1), 32 / 5 on the two sides of the block
+  (2, 2)–(2, 3). The 14 other starts use one route: the 12 of the left half, plus (2, 6) and (2, 8). Diffuser does
+  not always take the shortest route: from (2, 8), 39 of 40 plans take the left route (12 steps) rather than the
+  direct one (10 steps), and from (1, 8) 39 of 40 take the left one of three equal routes. 111 of the 920 plans go through a wall, 78 of them from the three far starts
+  (6, 2), (7, 1) and (7, 2), the region where Diffuser fails in the evaluation.
+  PPO reaches the goal from 11 of the 23 starts (no episode reaches it from the 12 others, the whole upper right
+  included, consistent with its 60% success on large); from 10 of these 11 it always takes the same route; the
+  exception is (2, 1), where 15 of 40 episodes reach the goal, 5 by one side of the block (2, 2)–(2, 3) and 10 by
+  the other (the greedy policy never reaches it from there). PPO's minority fraction is averaged over the starts
+  where it reaches the goal.
+
+So Diffuser does sample several routes when they have about the same length, and PPO, with the same starts and its
+own exploration noise, almost never does. The effect is limited: Diffuser keeps one dominant route at most starts
+(mean minority fraction about 0.1 on large, 0.01 to 0.1 on medium), it only splits where the lengths are equal or
+close, and the two-route starts are few (1 on medium, 2 on large at equal length). This is one trained model per
+method, one seed, and plans rather than executed paths for Diffuser; whether a plan's route is also the route
+executed was not counted.
 
 ## Generalization to new goals (5 evaluation seeds)
 
@@ -518,4 +599,6 @@ the repository.
   (see [Generalization to new goals](#generalization-to-new-goals-5-evaluation-seeds)).
 - **Sample efficiency of Diffuser on one evaluation seed**: each checkpoint is evaluated on seed 1 only, 100
   episodes, and there is one training run per maze (see [Sample efficiency](#sample-efficiency)).
-- **Multimodality** not measured: only one start per maze and one seed are shown on medium and large (see [Plan figures](#plan-figures-and-multimodality)).
+- **Multimodality**: counted from every two-route start but with one seed, one trained model per method and 40
+  samples per start; few starts have two routes of equal length (1 on medium, 2 on large), and the Diffuser count
+  is on plans, not on executed paths (see [Route counts](#route-counts-over-many-starts)).
